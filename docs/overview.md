@@ -68,4 +68,5 @@ variables 1 and 2.
 ## What it does not cover
 
 The catalogue stops at 4 variables. It does not list unsatisfiable CNFs that have a clause
-to spare, since each of those contains an entry.
+to spare. Each of those contains a minimally unsatisfiable CNF, which is an entry here, up to
+renaming and flipping, if it has at most 4 variables.

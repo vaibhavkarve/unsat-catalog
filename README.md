@@ -24,9 +24,10 @@
 </p>
 
 A catalogue of small **minimally unsatisfiable** CNFs: no assignment satisfies them, but
-removing any one clause makes them satisfiable. Every unsatisfiable CNF contains one. The
-catalogue has one CNF for all those that differ only by renaming variables and flipping
-their signs.
+removing any one clause makes them satisfiable. Every unsatisfiable CNF contains a
+minimally unsatisfiable CNF among its clauses. The catalogue lists those with up to 4
+variables, and keeps one CNF for all those that differ only by renaming variables and
+flipping their signs.
 
 | Variables | CNFs |
 | --- | --- |
