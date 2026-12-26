@@ -8,27 +8,35 @@
 ## 1. Enumerate the classes
 
 [normal-form](https://vaibhavkarve.github.io/normal-form/) lists one CNF from each class with
-`enumerate_cnfs(n, minimally_unsat=True)`. It adds one clause at a time, and keeps one CNF
-of each class at every step. Two facts keep the search small:
+`enumerate_cnfs(n, minimally_unsat=True)`. It starts with no clauses and adds one clause at a
+time. At every step it keeps only one CNF from each class.
 
-- **A clause must be needed.** Each clause of a minimally unsatisfiable CNF is the only
-  false clause under some assignment. Adding clauses never gives a clause such an assignment
-  back, so a CNF where some clause has none is dropped at once.
-- **A model must be ruled out.** A satisfiable CNF can only become unsatisfiable by adding
-  a clause that is false under one of its models. So only those clauses are tried.
+Trying every clause at every step would take too long, so two rules skip most of them.
 
-To tell classes apart, each CNF is turned into a coloured graph, which
-[canonaut](https://github.com/um-univie/canonaut) puts into a canonical form. canonaut, by
-Manuel Uhlir and Christoph Flamm, is a Rust implementation of the
-[nauty](https://pallini.di.uniroma1.it/) algorithm. See normal-form's page on
+**Every clause must stay needed.** In a minimally unsatisfiable CNF, each clause is needed:
+there is some assignment that makes this clause false and all the others true. We call it
+the clause's own assignment. Adding more clauses can take that assignment away, if a new
+clause is false under it too. It can never give one back. So as soon as any clause has no
+assignment of its own, the CNF is thrown away.
+
+**Every new clause must make progress.** The goal is a CNF that no assignment satisfies.
+Take any one assignment that still satisfies the CNF. Sooner or later, some added clause has
+to be false under it. So the search picks one such assignment, and tries only the clauses
+that are false under it.
+
+Two CNFs are in the same class if renaming and flipping variables turns one into the other.
+To find this out, each CNF is drawn as a graph with coloured vertices.
+[canonaut](https://github.com/um-univie/canonaut) then redraws the graph in a standard way,
+so that CNFs of the same class give the same graph. canonaut, by Manuel Uhlir and Christoph
+Flamm, is a Rust implementation of the [nauty](https://pallini.di.uniroma1.it/) algorithm. See normal-form's page on
 [isomorphism](https://vaibhavkarve.github.io/normal-form/isomorphism/).
 
 Enumeration needs no SAT solver.
 
 ## 2. Pick the first of each class
 
-The CNF that nauty picks depends on its version, and is hard to reproduce. So each class is
-rewritten in a form that anyone can compute:
+Which CNF of a class nauty picks depends on the version of nauty, and it is hard to work out
+by hand. So the catalogue stores a CNF that anyone can find, using these steps:
 
 1. Sort the integers of each clause, so that `[2, -1]` becomes `[-1, 2]`.
 2. Sort the clauses as lists. So `[-2]` comes before `[-2, 1]`, which comes before `[-1]`.
@@ -61,7 +69,8 @@ def first_of_class(clauses: Clauses, n: int) -> Clauses:
 assert first_of_class(((1,), (-1, 2), (-2,)), 2) == ((-2,), (-1,), (1, 2))
 ```
 
-The number of renamings that give the first CNF is also the number of automorphisms.
+An *automorphism* is a renaming and flipping that leaves a CNF unchanged. To count them,
+count how many of the renamings and flippings above give the first CNF.
 
 ## 3. Check the result
 
