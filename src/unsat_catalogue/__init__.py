@@ -41,7 +41,8 @@ class Entry(NamedTuple):
         n: the number of variables.
         m: the number of clauses.
         clauses: the canonical form of the CNF.
-        automorphisms: how many renamings and flips leave the CNF unchanged.
+        automorphisms: how many ways of renaming and flipping variables give back
+            the same CNF.
     """
 
     id: str
@@ -152,10 +153,13 @@ class Catalogue:
         return map(_entry, rows)
 
     def find(self, clauses: Iterable[Iterable[int]]) -> Entry | None:
-        """Return the entry that is a renaming and flipping of a CNF, or `None`.
+        """Return the entry in the same class as a CNF, or `None`.
+
+        Two CNFs are in the same class if renaming and flipping variables turns one into
+        the other.
 
         `None` means that the CNF is not minimally unsatisfiable, or that it has more
-        variables than the catalogue covers. Variables can be any positive integers.
+        variables than the catalogue has. Variables can be any positive integers.
         """
         largest: int = self._connection.execute("SELECT max(n) FROM entries").fetchone()[0]
         try:

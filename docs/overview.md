@@ -14,17 +14,19 @@ true.
 ## Why the minimal ones
 
 Every unsatisfiable CNF contains a minimally unsatisfiable one, called an *unsatisfiable
-core*. So the minimal ones are the basic reasons for unsatisfiability. A list of the small
-ones is a list of all the small reasons.
+core*. The core is the reason why the whole CNF is unsatisfiable. So a list of the
+small ones shows every way that a few variables can make a CNF unsatisfiable.
 
-## One CNF for each shape
+## One CNF for each class
 
-Renaming variables, or swapping a variable with its negation everywhere, changes how a CNF
-is written but not how it behaves. The catalogue keeps one CNF for each such class.
+You can rename the variables of a CNF. You can also *flip* a variable, which means swapping
+it with its negation everywhere. Neither changes whether the CNF is satisfiable. CNFs that
+turn into each other this way form a *class*, and the catalogue keeps one CNF from each
+class. That CNF is called an *entry*.
 
 <figure class="fig">
 --8<-- "docs/assets/figures/classes.svg"
-<figcaption><strong>Figure 1. Three ways to write one entry.</strong> Each CNF at the top turns into the entry by flipping variables. Renaming variables makes no difference either.</figcaption>
+<figcaption><strong>Figure 1. Three ways to write one entry.</strong> Flipping variables turns each CNF at the top into the entry at the bottom, so all of them are in one class.</figcaption>
 </figure>
 
 Here are all the classes with one and with two variables. The columns a and b are the
@@ -49,24 +51,25 @@ variables 1 and 2.
 --8<-- "docs/assets/figures/plot-2-2.svg"
 </div>
 </div>
-<figcaption><strong>Figure 2. The four smallest entries.</strong> Each row is a clause. All of a CNF's clauses are highlighted, because a minimally unsatisfiable CNF is its own unsatisfiable core.</figcaption>
+<figcaption><strong>Figure 2. The four smallest entries.</strong> Each row is a clause. Every clause is highlighted, because all of them are needed to make the CNF unsatisfiable.</figcaption>
 </figure>
 
 ## What you can do with it
 
 | Use | How the data helps |
 | --- | --- |
-| Test a SAT solver | Every entry must be reported unsatisfiable, and satisfiable with any clause removed |
-| Test a core extractor | The only core of an entry is the entry itself |
-| Teach | Every small example of unsatisfiability is here, and can be checked by hand |
-| Explore a conjecture | Check a claim about minimally unsatisfiable CNFs against every small case |
-| Recognise a pattern | Find out which entry a CNF from your own work is |
-| Study graphs of CNFs | Start from a complete list for work such as [GraphSAT](https://arxiv.org/abs/2105.11390) |
+| Test a SAT solver | It should call every entry unsatisfiable. With any one clause removed, it should call it satisfiable |
+| Test a core extractor | Given an entry, it should return all of its clauses |
+| Teach | The examples are small enough to check by hand |
+| Explore a conjecture | Test your claim on every small minimally unsatisfiable CNF |
+| Recognise a pattern | Look up a CNF from your own work to see which entry matches it |
+| Study graphs of CNFs | Use the complete list in work such as [GraphSAT](https://arxiv.org/abs/2105.11390) |
 
 [Questions you can answer](examples.md) has code for several of these.
 
 ## What it does not cover
 
-The catalogue stops at 4 variables. It does not list unsatisfiable CNFs that have a clause
-to spare. Each of those contains a minimally unsatisfiable CNF, which is an entry here, up to
-renaming and flipping, if it has at most 4 variables.
+The catalogue stops at 4 variables. It also leaves out unsatisfiable CNFs that are not
+minimal, which means that some clause can be removed and the rest is still unsatisfiable.
+Such a CNF contains a minimally unsatisfiable one. If that one has at most 4 variables, you
+can find it in the catalogue.

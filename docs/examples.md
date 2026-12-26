@@ -1,6 +1,6 @@
 # Questions you can answer
 
-Each example below runs as part of the tests, so its output is what you will get.
+The tests run these examples and check the output shown.
 
 ```python
 from collections import Counter
@@ -13,9 +13,12 @@ catalogue: Catalogue = Catalogue.download()
 
 ## Which clauses make my CNF unsatisfiable, and what shape are they?
 
-Remove clauses as long as the rest stays unsatisfiable. What is left is minimally
-unsatisfiable, so the catalogue has it (if it uses at most 4 variables). This simple test of
-satisfiability tries every assignment, which is fine for a few variables.
+Try removing the clauses one at a time. If the rest is still unsatisfiable, leave the clause
+out. Otherwise, keep it. The clauses that remain are minimally unsatisfiable. If they use at
+most 4 variables, the catalogue has an entry for them.
+
+The function `satisfiable` below tries every assignment. That is fast enough for a few
+variables.
 
 ```python
 from itertools import product
@@ -64,9 +67,10 @@ def core(clauses: list[list[int]]) -> list[list[int]]:
 The smallest is always $n + 1$ and the largest $2^n$. See
 [bounds on the number of clauses](results.md#bounds-on-the-number-of-clauses).
 
-## How many CNFs are there before identifying renamings?
+## How many CNFs are there if renamed ones count separately?
 
-A class with $a$ automorphisms holds $2^n \, n! / a$ different CNFs.
+There are $2^n \, n!$ ways to rename and flip $n$ variables. If $a$ of them give back the
+same CNF, then the class holds $2^n \, n! / a$ different CNFs.
 
 ```pycon
 >>> for n in (1, 2, 3, 4):
@@ -96,7 +100,7 @@ That is the CNF with all 8 clauses on 3 variables.
 
 ## Which entries have only short clauses?
 
-These are the 2-CNFs, whose satisfiability can be decided quickly.
+A CNF with at most two variables in each clause is a 2-CNF. SAT solvers can solve these quickly.
 
 ```pycon
 >>> for n in (1, 2, 3, 4):
@@ -121,8 +125,9 @@ A clause is *Horn* if it has at most one variable that is not negated.
 
 ```
 
-Only one entry is Horn *as written*. Flipping variables changes which clauses are Horn, and
-the catalogue keeps one CNF of each class. So ask whether **some** flipping is Horn:
+Only one entry is Horn *as written*. But flipping a variable can turn a clause that is not
+Horn into one that is. The entry is only one CNF of its class, so check whether **any**
+flipping makes it Horn:
 
 ```python
 def flips_to_horn(entry: Entry) -> bool:
@@ -138,12 +143,13 @@ def flips_to_horn(entry: Entry) -> bool:
 
 ```
 
-The same care applies to any property that flipping can change.
+Do the same for any property that flipping can change.
 
 ## Do two clauses ever fail together?
 
-In a **disjoint** entry (also called *hitting*), every two clauses have a variable with
-opposite signs. So each assignment makes exactly one clause false.
+In a **disjoint** entry (also called *hitting*), any two clauses share a variable that is
+negated in one and not in the other. So no assignment makes both false. Each assignment makes
+exactly one clause false.
 
 ```python
 def disjoint(entry: Entry) -> bool:
@@ -164,8 +170,8 @@ Counter({5: 4, 6: 3, 4: 2, 7: 1, 8: 1})
 
 ## Does my SAT solver agree?
 
-Give your solver each entry, and each entry with one clause removed. Put your solver where
-`satisfiable` is.
+Replace `satisfiable` below with a call to your solver. The check runs it on each entry, and
+on each entry with one clause removed.
 
 ```python
 def check(entry: Entry) -> None:

@@ -13,16 +13,17 @@
 | `n` | integer | The number of variables. They are `1` to `n` |
 | `m` | integer | The number of clauses |
 | `clauses` | list of lists | The CNF. `3` is variable 3 and `-3` is its negation |
-| `automorphisms` | integer | How many renamings and flips leave the CNF unchanged, counting the one that changes nothing |
+| `automorphisms` | integer | How many ways of renaming and flipping variables give back the same CNF. Changing nothing counts as one |
 
-The clauses are written in a fixed order, explained under
-[the first of each class](computation.md#2-pick-the-first-of-each-class). The number at the
-end of an `id` counts the entries with the same `n` and `m` in that order.
+The clauses are written in a fixed order. See
+[how the first CNF of a class is picked](computation.md#2-pick-the-first-of-each-class).
+Entries with the same `n` and `m` are sorted in the same way, and numbered 1, 2, 3 and so on.
+That number is the last part of the `id`.
 
 ## JSON Lines files
 
-The folder [`data/`](https://github.com/vaibhavkarve/unsat-catalogue/tree/main/data) is the
-source of the catalogue.
+The folder [`data/`](https://github.com/vaibhavkarve/unsat-catalogue/tree/main/data) holds
+the original copy of the data. The database is built from it.
 
 | File | Holds |
 | --- | --- |
@@ -30,7 +31,7 @@ source of the catalogue.
 | `VERSION` | The version of the data |
 | `versions.json` | The versions of normal-form and canonaut that computed it |
 
-Each file is complete for its number of variables.
+Each file has every entry with its number of variables.
 
 ```json
 {"id":"mu-2-3-1","n":2,"m":3,"clauses":[[-2],[-1],[1,2]],"automorphisms":2}
@@ -75,6 +76,6 @@ p cnf 2 3
 
 ## Versions
 
-The data and the code have separate versions. A data release is tagged `data-v` and its
-version, and a code release `v` and its version. While the data is at 0.0, a later release
+The data and the code have separate versions. Release tags look like
+`data-v0.0.1` for the data and `v0.1.0` for the code. While the data is at 0.0, a later release
 may change an `id`. Cite the data version that you used.

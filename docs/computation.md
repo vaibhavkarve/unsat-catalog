@@ -74,17 +74,17 @@ count how many of the renamings and flippings above give the first CNF.
 
 ## 3. Check the result
 
-The tests run on every change, and check the data in several independent ways.
+The tests check the data in several ways. They run on every change.
 
-| Check | What it rules out |
+| Check | The mistake it would catch |
 | --- | --- |
-| MiniSat, through [PySAT](https://pysathq.github.io/), finds each entry unsatisfiable, and satisfiable without any one clause | A wrong entry |
-| A separate test with bit masks checks the same | A wrong use of the solver |
-| Each entry is the first of its class, and no two are the same | A repeated class |
-| A plain search over sets of clauses, for up to 3 variables, finds the same classes | A missing class |
+| MiniSat, through [PySAT](https://pysathq.github.io/), finds each entry unsatisfiable, and satisfiable with any one clause removed | A wrong entry |
+| A second test checks the same without a solver | A mistake in how the solver is called |
+| Each entry is the first CNF of its class, and no two entries are the same | A class listed twice |
+| Trying every set of clauses, for up to 3 variables, finds the same classes | A missing class |
 | The disjoint entries give [OEIS A018926](https://oeis.org/A018926) | A missing class, up to 4 variables |
 | The saturated entries give the counts of [Peitl and Szeider](results.md#saturated-entries) | A missing class, up to 4 variables |
-| The generator, run again, writes the same files | A hand edit |
+| Running the generator again writes the same files | A file edited by hand |
 
 The [results page](results.md#checks-against-published-counts) explains the two comparisons
 with published counts.

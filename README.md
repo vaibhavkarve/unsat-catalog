@@ -23,11 +23,12 @@
   <a href="https://0rwx.com/"><img src="https://github.com/vaibhavkarve/unsat-catalogue/raw/main/docs/assets/ai-w.png" width="20" height="20" alt="AI:W, AI collaboration"></a>
 </p>
 
-A catalogue of small **minimally unsatisfiable** CNFs: no assignment satisfies them, but
-removing any one clause makes them satisfiable. Every unsatisfiable CNF contains a
-minimally unsatisfiable CNF among its clauses. The catalogue lists those with up to 4
-variables, and keeps one CNF for all those that differ only by renaming variables and
-flipping their signs.
+This is a catalogue of small **minimally unsatisfiable** CNFs. Such a CNF has no satisfying
+assignment, but if you remove any one of its clauses, it has one. Every unsatisfiable CNF
+contains a minimally unsatisfiable CNF among its clauses.
+
+The catalogue lists those with up to 4 variables. Some CNFs differ only in the names of
+their variables, or in which variables are negated. The catalogue keeps one of them.
 
 | Variables | CNFs |
 | --- | --- |
@@ -41,9 +42,9 @@ Brought to you by [Vaibhav Karve](https://vaibhavkarve.github.io) and
 University of Illinois at Urbana-Champaign.
 
 The CNFs are computed using [normal-form](https://vaibhavkarve.github.io/normal-form/) and
-[canonaut](https://github.com/um-univie/canonaut) by Manuel
-Uhlir and Christoph Flamm, a Rust implementation of the
-[nauty](https://pallini.di.uniroma1.it/) algorithm. Every entry is checked with
+[canonaut](https://github.com/um-univie/canonaut). canonaut, by Manuel Uhlir and Christoph
+Flamm, is a Rust implementation of the [nauty](https://pallini.di.uniroma1.it/) algorithm.
+Every entry is checked with
 [MiniSat](http://minisat.se/) through [PySAT](https://pysathq.github.io/). The code and the
 documentation were written with AI, under the authors' direction.
 

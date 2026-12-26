@@ -47,8 +47,8 @@ an iterator, so it doesn't load everything at once.
 
 ## Find your own CNF
 
-`find` takes clauses with any positive integers as variables. It returns the entry that the
-CNF is a renaming and flipping of.
+`find` takes your own clauses, with any positive integers as variables. It returns the entry
+in the same class as your CNF: the one you get by renaming and flipping its variables.
 
 ```pycon
 >>> catalogue.find([[7], [-7, 9], [-9]]).id

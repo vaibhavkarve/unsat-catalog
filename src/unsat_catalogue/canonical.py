@@ -1,13 +1,16 @@
-"""The CNF that stands for all CNFs that differ only by renaming and flipping variables.
+"""Pick one CNF from each class.
+
+Two CNFs are in the same class if renaming and flipping variables turns one into the other.
+To *flip* a variable is to swap it with its negation everywhere.
 
 A CNF is written as a list of clauses, and a clause as a list of nonzero integers: ``3``
-is variable 3, and ``-3`` is its negation. To put it in order, sort the integers of each
-clause, then sort the clauses as lists. So ``[-2]`` comes before ``[-2, 1]``, which comes
+is variable 3, and ``-3`` is its negation. To sort a CNF, first sort the integers of each
+clause. Then sort the clauses as lists. So ``[-2]`` comes before ``[-2, 1]``, which comes
 before ``[-1]``.
 
-Renaming the variables to ``1`` to ``n``, and flipping some of them, gives up to
-``2**n * n!`` CNFs. The **canonical form** is the one that comes first in that order. It
-needs only the standard library, and can be written in any language.
+Name the variables ``1`` to ``n``. Renaming and flipping them in every possible way gives
+up to ``2**n * n!`` CNFs. Sort each one. The **canonical form** is the CNF that comes first.
+This is simple enough to write in any language.
 """
 
 import functools
@@ -22,11 +25,12 @@ MAX_VARIABLES: int = 5
 
 
 class Canonical(NamedTuple):
-    """The canonical form of a CNF, and its number of symmetries.
+    """The canonical form of a CNF, and its number of automorphisms.
 
     Attributes:
         clauses: the canonical form.
-        automorphisms: how many renamings and flips leave the CNF unchanged.
+        automorphisms: how many ways of renaming and flipping variables give back
+            the same CNF.
     """
 
     clauses: Clauses
