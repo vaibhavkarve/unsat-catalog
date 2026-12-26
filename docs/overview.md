@@ -58,8 +58,8 @@ variables 1 and 2.
 
 | Use | How the data helps |
 | --- | --- |
-| Test a SAT solver | It should call every entry unsatisfiable. With any one clause removed, it should call it satisfiable |
-| Test a core extractor | Given an entry, it should return all of its clauses |
+| Test a SAT solver | The solver should report every entry as unsatisfiable. With any one clause removed, the solver should report satisfiable |
+| Test a core extractor | Given an entry, the extractor should return every clause |
 | Teach | The examples are small enough to check by hand |
 | Explore a conjecture | Test your claim on every small minimally unsatisfiable CNF |
 | Recognise a pattern | Look up a CNF from your own work to see which entry matches it |

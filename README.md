@@ -23,9 +23,9 @@
   <a href="https://0rwx.com/"><img src="https://github.com/vaibhavkarve/unsat-catalogue/raw/main/docs/assets/ai-w.png" width="20" height="20" alt="AI:W, AI collaboration"></a>
 </p>
 
-This is a catalogue of small **minimally unsatisfiable** CNFs. Such a CNF has no satisfying
-assignment, but if you remove any one of its clauses, it has one. Every unsatisfiable CNF
-contains a minimally unsatisfiable CNF among its clauses.
+This is a catalogue of small **minimally unsatisfiable** CNFs. No assignment satisfies such a
+CNF. If you remove any one clause, some assignment satisfies the remaining clauses. Every
+unsatisfiable CNF contains a minimally unsatisfiable CNF among its clauses.
 
 The catalogue lists those with up to 4 variables. Some CNFs differ only in the names of
 their variables, or in which variables are negated. The catalogue keeps one of them.

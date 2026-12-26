@@ -1,7 +1,7 @@
 # Using the Python package
 
-`unsat_catalogue` reads the database. It needs Python 3.11 or newer, and only the standard
-library.
+`unsat_catalogue` reads the database. The package needs Python 3.11 or newer, and only the
+standard library.
 
 ```shell
 pip install git+https://github.com/vaibhavkarve/unsat-catalogue
@@ -34,8 +34,8 @@ True
 
 ## List entries by size
 
-`select` takes the number of variables, the number of clauses, both or neither. It returns
-an iterator, so it doesn't load everything at once.
+`select` takes the number of variables, the number of clauses, both or neither. The method returns
+an iterator, so the entries are not all loaded at once.
 
 ```pycon
 >>> [e.id for e in catalogue.select(n=2)]

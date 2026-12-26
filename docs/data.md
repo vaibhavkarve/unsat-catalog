@@ -48,8 +48,8 @@ entries.
 <figcaption><strong>Figure 2. The tables of the database.</strong></figcaption>
 </figure>
 
-`clauses` is stored as JSON without spaces, such as `[[-2],[-1],[1,2]]`. It is unique, so
-looking up a CNF by its clauses is fast. There is also an index on `n` and `m`.
+`clauses` is stored as JSON without spaces, such as `[[-2],[-1],[1,2]]`. No two entries have the same
+`clauses`, and the database indexes the column, so looking up a CNF by its clauses is fast. There is also an index on `n` and `m`.
 
 ```shell
 gunzip unsat-catalogue.db.gz

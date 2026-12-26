@@ -14,8 +14,8 @@ catalogue: Catalogue = Catalogue.download()
 ## Which clauses make my CNF unsatisfiable, and what shape are they?
 
 Try removing the clauses one at a time. If the rest is still unsatisfiable, leave the clause
-out. Otherwise, keep it. The clauses that remain are minimally unsatisfiable. If they use at
-most 4 variables, the catalogue has an entry for them.
+out. Otherwise, keep it. The clauses that remain are minimally unsatisfiable. If the remaining
+clauses use at most 4 variables, the catalogue has an entry for them.
 
 The function `satisfiable` below tries every assignment. That is fast enough for a few
 variables.
@@ -127,7 +127,7 @@ A clause is *Horn* if it has at most one variable that is not negated.
 
 Only one entry is Horn *as written*. But flipping a variable can turn a clause that is not
 Horn into one that is. The entry is only one CNF of its class, so check whether **any**
-flipping makes it Horn:
+flipping makes the entry Horn:
 
 ```python
 def flips_to_horn(entry: Entry) -> bool:

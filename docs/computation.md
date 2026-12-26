@@ -13,16 +13,49 @@ time. At every step it keeps only one CNF from each class.
 
 Trying every clause at every step would take too long, so two rules skip most of them.
 
-**Every clause must stay needed.** In a minimally unsatisfiable CNF, each clause is needed:
-there is some assignment that makes this clause false and all the others true. We call it
-the clause's own assignment. Adding more clauses can take that assignment away, if a new
-clause is false under it too. It can never give one back. So as soon as any clause has no
-assignment of its own, the CNF is thrown away.
+### Rule 1: every clause must stay needed
 
-**Every new clause must make progress.** The goal is a CNF that no assignment satisfies.
-Take any one assignment that still satisfies the CNF. Sooner or later, some added clause has
-to be false under it. So the search picks one such assignment, and tries only the clauses
-that are false under it.
+In a minimally unsatisfiable CNF, every clause is needed. This means that for each clause,
+some assignment makes that clause false and all the other clauses true. We call such an
+assignment the clause's *own assignment*.
+
+For example, take the CNF with the single clause $(1 \vee 2)$. The assignment with 1 false
+and 2 false is the clause's own assignment. Now add the clause $(1)$. The same assignment
+makes $(1)$ false too, so the assignment no longer belongs to $(1 \vee 2)$ alone. Every
+other assignment makes $(1 \vee 2)$ true. So $(1 \vee 2)$ has no own assignment left.
+
+Adding further clauses can't help: the two clauses $(1)$ and $(1 \vee 2)$ will still be false
+together. So whenever a clause has no own assignment, the search throws the CNF away.
+
+### Rule 2: every new clause must make progress
+
+The goal is a CNF that no assignment satisfies. If some assignment still satisfies the CNF,
+then a later clause must make that assignment false. So the search picks one satisfying
+assignment, and adds only clauses that are false under that assignment.
+
+For example, take $(\neg 1) \wedge (\neg 2)$. The only satisfying assignment has 1 false
+and 2 false. Three clauses are false under this assignment: $(1)$, $(2)$ and $(1 \vee 2)$.
+The search tries only these three.
+
+- If the search adds $(1)$, then $(\neg 2)$ is left with no own assignment. Rule 1 throws
+  this CNF away.
+- If the search adds $(2)$, then $(\neg 1)$ is left with no own assignment. Rule 1 throws
+  this CNF away too.
+- If the search adds $(1 \vee 2)$, then no assignment satisfies the CNF, and every clause
+  still has its own assignment.
+
+The last CNF is therefore minimally unsatisfiable. It is the entry `mu-2-3-1`:
+
+| Value of 1 | Value of 2 | False clauses in $(\neg 1) \wedge (\neg 2) \wedge (1 \vee 2)$ |
+| --- | --- | --- |
+| false | false | $(1 \vee 2)$ only |
+| true | false | $(\neg 1)$ only |
+| false | true | $(\neg 2)$ only |
+| true | true | $(\neg 1)$ and $(\neg 2)$ |
+
+Each of the first three rows is the own assignment of one clause.
+
+### Telling classes apart
 
 Two CNFs are in the same class if renaming and flipping variables turns one into the other.
 To find this out, each CNF is drawn as a graph with coloured vertices.
@@ -35,8 +68,8 @@ Enumeration needs no SAT solver.
 
 ## 2. Pick the first of each class
 
-Which CNF of a class nauty picks depends on the version of nauty, and it is hard to work out
-by hand. So the catalogue stores a CNF that anyone can find, using these steps:
+Which CNF of a class nauty picks depends on the version of nauty. That choice is also hard
+to work out by hand. So the catalogue stores a CNF that anyone can find, using these steps:
 
 1. Sort the integers of each clause, so that `[2, -1]` becomes `[-1, 2]`.
 2. Sort the clauses as lists. So `[-2]` comes before `[-2, 1]`, which comes before `[-1]`.
