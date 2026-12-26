@@ -11,5 +11,10 @@ generate the data, and to read it.
 - There are two versions. The data's is in `data/VERSION` and `unsat_catalogue.DATA_VERSION`,
   and the code's is in `pyproject.toml`. A change to `data/` must raise the data version.
   The data stays at 0.0.x until it is stable; until then an `id` may change.
+- Python examples in the README and the docs are run by `tests/test_docs.py`. Add a new page
+  with examples to `PAGES` there.
+- After a change to `data/` or to `docs/assets/figures/generate.py`, run `just figures`.
+- Write simple, modest sentences that stay true over time.
+- A plot of an unsatisfiable CNF always has its unsatisfiable core highlighted.
 - Annotate every variable, parameter and return type. Make every `bool` parameter
   keyword-only. 100% branch coverage is required.

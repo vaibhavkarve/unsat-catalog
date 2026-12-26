@@ -1,0 +1,39 @@
+<svg viewBox="0 0 400 346" role="img" aria-label="Bar chart of the number of entries with 4 variables for each number of clauses." xmlns="http://www.w3.org/2000/svg">
+<text x="1" y="17" text-anchor="start" class="small muted">Entries with 4 variables, by number of clauses</text>
+<text x="78" y="44" text-anchor="end" class="small">5 clauses</text>
+<rect x="86" y="30" width="2" height="18" rx="2" class="blue"/>
+<text x="94" y="44" text-anchor="start" class="small">86</text>
+<text x="78" y="70" text-anchor="end" class="small">6 clauses</text>
+<rect x="86" y="56" width="7.17318" height="18" rx="2" class="blue"/>
+<text x="99.1732" y="70" text-anchor="start" class="small">365</text>
+<text x="78" y="96" text-anchor="end" class="small">7 clauses</text>
+<rect x="86" y="82" width="31.6209" height="18" rx="2" class="blue"/>
+<text x="123.621" y="96" text-anchor="start" class="small">1,609</text>
+<text x="78" y="122" text-anchor="end" class="small">8 clauses</text>
+<rect x="86" y="108" width="110.094" height="18" rx="2" class="blue"/>
+<text x="202.094" y="122" text-anchor="start" class="small">5,602</text>
+<text x="78" y="148" text-anchor="end" class="small">9 clauses</text>
+<rect x="86" y="134" width="206.745" height="18" rx="2" class="blue"/>
+<text x="298.745" y="148" text-anchor="start" class="small">10,520</text>
+<text x="78" y="174" text-anchor="end" class="small">10 clauses</text>
+<rect x="86" y="160" width="250" height="18" rx="2" class="blue"/>
+<text x="342" y="174" text-anchor="start" class="small">12,721</text>
+<text x="78" y="200" text-anchor="end" class="small">11 clauses</text>
+<rect x="86" y="186" width="150.283" height="18" rx="2" class="blue"/>
+<text x="242.283" y="200" text-anchor="start" class="small">7,647</text>
+<text x="78" y="226" text-anchor="end" class="small">12 clauses</text>
+<rect x="86" y="212" width="59.39" height="18" rx="2" class="blue"/>
+<text x="151.39" y="226" text-anchor="start" class="small">3,022</text>
+<text x="78" y="252" text-anchor="end" class="small">13 clauses</text>
+<rect x="86" y="238" width="11.3395" height="18" rx="2" class="blue"/>
+<text x="103.34" y="252" text-anchor="start" class="small">577</text>
+<text x="78" y="278" text-anchor="end" class="small">14 clauses</text>
+<rect x="86" y="264" width="2" height="18" rx="2" class="blue"/>
+<text x="94" y="278" text-anchor="start" class="small">66</text>
+<text x="78" y="304" text-anchor="end" class="small">15 clauses</text>
+<rect x="86" y="290" width="2" height="18" rx="2" class="blue"/>
+<text x="94" y="304" text-anchor="start" class="small">4</text>
+<text x="78" y="330" text-anchor="end" class="small">16 clauses</text>
+<rect x="86" y="316" width="2" height="18" rx="2" class="blue"/>
+<text x="94" y="330" text-anchor="start" class="small">1</text>
+</svg>

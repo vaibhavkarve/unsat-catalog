@@ -41,6 +41,36 @@ jobs:
       - run: uv run --locked ruff format --check .
       - run: uv run --locked ty check --output-format github
 
+  docs:
+    name: Build docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0  # git-revision-date plugin needs full history.
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked --python 3.11
+      - run: uv run --locked mkdocs build --strict
+
+  install:
+    name: Install without dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: The package imports with only the standard library
+        run: |
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install .
+          /tmp/venv/bin/pip list
+          cd /tmp
+          /tmp/venv/bin/python -c 'import unsat_catalogue'
+
   data:
     name: Data
     runs-on: ubuntu-latest

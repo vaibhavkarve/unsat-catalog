@@ -1,9 +1,31 @@
-# unsat-catalogue
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/vaibhavkarve/unsat-catalogue/raw/main/docs/assets/brand/banner-dark.svg">
+    <img src="https://github.com/vaibhavkarve/unsat-catalogue/raw/main/docs/assets/brand/banner-light.svg" width="640" alt="unsat-catalogue: small minimally unsatisfiable CNFs">
+  </picture>
+</h1>
+
+<!-- --8<-- [start:docs] -->
+<p>
+  <a href="https://github.com/vaibhavkarve/unsat-catalogue/releases"><img src="https://img.shields.io/badge/data-0.0.1-e8702a" alt="Data version 0.0.1"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalogue/releases"><img src="https://img.shields.io/badge/code-0.1.0-2a9d8f" alt="Code version 0.1.0"></a>
+  <img src="https://img.shields.io/badge/python-3.11%2B-3a7bd5" alt="Python 3.11 and newer">
+  <a href="https://github.com/vaibhavkarve/unsat-catalogue/actions/workflows/ci.yml"><img src="https://github.com/vaibhavkarve/unsat-catalogue/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalogue/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/coverage-100%25-2a9d8f" alt="Test coverage: 100%"></a>
+  <a href="https://vaibhavkarve.github.io/unsat-catalogue/"><img src="https://img.shields.io/badge/docs-mkdocs-3a7bd5" alt="Documentation"></a>
+  <br>
+  <a href="https://github.com/vaibhavkarve/unsat-catalogue/blob/main/LICENSE"><img src="https://img.shields.io/badge/code%20license-GPL--3.0--or--later-6c5ce7" alt="Code license: GPL-3.0-or-later"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalogue/blob/main/data/LICENSE"><img src="https://img.shields.io/badge/data%20license-CC%20BY%204.0-6c5ce7" alt="Data license: CC BY 4.0"></a>
+  <a href="https://peps.python.org/pep-0561/"><img src="https://img.shields.io/badge/types-typed-2a9d8f" alt="Typed (PEP 561)"></a>
+  <a href="https://github.com/astral-sh/ty"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ty/main/assets/badge/v0.json" alt="Checked with ty"></a>
+  <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Linted with Ruff"></a>
+  <a href="https://github.com/astral-sh/uv"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json" alt="Managed with uv"></a>
+  <a href="https://0rwx.com/"><img src="https://github.com/vaibhavkarve/unsat-catalogue/raw/main/docs/assets/ai-w.png" width="20" height="20" alt="AI:W, AI collaboration"></a>
+</p>
 
 A catalogue of small **minimally unsatisfiable** CNFs: no assignment satisfies them, but
-removing any one clause makes them satisfiable. Every unsatisfiable CNF contains one.
-
-The catalogue has one CNF for all those that differ only by renaming variables and flipping
+removing any one clause makes them satisfiable. Every unsatisfiable CNF contains one. The
+catalogue has one CNF for all those that differ only by renaming variables and flipping
 their signs.
 
 | Variables | CNFs |
@@ -13,43 +35,19 @@ their signs.
 | 3 | 39 |
 | 4 | 42,220 |
 
-## Get the data
+Brought to you by [Vaibhav Karve](https://vaibhavkarve.github.io) and
+[Anil N. Hirani](https://faculty.math.illinois.edu/~hirani/), Department of Mathematics,
+University of Illinois at Urbana-Champaign.
 
-- **As text:** [`data/`](data) has one [JSON Lines](https://jsonlines.org/) file per number of
-  variables.
-- **As a database:** each [data release](https://github.com/vaibhavkarve/unsat-catalogue/releases)
-  has `unsat-catalogue.db.gz`, a gzipped SQLite database.
+The CNFs are computed using [normal-form](https://vaibhavkarve.github.io/normal-form/) and
+[canonaut](https://pypi.org/project/canonaut/), a port of
+[nauty](https://pallini.di.uniroma1.it/). Every entry is checked with
+[MiniSat](http://minisat.se/) through [PySAT](https://pysathq.github.io/). The code and the
+documentation were written with AI, under the authors' direction.
 
-One line looks like this. A negative number is a negated variable.
+## Quick start
 
-```json
-{"id":"mu-2-3-1","n":2,"m":3,"clauses":[[-2],[-1],[1,2]],"automorphisms":2}
-```
-
-| Field | Meaning |
-| --- | --- |
-| `id` | `mu-<variables>-<clauses>-<number>` |
-| `n` | The number of variables |
-| `m` | The number of clauses |
-| `clauses` | The CNF |
-| `automorphisms` | How many renamings and flips leave the CNF unchanged |
-
-The database has the same fields in the table `entries`, with `clauses` as JSON without
-spaces. The table `meta` has the versions.
-
-```shell
-sqlite3 unsat-catalogue.db "SELECT id, clauses FROM entries WHERE n = 3 AND m = 4"
-```
-
-## Which CNF stands for a class
-
-Sort the numbers in each clause, then sort the clauses as lists. Of all the renamings and
-flips of a CNF, the catalogue holds the one that comes first. So you can find your own CNF
-in it from any language: try every renaming and flip, keep the first, and look it up.
-
-## Python
-
-The package needs only the standard library.
+The package needs only Python's standard library.
 
 ```shell
 pip install git+https://github.com/vaibhavkarve/unsat-catalogue
@@ -64,19 +62,24 @@ with Catalogue.download() as catalogue:
     print(catalogue.find([[7], [-7, 9], [-9]]))
 ```
 
-## Versions
+You don't need Python to use the data: [`data/`](https://github.com/vaibhavkarve/unsat-catalogue/tree/main/data)
+has [JSON Lines](https://jsonlines.org/) files, and each
+[release](https://github.com/vaibhavkarve/unsat-catalogue/releases) has a SQLite database.
 
-The data and the code have their own versions. Data releases are tagged `data-v0.0.1`, and
-code releases `v0.1.0`. While the data is at 0.0, an `id` may still change.
+## Documentation
 
-## How it is built
+The [documentation site](https://vaibhavkarve.github.io/unsat-catalogue/) explains
+[what the data is for](https://vaibhavkarve.github.io/unsat-catalogue/overview/),
+[how it is structured](https://vaibhavkarve.github.io/unsat-catalogue/data/),
+[how to use the package](https://vaibhavkarve.github.io/unsat-catalogue/sdk/),
+[how it was computed](https://vaibhavkarve.github.io/unsat-catalogue/computation/),
+[questions it can answer](https://vaibhavkarve.github.io/unsat-catalogue/examples/) and
+[the results](https://vaibhavkarve.github.io/unsat-catalogue/results/).
 
-[`scripts/generate.py`](scripts/generate.py) lists the CNFs with
-[normal-form](https://github.com/vaibhavkarve/normal-form), and writes each in the order
-above. To build it again, install [uv](https://docs.astral.sh/uv/) and run
-`uv run python scripts/generate.py`.
+## Versions and licences
 
-## Licence
-
-The code is under [GPL-3.0-or-later](LICENSE). The data is under
-[CC BY 4.0](data/LICENSE).
+The data and the code have their own versions. While the data is at 0.0, an `id` may still
+change. The code is under
+[GPL-3.0-or-later](https://github.com/vaibhavkarve/unsat-catalogue/blob/main/LICENSE). The
+data is under [CC BY 4.0](https://github.com/vaibhavkarve/unsat-catalogue/blob/main/data/LICENSE).
+<!-- --8<-- [end:docs] -->
