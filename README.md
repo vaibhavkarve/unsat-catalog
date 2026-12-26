@@ -1,2 +1,88 @@
-# unsat-catalogue
-A catalogue of small minimally unsatisfiable CNFs, one per isomorphism class
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/vaibhavkarve/unsat-catalogue/raw/main/docs/assets/brand/banner-dark.svg">
+    <img src="https://github.com/vaibhavkarve/unsat-catalogue/raw/main/docs/assets/brand/banner-light.svg" width="640" alt="unsat-catalogue: small minimally unsatisfiable CNFs">
+  </picture>
+</h1>
+
+<!-- --8<-- [start:docs] -->
+<p>
+  <a href="https://github.com/vaibhavkarve/unsat-catalogue/releases"><img src="https://img.shields.io/badge/data-0.0.1-e8702a" alt="Data version 0.0.1"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalogue/releases"><img src="https://img.shields.io/badge/code-0.1.0-2a9d8f" alt="Code version 0.1.0"></a>
+  <img src="https://img.shields.io/badge/python-3.11%2B-3a7bd5" alt="Python 3.11 and newer">
+  <a href="https://github.com/vaibhavkarve/unsat-catalogue/actions/workflows/ci.yml"><img src="https://github.com/vaibhavkarve/unsat-catalogue/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalogue/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/coverage-100%25-2a9d8f" alt="Test coverage: 100%"></a>
+  <a href="https://vaibhavkarve.github.io/unsat-catalogue/"><img src="https://img.shields.io/badge/docs-mkdocs-3a7bd5" alt="Documentation"></a>
+  <br>
+  <a href="https://github.com/vaibhavkarve/unsat-catalogue/blob/main/LICENSE"><img src="https://img.shields.io/badge/code%20license-GPL--3.0--or--later-6c5ce7" alt="Code license: GPL-3.0-or-later"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalogue/blob/main/data/LICENSE"><img src="https://img.shields.io/badge/data%20license-CC%20BY%204.0-6c5ce7" alt="Data license: CC BY 4.0"></a>
+  <a href="https://peps.python.org/pep-0561/"><img src="https://img.shields.io/badge/types-typed-2a9d8f" alt="Typed (PEP 561)"></a>
+  <a href="https://github.com/astral-sh/ty"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ty/main/assets/badge/v0.json" alt="Checked with ty"></a>
+  <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Linted with Ruff"></a>
+  <a href="https://github.com/astral-sh/uv"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json" alt="Managed with uv"></a>
+  <a href="https://0rwx.com/"><img src="https://github.com/vaibhavkarve/unsat-catalogue/raw/main/docs/assets/ai-w.png" width="20" height="20" alt="AI:W, AI collaboration"></a>
+</p>
+
+This is a catalogue of small **minimally unsatisfiable** CNFs. No assignment satisfies such a
+CNF. If you remove any one clause, some assignment satisfies the remaining clauses. Every
+unsatisfiable CNF contains a minimally unsatisfiable CNF among its clauses.
+
+The catalogue lists those with up to 4 variables. Some CNFs differ only in the names of
+their variables, or in which variables are negated. The catalogue keeps one of them.
+
+| Variables | CNFs |
+| --- | --- |
+| 1 | 1 |
+| 2 | 3 |
+| 3 | 39 |
+| 4 | 42,220 |
+
+Brought to you by [Vaibhav Karve](https://vaibhavkarve.github.io) and
+[Anil N. Hirani](https://faculty.math.illinois.edu/~hirani/), Department of Mathematics,
+University of Illinois at Urbana-Champaign.
+
+The CNFs are computed using [normal-form](https://vaibhavkarve.github.io/normal-form/) and
+[canonaut](https://github.com/um-univie/canonaut). canonaut, by Manuel Uhlir and Christoph
+Flamm, is a Rust implementation of the [nauty](https://pallini.di.uniroma1.it/) algorithm.
+Every entry is checked with
+[MiniSat](http://minisat.se/) through [PySAT](https://pysathq.github.io/). The code and the
+documentation were written with AI, under the authors' direction.
+
+## Quick start
+
+The package needs only Python's standard library.
+
+```shell
+pip install git+https://github.com/vaibhavkarve/unsat-catalogue
+```
+
+```python
+from unsat_catalogue import Catalogue
+
+with Catalogue.download() as catalogue:
+    print(catalogue.get("mu-2-3-1"))
+    print(len(list(catalogue.select(n=3, m=4))))
+    print(catalogue.find([[7], [-7, 9], [-9]]))
+```
+
+You don't need Python to use the data: [`data/`](https://github.com/vaibhavkarve/unsat-catalogue/tree/main/data)
+has [JSON Lines](https://jsonlines.org/) files, and each
+[release](https://github.com/vaibhavkarve/unsat-catalogue/releases) has a SQLite database.
+
+## Documentation
+
+The [documentation site](https://vaibhavkarve.github.io/unsat-catalogue/) explains
+[what the data is for](https://vaibhavkarve.github.io/unsat-catalogue/overview/),
+[how it is structured](https://vaibhavkarve.github.io/unsat-catalogue/data/),
+[how to use the package](https://vaibhavkarve.github.io/unsat-catalogue/sdk/),
+[how it was computed](https://vaibhavkarve.github.io/unsat-catalogue/computation/),
+[questions it can answer](https://vaibhavkarve.github.io/unsat-catalogue/examples/) and
+[the results](https://vaibhavkarve.github.io/unsat-catalogue/results/).
+
+## Versions and licences
+
+The data and the code have their own versions. While the data is at 0.0, an `id` may still
+change. The code is under
+[GPL-3.0-or-later](https://github.com/vaibhavkarve/unsat-catalogue/blob/main/LICENSE). The
+data is under [CC BY 4.0](https://github.com/vaibhavkarve/unsat-catalogue/blob/main/data/LICENSE).
+<!-- --8<-- [end:docs] -->

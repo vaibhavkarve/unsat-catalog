@@ -1,0 +1,15 @@
+<svg viewBox="0 0 400 138" role="img" aria-label="Bar chart, on a log scale, of the number of entries for 1 to 4 variables: 1, 3, 39, 42,220." xmlns="http://www.w3.org/2000/svg">
+<text x="1" y="17" text-anchor="start" class="small muted">Entries, on a log scale</text>
+<text x="78" y="44" text-anchor="end" class="small">n = 1</text>
+<rect x="86" y="30" width="2" height="18" rx="2" class="blue"/>
+<text x="94" y="44" text-anchor="start" class="small">1</text>
+<text x="78" y="70" text-anchor="end" class="small">n = 2</text>
+<rect x="86" y="56" width="25.7874" height="18" rx="2" class="blue"/>
+<text x="117.787" y="70" text-anchor="start" class="small">3</text>
+<text x="78" y="96" text-anchor="end" class="small">n = 3</text>
+<rect x="86" y="82" width="85.9939" height="18" rx="2" class="blue"/>
+<text x="177.994" y="96" text-anchor="start" class="small">39</text>
+<text x="78" y="122" text-anchor="end" class="small">n = 4</text>
+<rect x="86" y="108" width="250" height="18" rx="2" class="blue"/>
+<text x="342" y="122" text-anchor="start" class="small">42,220</text>
+</svg>

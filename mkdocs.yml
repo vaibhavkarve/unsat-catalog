@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://squidfunk.github.io/mkdocs-material/schema.json
+
+site_name: unsat-catalogue
+site_description: A catalogue of small minimally unsatisfiable CNFs, one per isomorphism class.
+site_url: https://vaibhavkarve.github.io/unsat-catalogue/
+
+repo_url: https://github.com/vaibhavkarve/unsat-catalogue
+repo_name: vaibhavkarve/unsat-catalogue
+
+theme:
+  name: material
+  logo: assets/brand/logo.svg
+  favicon: assets/brand/favicon.svg
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+- search
+- mkdocstrings:
+    handlers:
+      python:
+        paths: [src]
+        options:
+          show_signature_annotations: true
+          separate_signature: true
+- git-revision-date-localized:
+    enable_creation_date: false
+
+# Together with `mkdocs build --strict`, fail on a link to a heading that doesn't exist.
+validation:
+  anchors: warn
+
+watch:
+- src
+- README.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      check_paths: true
+  - pymdownx.superfences
+  - tables
+
+nav:
+    - Home: index.md
+    - What the data is: overview.md
+    - How it is structured: data.md
+    - Python package:
+        - Guide: sdk.md
+        - API reference: api.md
+    - Questions you can answer: examples.md
+    - How it was computed: computation.md
+    - Results and references: results.md
+
+# The script that draws the figures is not part of the site.
+exclude_docs: |
+  *.py
+  tex-glyphs.json
+
+extra_css:
+  - stylesheets/figures.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra:
+  social:
+    - icon: fontawesome/solid/globe
+      link: https://vaibhavkarve.github.io/
+      name: Vaibhav Karve
+    - icon: fontawesome/solid/user
+      link: https://faculty.math.illinois.edu/~hirani/
+      name: Anil N. Hirani
+    - icon: fontawesome/brands/github
+      link: https://github.com/vaibhavkarve
+      name: Vaibhav's GitHub
+
+copyright: >
+  Brought to you by <a href="https://vaibhavkarve.github.io">Vaibhav Karve</a> and
+  <a href="https://faculty.math.illinois.edu/~hirani/">Anil N. Hirani</a>.
+  Computed using <a href="https://vaibhavkarve.github.io/normal-form/">normal-form</a> and
+  <a href="https://github.com/um-univie/canonaut">canonaut</a>.

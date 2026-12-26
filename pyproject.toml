@@ -1,0 +1,61 @@
+[project]
+name = "unsat-catalogue"
+version = "0.1.0"
+description = "A catalogue of small minimally unsatisfiable CNFs, one per isomorphism class"
+authors = [{ name = "Vaibhav Karve", email = "vkarve@protonmail.com" }]
+readme = "README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/vaibhavkarve/unsat-catalogue"
+
+[dependency-groups]
+# Only the generator, `scripts/generate.py`, needs normal-form.
+dev = [
+  "normal-form[isomorphism,plot]>=0.7.12,<1",
+  # normal-form depends on PySAT too. The tests use its MiniSat solver directly.
+  "python-sat>=1.8.dev0,<2",
+  "hypothesis>=6.100,<7",
+  "pytest>=8,<10",
+  "pytest-cov",
+  "ruff",
+  "ty",
+]
+docs = [
+  "mkdocs-git-revision-date-localized-plugin>=1.6.2,<2",
+  "mkdocs-material>=9,<10",
+  "mkdocstrings[python]>=1.0,<2",
+]
+
+[tool.uv]
+default-groups = ["dev", "docs"]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+addopts = "--cov=src --cov=scripts --cov=docs --cov=tests --cov-branch --cov-report=term-missing:skip-covered --cov-fail-under=100"
+
+[tool.coverage.report]
+exclude_also = ['if __name__ == "__main__":']
+
+[tool.ruff]
+line-length = 95
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "D", "ANN", "FBT"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "FBT001", "FBT003"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ty.environment]
+python-version = "3.11"

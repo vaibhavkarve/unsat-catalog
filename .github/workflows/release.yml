@@ -1,0 +1,57 @@
+name: Release
+
+# After a merge to main, release each version that has no tag yet: the data as
+# data-v<data/VERSION>, and the code as v<version in pyproject.toml>.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    name: Release data and code
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked --python 3.11
+      - name: Release the data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="data-v$(cat data/VERSION)"
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          uv run --locked python -m unsat_catalogue.bundle data dist
+          gh release create "$tag" dist/unsat-catalogue.db.gz --target "$GITHUB_SHA" \
+            --title "Data $(cat data/VERSION)" \
+            --notes "The catalogue as a gzipped SQLite database."
+      - name: Release the code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(uv version --short)"
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Code $tag" --generate-notes
+
+  docs:
+    name: Deploy docs to GitHub Pages
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # git-revision-date plugin needs full history.
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked --python 3.11
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - run: uv run --locked mkdocs gh-deploy --force

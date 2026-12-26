@@ -1,0 +1,18 @@
+<svg viewBox="0 0 400 164" role="img" aria-label="Bar chart of the number of entries with 3 variables for each number of clauses." xmlns="http://www.w3.org/2000/svg">
+<text x="1" y="17" text-anchor="start" class="small muted">Entries with 3 variables, by number of clauses</text>
+<text x="78" y="44" text-anchor="end" class="small">4 clauses</text>
+<rect x="86" y="30" width="192.308" height="18" rx="2" class="blue"/>
+<text x="284.308" y="44" text-anchor="start" class="small">10</text>
+<text x="78" y="70" text-anchor="end" class="small">5 clauses</text>
+<rect x="86" y="56" width="230.769" height="18" rx="2" class="blue"/>
+<text x="322.769" y="70" text-anchor="start" class="small">12</text>
+<text x="78" y="96" text-anchor="end" class="small">6 clauses</text>
+<rect x="86" y="82" width="250" height="18" rx="2" class="blue"/>
+<text x="342" y="96" text-anchor="start" class="small">13</text>
+<text x="78" y="122" text-anchor="end" class="small">7 clauses</text>
+<rect x="86" y="108" width="57.6923" height="18" rx="2" class="blue"/>
+<text x="149.692" y="122" text-anchor="start" class="small">3</text>
+<text x="78" y="148" text-anchor="end" class="small">8 clauses</text>
+<rect x="86" y="134" width="19.2308" height="18" rx="2" class="blue"/>
+<text x="111.231" y="148" text-anchor="start" class="small">1</text>
+</svg>

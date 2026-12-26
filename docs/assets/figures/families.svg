@@ -1,0 +1,33 @@
+<svg viewBox="0 0 400 342" role="img" aria-label="Bar chart of all, saturated and disjoint entries for 2, 3 and 4 variables." xmlns="http://www.w3.org/2000/svg">
+<text x="1" y="17" text-anchor="start" class="small muted">Entries in each family, on a log scale</text>
+<text x="1" y="44" text-anchor="start" class="small bold">n = 2</text>
+<text x="78" y="68" text-anchor="end" class="small">all</text>
+<rect x="86" y="54" width="25.7874" height="18" rx="2" class="blue"/>
+<text x="117.787" y="68" text-anchor="start" class="small">3</text>
+<text x="78" y="92" text-anchor="end" class="small">saturated</text>
+<rect x="86" y="78" width="16.2701" height="18" rx="2" class="orange"/>
+<text x="108.27" y="92" text-anchor="start" class="small">2</text>
+<text x="78" y="116" text-anchor="end" class="small">disjoint</text>
+<rect x="86" y="102" width="16.2701" height="18" rx="2" class="teal"/>
+<text x="108.27" y="116" text-anchor="start" class="small">2</text>
+<text x="1" y="148" text-anchor="start" class="small bold">n = 3</text>
+<text x="78" y="172" text-anchor="end" class="small">all</text>
+<rect x="86" y="158" width="85.9939" height="18" rx="2" class="blue"/>
+<text x="177.994" y="172" text-anchor="start" class="small">39</text>
+<text x="78" y="196" text-anchor="end" class="small">saturated</text>
+<rect x="86" y="182" width="56.2852" height="18" rx="2" class="orange"/>
+<text x="148.285" y="196" text-anchor="start" class="small">11</text>
+<text x="78" y="220" text-anchor="end" class="small">disjoint</text>
+<rect x="86" y="206" width="56.2852" height="18" rx="2" class="teal"/>
+<text x="148.285" y="220" text-anchor="start" class="small">11</text>
+<text x="1" y="252" text-anchor="start" class="small bold">n = 4</text>
+<text x="78" y="276" text-anchor="end" class="small">all</text>
+<rect x="86" y="262" width="250" height="18" rx="2" class="blue"/>
+<text x="342" y="276" text-anchor="start" class="small">42,220</text>
+<text x="78" y="300" text-anchor="end" class="small">saturated</text>
+<rect x="86" y="286" width="143.453" height="18" rx="2" class="orange"/>
+<text x="235.453" y="300" text-anchor="start" class="small">451</text>
+<text x="78" y="324" text-anchor="end" class="small">disjoint</text>
+<rect x="86" y="310" width="141.725" height="18" rx="2" class="teal"/>
+<text x="233.725" y="324" text-anchor="start" class="small">419</text>
+</svg>

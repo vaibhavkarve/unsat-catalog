@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: pytest (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked --python ${{ matrix.python-version }}
+      - run: uv run --locked pytest
+
+  lint:
+    name: Lint and type check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked --python 3.11
+      - run: uv run --locked ruff check --output-format github .
+      - run: uv run --locked ruff format --check .
+      - run: uv run --locked ty check --output-format github
+
+  docs:
+    name: Build docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0  # git-revision-date plugin needs full history.
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked --python 3.11
+      - run: uv run --locked mkdocs build --strict
+
+  install:
+    name: Install without dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: The package imports with only the standard library
+        run: |
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install .
+          /tmp/venv/bin/pip list
+          cd /tmp
+          /tmp/venv/bin/python -c 'import unsat_catalogue'
+
+  data:
+    name: Data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked --python 3.11
+      - name: The data is what the generator writes
+        run: |
+          uv run --locked python scripts/generate.py
+          git diff --exit-code -- 'data/*.jsonl'
+          test -z "$(git status --porcelain -- 'data/*.jsonl')"
+      - name: A change to the data raises its version
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed() { ! git diff --quiet "$BASE...HEAD" -- "$@"; }
+          if changed 'data/*.jsonl' && ! changed data/VERSION; then
+            echo "data/ changed, but data/VERSION did not."
+            exit 1
+          fi
