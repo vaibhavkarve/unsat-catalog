@@ -1,0 +1,39 @@
+<svg viewBox="0 0 400 346" role="img" aria-label="Bar chart, on a log scale, of how many entries with 4 variables have each number of automorphisms. Most have only 1." xmlns="http://www.w3.org/2000/svg">
+<text x="1" y="17" text-anchor="start" class="small muted">Entries with 4 variables, by automorphisms (log scale)</text>
+<text x="78" y="44" text-anchor="end" class="small">1</text>
+<rect x="86" y="30" width="250" height="18" rx="2" class="teal"/>
+<text x="342" y="44" text-anchor="start" class="small">36,847</text>
+<text x="78" y="70" text-anchor="end" class="small">2</text>
+<rect x="86" y="56" width="200.356" height="18" rx="2" class="teal"/>
+<text x="292.356" y="70" text-anchor="start" class="small">4,567</text>
+<text x="78" y="96" text-anchor="end" class="small">3</text>
+<rect x="86" y="82" width="75.5634" height="18" rx="2" class="teal"/>
+<text x="167.563" y="96" text-anchor="start" class="small">24</text>
+<text x="78" y="122" text-anchor="end" class="small">4</text>
+<rect x="86" y="108" width="151.25" height="18" rx="2" class="teal"/>
+<text x="243.25" y="122" text-anchor="start" class="small">579</text>
+<text x="78" y="148" text-anchor="end" class="small">6</text>
+<rect x="86" y="134" width="97.7427" height="18" rx="2" class="teal"/>
+<text x="189.743" y="148" text-anchor="start" class="small">61</text>
+<text x="78" y="174" text-anchor="end" class="small">8</text>
+<rect x="86" y="160" width="104.777" height="18" rx="2" class="teal"/>
+<text x="196.777" y="174" text-anchor="start" class="small">82</text>
+<text x="78" y="200" text-anchor="end" class="small">12</text>
+<rect x="86" y="186" width="79.2286" height="18" rx="2" class="teal"/>
+<text x="171.229" y="200" text-anchor="start" class="small">28</text>
+<text x="78" y="226" text-anchor="end" class="small">16</text>
+<rect x="86" y="212" width="65.9228" height="18" rx="2" class="teal"/>
+<text x="157.923" y="226" text-anchor="start" class="small">16</text>
+<text x="78" y="252" text-anchor="end" class="small">24</text>
+<rect x="86" y="238" width="49.4421" height="18" rx="2" class="teal"/>
+<text x="141.442" y="252" text-anchor="start" class="small">8</text>
+<text x="78" y="278" text-anchor="end" class="small">32</text>
+<rect x="86" y="264" width="26.1213" height="18" rx="2" class="teal"/>
+<text x="118.121" y="278" text-anchor="start" class="small">3</text>
+<text x="78" y="304" text-anchor="end" class="small">48</text>
+<rect x="86" y="290" width="32.9614" height="18" rx="2" class="teal"/>
+<text x="124.961" y="304" text-anchor="start" class="small">4</text>
+<text x="78" y="330" text-anchor="end" class="small">384</text>
+<rect x="86" y="316" width="2" height="18" rx="2" class="teal"/>
+<text x="94" y="330" text-anchor="start" class="small">1</text>
+</svg>
