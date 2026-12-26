@@ -40,8 +40,9 @@ Brought to you by [Vaibhav Karve](https://vaibhavkarve.github.io) and
 University of Illinois at Urbana-Champaign.
 
 The CNFs are computed using [normal-form](https://vaibhavkarve.github.io/normal-form/) and
-[canonaut](https://pypi.org/project/canonaut/), a port of
-[nauty](https://pallini.di.uniroma1.it/). Every entry is checked with
+[canonaut](https://github.com/um-univie/canonaut) by Manuel
+Uhlir and Christoph Flamm, a Rust implementation of the
+[nauty](https://pallini.di.uniroma1.it/) algorithm. Every entry is checked with
 [MiniSat](http://minisat.se/) through [PySAT](https://pysathq.github.io/). The code and the
 documentation were written with AI, under the authors' direction.
 

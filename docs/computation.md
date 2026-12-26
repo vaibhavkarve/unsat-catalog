@@ -18,8 +18,9 @@ of each class at every step. Two facts keep the search small:
   a clause that is false under one of its models. So only those clauses are tried.
 
 To tell classes apart, each CNF is turned into a coloured graph, which
-[canonaut](https://pypi.org/project/canonaut/) puts into a canonical form. canonaut is a
-Rust port of [nauty](https://pallini.di.uniroma1.it/). See normal-form's page on
+[canonaut](https://github.com/um-univie/canonaut) puts into a canonical form. canonaut, by
+Manuel Uhlir and Christoph Flamm, is a Rust implementation of the
+[nauty](https://pallini.di.uniroma1.it/) algorithm. See normal-form's page on
 [isomorphism](https://vaibhavkarve.github.io/normal-form/isomorphism/).
 
 Enumeration needs no SAT solver.
@@ -95,7 +96,8 @@ uv run python -m unsat_catalogue.bundle data dist
 | Software | Used for | Reference |
 | --- | --- | --- |
 | [normal-form](https://vaibhavkarve.github.io/normal-form/) | Enumeration, and the plots of these pages | |
-| [canonaut](https://pypi.org/project/canonaut/) and [nauty](https://pallini.di.uniroma1.it/) | Telling classes apart | McKay and Piperno, *Practical graph isomorphism, II*, J. Symbolic Comput. 60 (2014) |
+| [canonaut](https://github.com/um-univie/canonaut) | Telling classes apart | Uhlir and Flamm, [*canonaut*](https://doi.org/10.5281/zenodo.21904399), Zenodo |
+| [nauty](https://pallini.di.uniroma1.it/) | The algorithm that canonaut implements | McKay and Piperno, *Practical graph isomorphism, II*, J. Symbolic Comput. 60 (2014) |
 | [PySAT](https://pysathq.github.io/) | Checking the entries | Ignatiev, Morgado and Marques-Silva, *PySAT: a Python toolkit for prototyping with SAT oracles*, SAT 2018 |
 | [MiniSat](http://minisat.se/) | The solver that PySAT runs | Eén and Sörensson, *An extensible SAT-solver*, SAT 2003 |
 | [SQLite](https://sqlite.org/) | The released database | |

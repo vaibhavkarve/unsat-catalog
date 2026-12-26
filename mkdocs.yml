@@ -102,4 +102,5 @@ extra:
 copyright: >
   Brought to you by <a href="https://vaibhavkarve.github.io">Vaibhav Karve</a> and
   <a href="https://faculty.math.illinois.edu/~hirani/">Anil N. Hirani</a>.
-  Computed using <a href="https://vaibhavkarve.github.io/normal-form/">normal-form</a>.
+  Computed using <a href="https://vaibhavkarve.github.io/normal-form/">normal-form</a> and
+  <a href="https://github.com/um-univie/canonaut">canonaut</a>.

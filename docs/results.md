@@ -110,6 +110,10 @@ cube, gives the same numbers: 1, 2, 8, 154, 89512.
 6. V. Karve and A. N. Hirani, [*GraphSAT: a decision problem connecting satisfiability and
    graph theory*](https://arxiv.org/abs/2105.11390).
 
+7. M. Uhlir and C. Flamm, [*canonaut: a safe Rust implementation of the nauty graph
+   canonicalization algorithm*](https://doi.org/10.5281/zenodo.21904399), the
+   [library](https://github.com/um-univie/canonaut) that tells the classes of this catalogue apart.
+
 ## How to cite
 
 ```bibtex
