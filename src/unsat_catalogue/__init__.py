@@ -1,0 +1,167 @@
+"""Read the catalogue of small minimally unsatisfiable CNFs.
+
+```python
+from unsat_catalogue import Catalogue
+
+with Catalogue.download() as catalogue:
+    catalogue.get("mu-2-3-1")
+    list(catalogue.select(n=3, m=4))
+    catalogue.find([[7], [-7, 9], [-9]])
+```
+
+Only the standard library is needed.
+"""
+
+import gzip
+import json
+import os
+import sqlite3
+import urllib.request
+from collections.abc import Iterable, Iterator
+from pathlib import Path
+from types import TracebackType
+from typing import NamedTuple, Self
+
+from unsat_catalogue.bundle import DATABASE_NAME, clauses_text
+from unsat_catalogue.canonical import Clauses, canonical_form, renumber
+
+__all__: list[str] = ["DATA_VERSION", "Catalogue", "Entry", "canonical_form"]
+
+DATA_VERSION: str = "0.0.1"
+"""The version of the data that `Catalogue.download` fetches unless told otherwise."""
+RELEASES: str = "https://github.com/vaibhavkarve/unsat-catalogue/releases/download"
+_COLUMNS: str = "id, n, m, clauses, automorphisms"
+
+
+class Entry(NamedTuple):
+    """One minimally unsatisfiable CNF of the catalogue.
+
+    Attributes:
+        id: ``mu-<n>-<m>-<number>``.
+        n: the number of variables.
+        m: the number of clauses.
+        clauses: the canonical form of the CNF.
+        automorphisms: how many renamings and flips leave the CNF unchanged.
+    """
+
+    id: str
+    n: int
+    m: int
+    clauses: Clauses
+    automorphisms: int
+
+
+def _entry(row: tuple[str, int, int, str, int]) -> Entry:
+    """Turn a row of the database into an `Entry`."""
+    name: str
+    n: int
+    m: int
+    clauses: str
+    automorphisms: int
+    name, n, m, clauses, automorphisms = row
+    return Entry(name, n, m, tuple(map(tuple, json.loads(clauses))), automorphisms)
+
+
+def _cache_folder() -> Path:
+    """The folder that downloads are kept in."""
+    return Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "unsat-catalogue"
+
+
+class Catalogue:
+    """The catalogue, read from its SQLite database."""
+
+    def __init__(self, database: Path) -> None:
+        """Open a database that is already on disk.
+
+        Raises:
+            FileNotFoundError: if there is no file at ``database``.
+        """
+        if not database.is_file():
+            raise FileNotFoundError(database)
+        self._connection: sqlite3.Connection = sqlite3.connect(
+            f"{database.resolve().as_uri()}?mode=ro", uri=True
+        )
+
+    @classmethod
+    def download(
+        cls,
+        data_version: str = DATA_VERSION,
+        *,
+        cache: Path | None = None,
+        releases: str = RELEASES,
+    ) -> Self:
+        """Open a released version of the data, downloading it the first time.
+
+        Args:
+            data_version: the version of the data.
+            cache: the folder to keep it in. By default ``~/.cache/unsat-catalogue``.
+            releases: the address that the releases are under.
+        """
+        folder: Path = cache or _cache_folder()
+        database: Path = folder / f"{data_version}-{DATABASE_NAME}"
+        if not database.exists():
+            url: str = f"{releases}/data-v{data_version}/{DATABASE_NAME}.gz"
+            with urllib.request.urlopen(url) as response:
+                content: bytes = gzip.decompress(response.read())
+            folder.mkdir(parents=True, exist_ok=True)
+            partial: Path = database.with_suffix(f".{os.getpid()}.part")
+            partial.write_bytes(content)
+            partial.replace(database)
+        return cls(database)
+
+    def __enter__(self) -> Self:
+        """Return the catalogue, to close it at the end of a ``with`` block."""
+        return self
+
+    def __exit__(
+        self,
+        kind: type[BaseException] | None,
+        error: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
+        """Close the catalogue."""
+        self.close()
+
+    def close(self) -> None:
+        """Close the database."""
+        self._connection.close()
+
+    @property
+    def versions(self) -> dict[str, str]:
+        """The versions of the data, and of what built it."""
+        return dict(self._connection.execute("SELECT name, value FROM meta"))
+
+    def _one(self, column: str, value: str) -> Entry | None:
+        """Return the entry that has ``value`` in ``column``, if there is one."""
+        row: tuple[str, int, int, str, int] | None = self._connection.execute(
+            f"SELECT {_COLUMNS} FROM entries WHERE {column} = ?", (value,)
+        ).fetchone()
+        return None if row is None else _entry(row)
+
+    def get(self, entry_id: str) -> Entry | None:
+        """Return the entry with this ``id``, or `None`."""
+        return self._one("id", entry_id)
+
+    def select(self, *, n: int | None = None, m: int | None = None) -> Iterator[Entry]:
+        """List entries, optionally only those with ``n`` variables or ``m`` clauses."""
+        rows: sqlite3.Cursor = self._connection.execute(
+            f"SELECT {_COLUMNS} FROM entries "
+            "WHERE (:n IS NULL OR n = :n) AND (:m IS NULL OR m = :m) ORDER BY rowid",
+            {"n": n, "m": m},
+        )
+        return map(_entry, rows)
+
+    def find(self, clauses: Iterable[Iterable[int]]) -> Entry | None:
+        """Return the entry that is a renaming and flipping of a CNF, or `None`.
+
+        `None` means that the CNF is not minimally unsatisfiable, or that it has more
+        variables than the catalogue covers. Variables can be any positive integers.
+        """
+        largest: int = self._connection.execute("SELECT max(n) FROM entries").fetchone()[0]
+        try:
+            numbered: Clauses = renumber(clauses)
+        except ValueError:
+            return None
+        if len({abs(x) for c in numbered for x in c}) > largest:
+            return None
+        return self._one("clauses", clauses_text(canonical_form(numbered)))

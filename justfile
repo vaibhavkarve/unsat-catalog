@@ -1,0 +1,35 @@
+# Run `just` to list the recipes. Install just with `uv tool install rust-just`.
+
+set shell := ["bash", "-uc"]
+
+# List all recipes.
+list:
+    @just --list
+
+# Lint, check formatting, and check that every variable has a type annotation.
+lint:
+    uv run ruff check .
+    uv run ruff format --check .
+    uv run pytest tests/test_variable_annotations.py --no-cov -q
+
+# Fix lint issues and reformat.
+fmt:
+    uv run ruff check --fix .
+    uv run ruff format .
+
+# Typecheck with ty.
+typecheck:
+    uv run ty check
+
+# Test on the oldest and newest supported Python versions.
+test:
+    uv run --isolated --python 3.11 pytest
+    uv run --isolated --python 3.14 pytest
+
+# Rewrite data/ (needs normal-form, and takes about a minute).
+generate:
+    uv run python scripts/generate.py
+
+# Build the SQLite database into dist/.
+bundle:
+    uv run python -m unsat_catalogue.bundle data dist

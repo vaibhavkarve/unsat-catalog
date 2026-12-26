@@ -1,0 +1,111 @@
+"""Check every entry in ``data/``, and the smaller files against a separate search."""
+
+import itertools as it
+import json
+from collections.abc import Iterator
+from pathlib import Path
+from typing import NamedTuple
+
+import pytest
+
+from unsat_catalogue import DATA_VERSION
+from unsat_catalogue.canonical import Canonical, Clauses, canonical_form, canonicalise
+
+DATA: Path = Path(__file__).resolve().parents[1] / "data"
+COUNTS: dict[int, int] = {1: 1, 2: 3, 3: 39, 4: 42220}
+
+
+class Row(NamedTuple):
+    id: str
+    n: int
+    m: int
+    clauses: Clauses
+    automorphisms: int
+
+
+def read(n: int) -> list[Row]:
+    rows: list[Row] = []
+    for line in (DATA / f"n{n}.jsonl").read_text().splitlines():
+        entry: dict = json.loads(line)
+        assert list(entry) == list(Row._fields)
+        entry["clauses"] = tuple(map(tuple, entry["clauses"]))
+        rows.append(Row(**entry))
+    return rows
+
+
+def false_under(clause: tuple[int, ...], n: int) -> int:
+    """The set of assignments that make a clause false, one bit for each."""
+    return sum(
+        1 << x for x in range(2**n) if all((x >> (abs(v) - 1) & 1) == (v < 0) for v in clause)
+    )
+
+
+def every_minimally_unsat(n: int) -> Iterator[Clauses]:
+    """Every minimally unsatisfiable CNF on the variables 1 to n, by a plain search."""
+    every: list[tuple[int, ...]] = [
+        tuple(sign * var for var, sign in enumerate(signs, start=1) if sign)
+        for signs in it.product((0, 1, -1), repeat=n)
+        if any(signs)
+    ]
+    masks: list[int] = [false_under(c, n) for c in every]
+    full: int = 2 ** (2**n) - 1
+
+    def grow(chosen: list[int], start: int) -> Iterator[Clauses]:
+        for new in range(start, len(every)):
+            picked: list[int] = [*chosen, new]
+            seen: int = 0
+            twice: int = 0
+            for i in picked:
+                twice |= seen & masks[i]
+                seen |= masks[i]
+            # Each clause must be the only false one under some assignment.
+            if all(masks[i] & ~twice for i in picked):
+                if seen != full:
+                    yield from grow(picked, new + 1)
+                elif len({abs(v) for i in picked for v in every[i]}) == n:
+                    yield tuple(every[i] for i in picked)
+
+    return grow([], 0)
+
+
+def test_there_is_one_file_for_each_size() -> None:
+    assert sorted(path.name for path in DATA.glob("n*.jsonl")) == [
+        f"n{n}.jsonl" for n in COUNTS
+    ]
+
+
+@pytest.mark.parametrize("n", COUNTS)
+def test_entries(n: int) -> None:
+    rows: list[Row] = read(n)
+    assert len(rows) == COUNTS[n]
+    assert len({row.id for row in rows}) == len(rows)
+    # Different canonical forms mean that no two entries are renamings of each other.
+    assert len({row.clauses for row in rows}) == len(rows)
+    assert rows == sorted(rows, key=lambda row: (row.m, row.clauses))
+    full: int = 2 ** (2**n) - 1
+    masks: dict[tuple[int, ...], int] = {}
+    for row in rows:
+        assert row.n == n
+        assert row.m == len(row.clauses)
+        assert row.id.startswith(f"mu-{n}-{row.m}-")
+        assert {abs(v) for c in row.clauses for v in c} == set(range(1, n + 1))
+        seen: int = 0
+        twice: int = 0
+        for clause in row.clauses:
+            if clause not in masks:
+                masks[clause] = false_under(clause, n)
+            twice |= seen & masks[clause]
+            seen |= masks[clause]
+        # Unsatisfiable, and removing any clause leaves an assignment that works.
+        assert seen == full
+        assert all(masks[c] & ~twice for c in row.clauses)
+        assert canonicalise(row.clauses) == Canonical(row.clauses, row.automorphisms)
+
+
+@pytest.mark.parametrize("n", [1, 2, 3])
+def test_nothing_is_missing(n: int) -> None:
+    assert set(map(canonical_form, every_minimally_unsat(n))) == {r.clauses for r in read(n)}
+
+
+def test_the_package_downloads_this_version() -> None:
+    assert (DATA / "VERSION").read_text().strip() == DATA_VERSION
