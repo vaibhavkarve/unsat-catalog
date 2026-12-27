@@ -1,5 +1,5 @@
 /* Changes to the Material theme so that every page passes `python -m checks.accessibility`:
-   stronger colours, and links that don't rely on colour alone. */
+   stronger colors, and links that don't rely on color alone. */
 :root,
 [data-md-color-scheme="default"] {
   --md-default-fg-color--light: rgba(0, 0, 0, 0.68);
@@ -21,7 +21,7 @@
   --md-code-hl-number-color: #f4a299;
 }
 
-/* People who can't tell the link colour from the text colour see the underline. */
+/* People who can't tell the link color from the text color see the underline. */
 .md-typeset :is(p, li, td, figcaption) a:not(.headerlink, .md-button, :has(img)) {
   text-decoration: underline;
 }

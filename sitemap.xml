@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://vaibhavkarve.github.io/unsat-catalogue/</loc>
+         <loc>https://vaibhavkarve.github.io/unsat-catalog/</loc>
          <lastmod>2026-12-27</lastmod>
     </url>
     <url>
-         <loc>https://vaibhavkarve.github.io/unsat-catalogue/api/</loc>
+         <loc>https://vaibhavkarve.github.io/unsat-catalog/api/</loc>
          <lastmod>2026-12-27</lastmod>
     </url>
     <url>
-         <loc>https://vaibhavkarve.github.io/unsat-catalogue/computation/</loc>
+         <loc>https://vaibhavkarve.github.io/unsat-catalog/computation/</loc>
          <lastmod>2026-12-27</lastmod>
     </url>
     <url>
-         <loc>https://vaibhavkarve.github.io/unsat-catalogue/data/</loc>
+         <loc>https://vaibhavkarve.github.io/unsat-catalog/data/</loc>
          <lastmod>2026-12-27</lastmod>
     </url>
     <url>
-         <loc>https://vaibhavkarve.github.io/unsat-catalogue/examples/</loc>
+         <loc>https://vaibhavkarve.github.io/unsat-catalog/examples/</loc>
          <lastmod>2026-12-27</lastmod>
     </url>
     <url>
-         <loc>https://vaibhavkarve.github.io/unsat-catalogue/overview/</loc>
+         <loc>https://vaibhavkarve.github.io/unsat-catalog/overview/</loc>
          <lastmod>2026-12-27</lastmod>
     </url>
     <url>
-         <loc>https://vaibhavkarve.github.io/unsat-catalogue/results/</loc>
+         <loc>https://vaibhavkarve.github.io/unsat-catalog/results/</loc>
          <lastmod>2026-12-27</lastmod>
     </url>
     <url>
-         <loc>https://vaibhavkarve.github.io/unsat-catalogue/sdk/</loc>
+         <loc>https://vaibhavkarve.github.io/unsat-catalog/sdk/</loc>
          <lastmod>2026-12-27</lastmod>
     </url>
 </urlset>
