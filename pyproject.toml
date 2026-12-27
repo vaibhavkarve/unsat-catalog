@@ -1,7 +1,7 @@
 [project]
-name = "unsat-catalogue"
-version = "0.1.0"
-description = "A catalogue of small minimally unsatisfiable CNFs, one per isomorphism class"
+name = "unsat-catalog"
+version = "0.2.0"
+description = "A catalog of small minimally unsatisfiable CNFs, one per isomorphism class"
 authors = [{ name = "Vaibhav Karve", email = "vkarve@protonmail.com" }]
 readme = "README.md"
 license = "GPL-3.0-or-later"
@@ -9,7 +9,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.urls]
-Repository = "https://github.com/vaibhavkarve/unsat-catalogue"
+Repository = "https://github.com/vaibhavkarve/unsat-catalog"
 
 [dependency-groups]
 # Only the generator, `scripts/generate.py`, needs normal-form.

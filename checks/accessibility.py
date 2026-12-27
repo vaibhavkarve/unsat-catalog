@@ -4,7 +4,7 @@ Run ``mkdocs build``, then ``python -m checks.accessibility site``. Every page i
 light and dark mode, on a wide and on a narrow screen. Two checks run on it:
 
 1. axe-core, with its rules for WCAG 2.2 level AA.
-2. The contrast of all text, as people with three kinds of colour blindness see it. axe-core
+2. The contrast of all text, as people with three kinds of color blindness see it. axe-core
    only checks typical vision.
 
 The environment variable ``CHROMIUM`` can name the browser to use.
@@ -23,20 +23,20 @@ from typing import Any, NamedTuple
 from axe_playwright_python.sync_playwright import Axe
 from playwright.sync_api import Browser, Page, sync_playwright
 
-from checks.colour import VISIONS, contrast, linear, seen
+from checks.color import VISIONS, contrast, linear, seen
 
 SCHEMES: tuple[str, ...] = ("default", "slate")  # Material's light and dark.
 WIDTHS: tuple[int, ...] = (1280, 390)
 TAGS: list[str] = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 
-# For each element that holds text: its colour, and the colour behind it. The browser mixes
-# see-through colours, by painting them on a canvas from the back to the front.
-TEXT_COLOURS: str = """() => {
+# For each element that holds text: its color, and the color behind it. The browser mixes
+# see-through colors, by painting them on a canvas from the back to the front.
+TEXT_COLORS: str = """() => {
   const canvas = document.createElement("canvas").getContext("2d", {willReadFrequently: true});
-  const mix = colours => {
+  const mix = colors => {
     canvas.fillStyle = "#fff";
     canvas.fillRect(0, 0, 1, 1);
-    for (const colour of colours) { canvas.fillStyle = colour; canvas.fillRect(0, 0, 1, 1); }
+    for (const color of colors) { canvas.fillStyle = color; canvas.fillRect(0, 0, 1, 1); }
     return Array.from(canvas.getImageData(0, 0, 1, 1).data.slice(0, 3));
   };
   const found = [];
@@ -92,7 +92,7 @@ def check(page: Page, where: str) -> list[Problem]:
                 Problem(where, f"{violation['id']}: {violation['help']}: {node['html'][:120]}")
             )
     item: dict[str, Any]
-    for item in page.evaluate(TEXT_COLOURS):
+    for item in page.evaluate(TEXT_COLORS):
         minimum: float = 3.0 if item["large"] else 4.5
         for vision in VISIONS:
             ratio: float = contrast(
@@ -139,7 +139,7 @@ def main(arguments: Sequence[str]) -> int:
                     "scheme => document.body.setAttribute('data-md-color-scheme', scheme)",
                     scheme,
                 )
-                page.wait_for_timeout(500)  # Colours fade from one scheme to the other.
+                page.wait_for_timeout(500)  # Colors fade from one scheme to the other.
                 found += check(page, f"/{address} ({scheme}, {width} wide)")
             page.close()
         browser.close()

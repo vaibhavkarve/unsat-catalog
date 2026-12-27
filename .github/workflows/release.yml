@@ -28,10 +28,10 @@ jobs:
         run: |
           tag="data-v$(cat data/VERSION)"
           if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
-          uv run --locked python -m unsat_catalogue.bundle data dist
-          gh release create "$tag" dist/unsat-catalogue.db.gz --target "$GITHUB_SHA" \
+          uv run --locked python -m unsat_catalog.bundle data dist
+          gh release create "$tag" dist/unsat-catalog.db.gz --target "$GITHUB_SHA" \
             --title "Data $(cat data/VERSION)" \
-            --notes "The catalogue as a gzipped SQLite database."
+            --notes "The catalog as a gzipped SQLite database."
       - name: Release the code
         env:
           GH_TOKEN: ${{ github.token }}

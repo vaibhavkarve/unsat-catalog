@@ -1,7 +1,7 @@
 # API reference
 
-::: unsat_catalogue
+::: unsat_catalog
 
-::: unsat_catalogue.canonical
+::: unsat_catalog.canonical
 
-::: unsat_catalogue.bundle
+::: unsat_catalog.bundle

@@ -7,7 +7,7 @@
 <path d="M200 217 L200 235" class="edge"/><path d="M200 242 L203.7 233.8 L196.3 233.8 Z" class="head"/>
 <rect x="50" y="244" width="300" height="54" rx="6" class="node"/><text x="200" y="266" text-anchor="middle" class="bold ">Check every entry</text><text x="200" y="287" text-anchor="middle" class="small muted">PySAT's MiniSat, and published counts</text>
 <path d="M200 298 L200 316" class="edge"/><path d="M200 323 L203.7 314.8 L196.3 314.8 Z" class="head"/>
-<rect x="50" y="325" width="300" height="54" rx="6" class="node"/><text x="200" y="347" text-anchor="middle" class="bold ">Release the data</text><text x="200" y="368" text-anchor="middle" class="small muted">unsat-catalogue.db.gz (SQLite)</text>
+<rect x="50" y="325" width="300" height="54" rx="6" class="node"/><text x="200" y="347" text-anchor="middle" class="bold ">Release the data</text><text x="200" y="368" text-anchor="middle" class="small muted">unsat-catalog.db.gz (SQLite)</text>
 <path d="M200 379 L200 397" class="edge"/><path d="M200 404 L203.7 395.8 L196.3 395.8 Z" class="head"/>
 <rect x="50" y="406" width="300" height="54" rx="6" class="node"/><text x="200" y="428" text-anchor="middle" class="bold ">Query it</text><text x="200" y="449" text-anchor="middle" class="small muted">Python package, sqlite3, any language</text>
 </svg>

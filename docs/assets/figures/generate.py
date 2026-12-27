@@ -1,7 +1,7 @@
 """Draw the figures of the docs as SVG files, next to this script.
 
 Run it with ``just figures``. The pages include the SVG files inline, so the figures take
-their fonts from the site and their colours from ``docs/stylesheets/figures.css``, in light
+their fonts from the site and their colors from ``docs/stylesheets/figures.css``, in light
 and in dark mode. Every number in a chart is read from ``data/``. The style follows the
 figures of normal-form's docs.
 
@@ -95,7 +95,7 @@ def svg(height: int, label: str, *parts: str) -> str:
 
 
 def text(x: float, y: float, words: str, css: str = "", anchor: str = "middle") -> str:
-    """Draw a line of text that is centred vertically on ``y``."""
+    """Draw a line of text that is centered vertically on ``y``."""
     return f'<text x="{x:g}" y="{y + 5:g}" text-anchor="{anchor}" class="{css}">{words}</text>'
 
 
@@ -139,7 +139,7 @@ SYMBOLS: dict[str, str] = {"|": "∨", "&": "∧", "-": "¬"}
 
 
 def formula(x: float, y: float, symbols: str, css: str = "") -> str:
-    """Draw a formula centred on ``(x, y)`` in TeX's font.
+    """Draw a formula centered on ``(x, y)`` in TeX's font.
 
     ``|`` stands for "or", ``&`` for "and" and ``-`` for "not".
     """
@@ -256,7 +256,7 @@ def pipeline() -> str:
         arrow((200, 217), (200, 242)),
         step(271, "Check every entry", "PySAT's MiniSat, and published counts"),
         arrow((200, 298), (200, 323)),
-        step(352, "Release the data", "unsat-catalogue.db.gz (SQLite)"),
+        step(352, "Release the data", "unsat-catalog.db.gz (SQLite)"),
         arrow((200, 379), (200, 404)),
         step(433, "Query it", "Python package, sqlite3, any language"),
     )
@@ -393,10 +393,10 @@ def families() -> str:
 
 # Plots
 # =====
-# These figures are the output of `normal_form.plotting`. Only their colours change, to
+# These figures are the output of `normal_form.plotting`. Only their colors change, to
 # those of the page, so that they work in dark mode too. Every CNF here is unsatisfiable,
 # and its unsatisfiable core is highlighted.
-PLOT_COLOURS: dict[str, str] = {
+PLOT_COLORS: dict[str, str] = {
     plotting.ON: "on",
     plotting.INK: "ink",
     plotting.MUTED: "muted",
@@ -413,11 +413,11 @@ PLOTTED: list[tuple[int, int]] = [(1, 0), (2, 0), (2, 1), (2, 2), (3, 0), (3, 38
 
 
 def plot(n: int, position: int) -> str:
-    """Draw an entry as an ``<svg>`` that takes its colours from the page."""
+    """Draw an entry as an ``<svg>`` that takes its colors from the page."""
     clauses: Clauses = rows(n)[position].clauses
     example: UnsatCnf = UnsatCnf(cnf(clauses))
     file: io.StringIO = io.StringIO()
-    with matplotlib.rc_context({"svg.hashsalt": "unsat-catalogue"}):
+    with matplotlib.rc_context({"svg.hashsalt": "unsat-catalog"}):
         plotting.plot_matrix(cnf(clauses), example).savefig(
             file, format="svg", transparent=True, metadata={"Date": None}
         )
@@ -429,7 +429,7 @@ def plot(n: int, position: int) -> str:
     )
     drawing = re.sub(
         r"#[0-9a-f]{6}(?=[;\"])",
-        lambda colour: f"var(--fig-{PLOT_COLOURS[colour.group()]})",
+        lambda color: f"var(--fig-{PLOT_COLORS[color.group()]})",
         drawing,
     )
     view_box: str = re.findall(r'viewBox="[^"]*"', drawing)[0]

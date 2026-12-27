@@ -121,7 +121,7 @@ z
 </g>
 <g id="PatchCollection_5">
 <defs>
-<path id="mac8b3444b2" d="M 15.9264 -156.6432
+<path id="m76b1bdd377" d="M 15.9264 -156.6432
 L 26.2944 -156.6432
 Q 28.3104 -156.6432 28.3104 -154.6272
 L 28.3104 -144.2592
@@ -134,12 +134,12 @@ z
 " style="stroke: var(--fig-edge)"/>
 </defs>
 <g>
-<use xlink:href="#mac8b3444b2" x="0" y="188.901911" style="fill: var(--fig-grid); stroke: var(--fig-edge)"/>
+<use xlink:href="#m76b1bdd377" x="0" y="188.901911" style="fill: var(--fig-grid); stroke: var(--fig-edge)"/>
 </g>
 </g>
 <g id="PatchCollection_6">
 <defs>
-<path id="mf0070146a3" d="M 100.1664 -156.6432
+<path id="m6af84c5957" d="M 100.1664 -156.6432
 L 110.5344 -156.6432
 Q 112.5504 -156.6432 112.5504 -154.6272
 L 112.5504 -144.2592
@@ -152,7 +152,7 @@ z
 " style="stroke: var(--fig-edge)"/>
 </defs>
 <g>
-<use xlink:href="#mf0070146a3" x="0" y="188.901911" style="fill: var(--fig-grid); stroke: var(--fig-edge)"/>
+<use xlink:href="#m6af84c5957" x="0" y="188.901911" style="fill: var(--fig-grid); stroke: var(--fig-edge)"/>
 </g>
 </g>
 <g id="text_1">

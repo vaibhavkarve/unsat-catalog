@@ -6,16 +6,16 @@ The tests run these examples and check the output shown.
 from collections import Counter
 from math import factorial
 
-from unsat_catalogue import Catalogue, Entry
+from unsat_catalog import Catalog, Entry
 
-catalogue: Catalogue = Catalogue.download()
+catalog: Catalog = Catalog.download()
 ```
 
 ## Which clauses make my CNF unsatisfiable, and what shape are they?
 
 Try removing the clauses one at a time. If the rest is still unsatisfiable, leave the clause
 out. Otherwise, keep it. The clauses that remain are minimally unsatisfiable. If the remaining
-clauses use at most 4 variables, the catalogue has an entry for them.
+clauses use at most 4 variables, the catalog has an entry for them.
 
 The function `satisfiable` below tries every assignment. That is fast enough for a few
 variables.
@@ -46,7 +46,7 @@ def core(clauses: list[list[int]]) -> list[list[int]]:
 >>> mine: list[list[int]] = [[5, 8], [5, -8], [3, 5], [-5, 3], [-3, 8], [-3, -8]]
 >>> core(mine)
 [[3, 5], [-5, 3], [-3, 8], [-3, -8]]
->>> catalogue.find(core(mine)).id
+>>> catalog.find(core(mine)).id
 'mu-3-4-10'
 
 ```
@@ -55,7 +55,7 @@ def core(clauses: list[list[int]]) -> list[list[int]]:
 
 ```pycon
 >>> for n in (1, 2, 3, 4):
-...     sizes: list[int] = [e.m for e in catalogue.select(n=n)]
+...     sizes: list[int] = [e.m for e in catalog.select(n=n)]
 ...     print(n, min(sizes), max(sizes))
 1 2 2
 2 3 4
@@ -74,7 +74,7 @@ same CNF, then the class holds $2^n \, n! / a$ different CNFs.
 
 ```pycon
 >>> for n in (1, 2, 3, 4):
-...     print(n, sum(2**n * factorial(n) // e.automorphisms for e in catalogue.select(n=n)))
+...     print(n, sum(2**n * factorial(n) // e.automorphisms for e in catalog.select(n=n)))
 1 1
 2 9
 3 839
@@ -85,7 +85,7 @@ same CNF, then the class holds $2^n \, n! / a$ different CNFs.
 ## Which entries are the most symmetric?
 
 ```pycon
->>> best: Entry = max(catalogue.select(n=3), key=lambda e: e.automorphisms)
+>>> best: Entry = max(catalog.select(n=3), key=lambda e: e.automorphisms)
 >>> best.id, best.m, best.automorphisms
 ('mu-3-8-1', 8, 48)
 
@@ -104,7 +104,7 @@ A CNF with at most two variables in each clause is a 2-CNF. SAT solvers can solv
 
 ```pycon
 >>> for n in (1, 2, 3, 4):
-...     print(n, sum(all(len(c) <= 2 for c in e.clauses) for e in catalogue.select(n=n)))
+...     print(n, sum(all(len(c) <= 2 for c in e.clauses) for e in catalog.select(n=n)))
 1 1
 2 3
 3 7
@@ -118,7 +118,7 @@ A clause is *Horn* if it has at most one variable that is not negated.
 
 ```pycon
 >>> horn: list[Entry] = [
-...     e for e in catalogue.select() if all(sum(x > 0 for x in c) <= 1 for c in e.clauses)
+...     e for e in catalog.select() if all(sum(x > 0 for x in c) <= 1 for c in e.clauses)
 ... ]
 >>> [e.id for e in horn]
 ['mu-1-2-1']
@@ -138,7 +138,7 @@ def flips_to_horn(entry: Entry) -> bool:
 ```
 
 ```pycon
->>> [sum(map(flips_to_horn, catalogue.select(n=n))) for n in (1, 2, 3, 4)]
+>>> [sum(map(flips_to_horn, catalog.select(n=n))) for n in (1, 2, 3, 4)]
 [1, 2, 9, 76]
 
 ```
@@ -161,9 +161,9 @@ def disjoint(entry: Entry) -> bool:
 ```
 
 ```pycon
->>> [sum(map(disjoint, catalogue.select(n=n))) for n in (1, 2, 3, 4)]
+>>> [sum(map(disjoint, catalog.select(n=n))) for n in (1, 2, 3, 4)]
 [1, 2, 11, 419]
->>> Counter(e.m for e in filter(disjoint, catalogue.select(n=3)))
+>>> Counter(e.m for e in filter(disjoint, catalog.select(n=3)))
 Counter({5: 4, 6: 3, 4: 2, 7: 1, 8: 1})
 
 ```
@@ -181,7 +181,7 @@ def check(entry: Entry) -> None:
         assert satisfiable(clauses[:i] + clauses[i + 1 :]), (entry.id, i)
 
 
-for found in catalogue.select(n=3):
+for found in catalog.select(n=3):
     check(found)
 ```
 
@@ -190,9 +190,9 @@ for found in catalogue.select(n=3):
 The same questions can be asked in SQL.
 
 ```shell
-sqlite3 unsat-catalogue.db "SELECT n, m, count(*) FROM entries GROUP BY n, m"
+sqlite3 unsat-catalog.db "SELECT n, m, count(*) FROM entries GROUP BY n, m"
 ```
 
 ```python
-catalogue.close()
+catalog.close()
 ```

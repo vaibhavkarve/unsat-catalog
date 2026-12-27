@@ -32,7 +32,7 @@ generate:
 
 # Build the SQLite database into dist/.
 bundle:
-    uv run python -m unsat_catalogue.bundle data dist
+    uv run python -m unsat_catalog.bundle data dist
 # Redraw the figures of the docs.
 figures:
     uv run python docs/assets/figures/generate.py

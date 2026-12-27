@@ -33,7 +33,7 @@ $n + 1 \le m \le 2^n$.
 
 - **At least $n + 1$.** This is known as Tarsi's lemma; see Aharoni and Linial [1]. The
   difference $m - n$ is called the *deficiency*. Much is known about the CNFs with
-  deficiency 1 [2]. The catalogue has 1, 2, 10 and 86 of them for 1 to 4 variables.
+  deficiency 1 [2]. The catalog has 1, 2, 10 and 86 of them for 1 to 4 variables.
 - **At most $2^n$.** For each clause, some assignment makes that clause false and all
   the others true. No two clauses can use the same assignment, and there are only $2^n$.
   Only one class has $2^n$ clauses. In it, every clause contains every variable.
@@ -67,10 +67,10 @@ $n + 1 \le m \le 2^n$.
 
 Peitl and Szeider [3] count one kind of saturated minimally unsatisfiable CNF, for up to 10
 clauses. In these CNFs, every literal is in at least two clauses. They group CNFs into the
-same classes as this catalogue does, and they publish their CNFs [4]. Where both have a
+same classes as this catalog does, and they publish their CNFs [4]. Where both have a
 count, the counts are equal.
 
-| Variables | Clauses | Peitl and Szeider | This catalogue |
+| Variables | Clauses | Peitl and Szeider | This catalog |
 | --- | --- | --- | --- |
 | 2 | 4 | 1 | 1 |
 | 3 | 5 | 1 | 1 |
@@ -83,7 +83,7 @@ count, the counts are equal.
 | 4 | 9 | 87 | 87 |
 | 4 | 10 | 96 | 96 |
 
-With 4 variables the catalogue also has 71, 45, 14, 5, 1 and 1 such CNFs with 11 to 16
+With 4 variables the catalog also has 71, 45, 14, 5, 1 and 1 such CNFs with 11 to 16
 clauses.
 
 ### Disjoint entries and OEIS A018926
@@ -95,7 +95,7 @@ Here is how this relates to CNFs. Think of each assignment as a corner of the cu
 assignments that make one clause false are the corners of a smaller cube. In a disjoint CNF,
 each corner belongs to exactly one clause. So the clauses cut the cube into smaller cubes.
 
-To get the same numbers from the catalogue:
+To get the same numbers from the catalog:
 
 1. A disjoint entry with $k$ variables and $a$ automorphisms stands for $2^k \, k! / a$ CNFs.
 2. Multiply by the number of ways to choose those $k$ variables out of $n$.
@@ -111,7 +111,7 @@ This gives 1, 2, 8, 154, 89512.
 2. O. Kullmann and X. Zhao, [*Parameters for minimal unsatisfiability*](https://arxiv.org/abs/1505.02318), 2015.
 3. T. Peitl and S. Szeider, [*Finding the hardest formulas for resolution*](https://jair.org/index.php/jair/article/download/12589/26717/28247),
    J. Artificial Intelligence Research 72 (2021), 69–97.
-4. T. Peitl and S. Szeider, [their catalogue of formulas](https://doi.org/10.5281/zenodo.3951545), Zenodo.
+4. T. Peitl and S. Szeider, [their catalog of formulas](https://doi.org/10.5281/zenodo.3951545), Zenodo.
 5. Y. Filmus, E. A. Hirsch, S. Kurz, F. Ihringer, A. Riazanov, A. Smal and M. Vinyals,
    [*Irreducible subcube partitions*](https://arxiv.org/abs/2212.14685), which studies disjoint
    CNFs that can't be split into smaller ones.

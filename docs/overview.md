@@ -12,7 +12,7 @@ It is also **minimally** unsatisfiable: if you remove any one clause, the rest c
 true.
 
 Researchers often write **MU** for "minimally unsatisfiable". That is the "mu" at the start
-of every id in this catalogue.
+of every id in this catalog.
 
 ## Why the minimal ones
 
@@ -24,7 +24,7 @@ small ones shows every way that a few variables can make a CNF unsatisfiable.
 
 You can rename the variables of a CNF. You can also *flip* a variable, which means swapping
 it with its negation everywhere. Neither changes whether the CNF is satisfiable. CNFs that
-turn into each other this way form a *class*, and the catalogue keeps one CNF from each
+turn into each other this way form a *class*, and the catalog keeps one CNF from each
 class. That CNF is called an *entry*. Its id, such as `mu-2-3-1`, says
 that the entry is MU, has 2 variables and 3 clauses, and is number 1 of that size.
 
@@ -66,14 +66,14 @@ variables 1 and 2.
 | Test a core extractor | Given an entry, the extractor should return every clause |
 | Teach | The examples are small enough to check by hand |
 | Explore a conjecture | Test your claim on every small minimally unsatisfiable CNF |
-| Recognise a pattern | Look up a CNF from your own work to see which entry matches it |
+| Recognize a pattern | Look up a CNF from your own work to see which entry matches it |
 | Study graphs of CNFs | Use the complete list in work such as [GraphSAT](https://arxiv.org/abs/2105.11390) |
 
 [Questions you can answer](examples.md) has code for several of these.
 
 ## What it does not cover
 
-The catalogue stops at 4 variables. It also leaves out unsatisfiable CNFs that are not
+The catalog stops at 4 variables. It also leaves out unsatisfiable CNFs that are not
 minimal, which means that some clause can be removed and the rest is still unsatisfiable.
 Such a CNF contains a minimally unsatisfiable one. If that one has at most 4 variables, you
-can find it in the catalogue.
+can find it in the catalog.

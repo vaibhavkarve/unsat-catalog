@@ -9,7 +9,7 @@
 
 The "mu" in an `id` is short for *minimally unsatisfiable*. The abbreviation MU is standard in
 research on SAT [(Kleine Büning and Kullmann)](results.md#references). The rest of the `id` is
-this catalogue's own: the number of variables, the number of clauses, and a number that tells
+this catalog's own: the number of variables, the number of clauses, and a number that tells
 apart the entries of that size.
 
 | Field | Type | Meaning |
@@ -27,7 +27,7 @@ That number is the last part of the `id`.
 
 ## JSON Lines files
 
-The folder [`data/`](https://github.com/vaibhavkarve/unsat-catalogue/tree/main/data) holds
+The folder [`data/`](https://github.com/vaibhavkarve/unsat-catalog/tree/main/data) holds
 the original copy of the data. The database is built from it.
 
 | File | Holds |
@@ -44,8 +44,8 @@ Each file has every entry with its number of variables.
 
 ## SQLite database
 
-Each [data release](https://github.com/vaibhavkarve/unsat-catalogue/releases) has
-`unsat-catalogue.db.gz`, a gzipped [SQLite](https://sqlite.org/) database with all the
+Each [data release](https://github.com/vaibhavkarve/unsat-catalog/releases) has
+`unsat-catalog.db.gz`, a gzipped [SQLite](https://sqlite.org/) database with all the
 entries.
 
 <figure class="fig">
@@ -57,8 +57,8 @@ entries.
 `clauses`, and the database indexes the column, so looking up a CNF by its clauses is fast. There is also an index on `n` and `m`.
 
 ```shell
-gunzip unsat-catalogue.db.gz
-sqlite3 unsat-catalogue.db "SELECT id, clauses FROM entries WHERE n = 3 AND m = 4"
+gunzip unsat-catalog.db.gz
+sqlite3 unsat-catalog.db "SELECT id, clauses FROM entries WHERE n = 3 AND m = 4"
 ```
 
 ## DIMACS

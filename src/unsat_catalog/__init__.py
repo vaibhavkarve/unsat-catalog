@@ -1,12 +1,12 @@
-"""Read the catalogue of small minimally unsatisfiable CNFs.
+"""Read the catalog of small minimally unsatisfiable CNFs.
 
 ```python
-from unsat_catalogue import Catalogue
+from unsat_catalog import Catalog
 
-with Catalogue.download() as catalogue:
-    catalogue.get("mu-2-3-1")
-    list(catalogue.select(n=3, m=4))
-    catalogue.find([[7], [-7, 9], [-9]])
+with Catalog.download() as catalog:
+    catalog.get("mu-2-3-1")
+    list(catalog.select(n=3, m=4))
+    catalog.find([[7], [-7, 9], [-9]])
 ```
 
 Only the standard library is needed.
@@ -22,19 +22,19 @@ from pathlib import Path
 from types import TracebackType
 from typing import NamedTuple, Self
 
-from unsat_catalogue.bundle import DATABASE_NAME, clauses_text
-from unsat_catalogue.canonical import Clauses, canonical_form, renumber
+from unsat_catalog.bundle import DATABASE_NAME, clauses_text
+from unsat_catalog.canonical import Clauses, canonical_form, renumber
 
-__all__: list[str] = ["DATA_VERSION", "Catalogue", "Entry", "canonical_form"]
+__all__: list[str] = ["DATA_VERSION", "Catalog", "Entry", "canonical_form"]
 
-DATA_VERSION: str = "0.0.1"
-"""The version of the data that `Catalogue.download` fetches unless told otherwise."""
-RELEASES: str = "https://github.com/vaibhavkarve/unsat-catalogue/releases/download"
+DATA_VERSION: str = "0.0.2"
+"""The version of the data that `Catalog.download` fetches unless told otherwise."""
+RELEASES: str = "https://github.com/vaibhavkarve/unsat-catalog/releases/download"
 _COLUMNS: str = "id, n, m, clauses, automorphisms"
 
 
 class Entry(NamedTuple):
-    """One minimally unsatisfiable CNF of the catalogue.
+    """One minimally unsatisfiable CNF of the catalog.
 
     Attributes:
         id: ``mu-<n>-<m>-<number>``.
@@ -65,11 +65,11 @@ def _entry(row: tuple[str, int, int, str, int]) -> Entry:
 
 def _cache_folder() -> Path:
     """The folder that downloads are kept in."""
-    return Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "unsat-catalogue"
+    return Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "unsat-catalog"
 
 
-class Catalogue:
-    """The catalogue, read from its SQLite database."""
+class Catalog:
+    """The catalog, read from its SQLite database."""
 
     def __init__(self, database: Path) -> None:
         """Open a database that is already on disk.
@@ -95,7 +95,7 @@ class Catalogue:
 
         Args:
             data_version: the version of the data.
-            cache: the folder to keep it in. By default ``~/.cache/unsat-catalogue``.
+            cache: the folder to keep it in. By default ``~/.cache/unsat-catalog``.
             releases: the address that the releases are under.
         """
         folder: Path = cache or _cache_folder()
@@ -111,7 +111,7 @@ class Catalogue:
         return cls(database)
 
     def __enter__(self) -> Self:
-        """Return the catalogue, to close it at the end of a ``with`` block."""
+        """Return the catalog, to close it at the end of a ``with`` block."""
         return self
 
     def __exit__(
@@ -120,7 +120,7 @@ class Catalogue:
         error: BaseException | None,
         traceback: TracebackType | None,
     ) -> None:
-        """Close the catalogue."""
+        """Close the catalog."""
         self.close()
 
     def close(self) -> None:
@@ -159,7 +159,7 @@ class Catalogue:
         the other.
 
         `None` means that the CNF is not minimally unsatisfiable, or that it has more
-        variables than the catalogue has. Variables can be any positive integers.
+        variables than the catalog has. Variables can be any positive integers.
         """
         largest: int = self._connection.execute("SELECT max(n) FROM entries").fetchone()[0]
         try:
