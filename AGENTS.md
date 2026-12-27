@@ -4,6 +4,9 @@ The data is the point of this repository. Keep the code small: only what is need
 generate the data, and to read it.
 
 - One pull request per change.
+- Every issue gets an effort label when it is filed: `effort: S` (under about an hour),
+  `effort: M` (a few hours to a day), `effort: L` (several days) or `effort: XL` (a week or
+  more, or needs design first).
 - After every change run `just lint`, `just typecheck` and `just test`.
 - `src/unsat_catalog/` uses only the standard library. Only `scripts/generate.py` and the
   tests may import normal-form, which is installed from PyPI only.

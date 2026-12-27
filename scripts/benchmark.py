@@ -142,7 +142,7 @@ def parents(n: int) -> int:
         grown[0] += 1
         return step(cnf_instance, falsified, full)
 
-    isomorphism._unsat_extensions = counting
+    isomorphism._unsat_extensions = counting  # ty: ignore[invalid-assignment]
     try:
         list(isomorphism.enumerate_cnfs(n, minimally_unsat=True, progress=False))
     finally:
