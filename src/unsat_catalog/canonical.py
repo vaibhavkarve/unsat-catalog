@@ -24,19 +24,6 @@ MAX_VARIABLES: int = 5
 """The most variables that `canonical_form` accepts. Each further one costs much more."""
 
 
-class Canonical(NamedTuple):
-    """The canonical form of a CNF, and its number of automorphisms.
-
-    Attributes:
-        clauses: the canonical form.
-        automorphisms: how many ways of renaming and flipping variables give back
-            the same CNF.
-    """
-
-    clauses: Clauses
-    automorphisms: int
-
-
 class _Table(NamedTuple):
     """Every clause on ``n`` variables, and where each renaming and flip sends it."""
 
@@ -90,8 +77,8 @@ def renumber(clauses: Iterable[Iterable[int]]) -> Clauses:
     )
 
 
-def canonicalize(clauses: Iterable[Iterable[int]]) -> Canonical:
-    """Find the canonical form of a CNF, and count its symmetries.
+def canonical_form(clauses: Iterable[Iterable[int]]) -> Clauses:
+    """Find the canonical form of a CNF.
 
     Raises:
         ValueError: if `renumber` rejects the clauses, or if they have more than
@@ -103,12 +90,5 @@ def canonicalize(clauses: Iterable[Iterable[int]]) -> Canonical:
         raise ValueError(f"At most {MAX_VARIABLES} variables are supported, not {n}.")
     table: _Table = _table(n)
     ranks: list[int] = [table.rank[c] for c in numbered]
-    images: list[list[int]] = [sorted(map(move.__getitem__, ranks)) for move in table.moves]
-    first: list[int] = min(images)
-    # Each CNF of the class appears as often as the CNF has symmetries.
-    return Canonical(tuple(map(table.clauses.__getitem__, first)), images.count(first))
-
-
-def canonical_form(clauses: Iterable[Iterable[int]]) -> Clauses:
-    """Find the canonical form of a CNF. See `canonicalize` for the errors."""
-    return canonicalize(clauses).clauses
+    first: list[int] = min(sorted(map(move.__getitem__, ranks)) for move in table.moves)
+    return tuple(map(table.clauses.__getitem__, first))

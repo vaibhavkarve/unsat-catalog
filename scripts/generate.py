@@ -1,7 +1,7 @@
 """Write ``data/n<number>.jsonl``: the minimally unsatisfiable CNFs, one per class.
 
-normal-form enumerates the classes. Each one is then rewritten in the canonical form of
-`unsat_catalog.canonical`, so the files don't depend on how normal-form picks a CNF.
+normal-form enumerates the classes. Each one is then rewritten as the first CNF of its class
+in sorted order, so the files don't depend on which CNF the enumeration picks.
 """
 
 import argparse
@@ -13,9 +13,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 from normal_form.cnf import int_repr
-from normal_form.isomorphism import enumerate_cnfs
-
-from unsat_catalog.canonical import Canonical, canonicalize
+from normal_form.isomorphism import enumerate_cnfs, first_forms
 
 DATA: Path = Path(__file__).resolve().parents[1] / "data"
 MAX_N: int = 4
@@ -28,23 +26,27 @@ def lines(n: int) -> Iterator[str]:
     Entries are ordered by number of clauses, then by their canonical forms. That order
     fixes the number at the end of each ``id``.
     """
-    found: list[Canonical] = sorted(
+    found: list[tuple[tuple[tuple[object, ...], ...], int]] = sorted(
         (
-            canonicalize([int(str(x)) for x in row] for row in int_repr(cnf_instance))
-            for cnf_instance in enumerate_cnfs(n, minimally_unsat=True, progress=False)
+            (int_repr(first), automorphisms)
+            for first, automorphisms in first_forms(
+                enumerate_cnfs(n, minimally_unsat=True, progress=False)
+            )
         ),
-        key=lambda item: (len(item.clauses), item.clauses),
+        key=lambda item: (len(item[0]), item[0]),
     )
     numbers: Counter[int] = Counter()
-    for item in found:
-        m: int = len(item.clauses)
+    clauses: tuple[tuple[object, ...], ...]
+    automorphisms: int
+    for clauses, automorphisms in found:
+        m: int = len(clauses)
         numbers[m] += 1
         entry: dict[str, object] = {
             "id": f"mu-{n}-{m}-{numbers[m]}",
             "n": n,
             "m": m,
-            "clauses": item.clauses,
-            "automorphisms": item.automorphisms,
+            "clauses": clauses,
+            "automorphisms": automorphisms,
         }
         yield json.dumps(entry, separators=(",", ":")) + "\n"
 

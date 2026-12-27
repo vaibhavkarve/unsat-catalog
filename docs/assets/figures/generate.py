@@ -255,7 +255,7 @@ def pipeline() -> str:
         "into a SQLite database, which the Python package reads.",
         step(28, "Enumerate the classes", "normal-form and canonaut (nauty)"),
         arrow((200, 55), (200, 80)),
-        step(109, "Pick the first of each class", "Python's standard library"),
+        step(109, "Pick the first of each class", "normal-form"),
         arrow((200, 136), (200, 161)),
         step(190, "data/n1.jsonl … n4.jsonl", "one entry per line, kept in git", "blue"),
         arrow((200, 217), (200, 242)),

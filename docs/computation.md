@@ -76,6 +76,9 @@ to work out by hand. So the catalog stores a CNF that anyone can find, using the
 3. Do this for every renaming and flipping of the variables: $2^n \, n!$ of them.
 4. Keep the CNF that comes **first**.
 
+To generate the data, normal-form's `first_forms` does these steps. To look up a CNF, the
+`find` method of this package does the same steps with Python's standard library alone.
+
 ```python
 from itertools import permutations, product
 from typing import TypeAlias

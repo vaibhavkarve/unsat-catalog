@@ -7,9 +7,11 @@ from pathlib import Path
 from typing import NamedTuple
 
 import pytest
+from normal_form.cnf import cnf, int_repr
+from normal_form.isomorphism import first_forms
 
 from unsat_catalog import DATA_VERSION
-from unsat_catalog.canonical import Canonical, Clauses, canonical_form, canonicalize
+from unsat_catalog.canonical import Clauses, canonical_form
 
 DATA: Path = Path(__file__).resolve().parents[1] / "data"
 COUNTS: dict[int, int] = {1: 1, 2: 3, 3: 39, 4: 42220}
@@ -99,7 +101,13 @@ def test_entries(n: int) -> None:
         # Unsatisfiable, and removing any clause leaves an assignment that works.
         assert seen == full
         assert all(masks[c] & ~twice for c in row.clauses)
-        assert canonicalize(row.clauses) == Canonical(row.clauses, row.automorphisms)
+        assert canonical_form(row.clauses) == row.clauses
+    # normal-form, which wrote the files, agrees on the forms and the counts.
+    found: list[tuple[object, int]] = [
+        (int_repr(first), count)
+        for first, count in first_forms(cnf(row.clauses) for row in rows)
+    ]
+    assert found == [(row.clauses, row.automorphisms) for row in rows]
 
 
 @pytest.mark.parametrize("n", [1, 2, 3])

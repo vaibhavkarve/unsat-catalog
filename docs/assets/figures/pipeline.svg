@@ -1,7 +1,7 @@
 <svg viewBox="0 0 400 462" role="img" aria-label="normal-form lists one CNF from each class. Each is rewritten as the first of its class and saved as JSON Lines. Tests check every entry. A release packs the files into a SQLite database, which the Python package reads." xmlns="http://www.w3.org/2000/svg">
 <rect x="50" y="1" width="300" height="54" rx="6" class="node"/><text x="200" y="23" text-anchor="middle" class="bold ">Enumerate the classes</text><text x="200" y="44" text-anchor="middle" class="small muted">normal-form and canonaut (nauty)</text>
 <path d="M200 55 L200 73" class="edge"/><path d="M200 80 L203.7 71.8 L196.3 71.8 Z" class="head"/>
-<rect x="50" y="82" width="300" height="54" rx="6" class="node"/><text x="200" y="104" text-anchor="middle" class="bold ">Pick the first of each class</text><text x="200" y="125" text-anchor="middle" class="small muted">Python's standard library</text>
+<rect x="50" y="82" width="300" height="54" rx="6" class="node"/><text x="200" y="104" text-anchor="middle" class="bold ">Pick the first of each class</text><text x="200" y="125" text-anchor="middle" class="small muted">normal-form</text>
 <path d="M200 136 L200 154" class="edge"/><path d="M200 161 L203.7 152.8 L196.3 152.8 Z" class="head"/>
 <rect x="50" y="163" width="300" height="54" rx="6" class="blue"/><text x="200" y="185" text-anchor="middle" class="bold on">data/n1.jsonl … n4.jsonl</text><text x="200" y="206" text-anchor="middle" class="small on">one entry per line, kept in git</text>
 <path d="M200 217 L200 235" class="edge"/><path d="M200 242 L203.7 233.8 L196.3 233.8 Z" class="head"/>

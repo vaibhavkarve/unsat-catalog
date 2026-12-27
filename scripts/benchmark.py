@@ -24,7 +24,6 @@ from normal_form import isomorphism
 from normal_form.cnf import Clause, Cnf, cnf
 
 from unsat_catalog import bundle
-from unsat_catalog.canonical import canonicalize
 
 ROOT: Path = Path(__file__).resolve().parents[1]
 RESULTS: Path = ROOT / "benchmarks" / "results.json"
@@ -189,7 +188,11 @@ def project(
     grown: float = parents(base) * totals[1] / totals[0]
     cost: float = search_cost(target, high) / search_cost(base, low)
     one: float = _timed(
-        lambda: [canonicalize(clauses) for _, ex in high.levels[-5:] for clauses in ex]
+        lambda: list(
+            isomorphism.first_forms(
+                cnf([list(c) for c in clauses]) for _, ex in high.levels[-5:] for clauses in ex
+            )
+        )
     ) / sum(len(ex) for _, ex in high.levels[-5:])
     search_seconds: float = measured["seconds"] * totals[1] / totals[0] * cost
     largest: float = max(c for c, _ in high.levels) / sum(c for c, _ in high.levels)
