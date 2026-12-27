@@ -11,9 +11,10 @@ unsatisfiable, and every one of its clauses is needed. The last column counts th
 
 There are 42,220 entries with 4 variables, too many to list on a page.
 
-| Clauses | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Entries | 86 | 365 | 1,609 | 5,602 | 10,520 | 12,721 | 7,647 | 3,022 | 577 | 66 | 4 | 1 |
+Each row below is for one number of clauses. The last number of an id counts up from 1, so
+`mu-4-5-*` stands for every entry with 4 variables and 5 clauses.
+
+--8<-- "docs/assets/id-ranges-4.md"
 
 Download them as the database of the
 [latest data release](https://github.com/vaibhavkarve/unsat-catalog/releases/tag/data-v0.0.2),
