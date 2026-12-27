@@ -125,29 +125,43 @@ def sample_search(n: int, size: int, seed: int, kept: int = 40) -> Search:
     weight: float = 1.0
     nodes: float = 0.0
     seconds: float = 0.0
-    found: list[tuple[int, ...]] = []
-    weights: list[float] = []
+    entries: float = 0.0
+    examples: list[tuple[int, ...]] = []
     while level:
-        start: float = time.perf_counter()
-        children: list[_orderly.Child] = [
-            child for node in level for child in _orderly._unsat_children(tables, node)
-        ]
-        seconds += weight * (time.perf_counter() - start)
         nodes += weight * len(level)
-        listed: list[tuple[int, ...]] = [
-            chosen for chosen, is_found, _ in children if is_found
-        ]
-        found += listed
-        weights += [weight] * len(listed)
-        level = [node for _, _, node in children if node is not None]
-        if len(level) > size:
-            weight *= len(level) / size
-            level = rng.sample(level, size)
-    examples: list[Cnf] = [
-        Cnf(map(clauses.__getitem__, chosen))
-        for chosen in rng.choices(found, weights=weights, k=kept)
-    ]
-    return Search(nodes, seconds, sum(weights), examples)
+        grown: list[_orderly.Node] = []
+        listed: list[tuple[int, ...]] = []
+        children: int = 0
+        for parent in level:
+            start: float = time.perf_counter()
+            extended: list[_orderly.Child] = list(_orderly._unsat_children(tables, parent))
+            seconds += weight * (time.perf_counter() - start)
+            chosen: tuple[int, ...]
+            is_found: bool
+            child: _orderly.Node | None
+            for chosen, is_found, child in extended:
+                if is_found:
+                    listed.append(chosen)
+                if child is not None:
+                    # A child is large, so sample them as they come (reservoir sampling).
+                    children += 1
+                    if len(grown) < size:
+                        grown.append(child)
+                    elif (place := rng.randrange(children)) < size:
+                        grown[place] = child
+        if listed:
+            entries += weight * len(listed)
+            # Each example is replaced as often as this level's share of the entries.
+            share: float = weight * len(listed) / entries
+            examples = [
+                rng.choice(listed) if not examples or rng.random() < share else examples[i]
+                for i in range(kept)
+            ]
+        weight *= max(children / size, 1.0)
+        level = grown
+    return Search(
+        nodes, seconds, entries, [Cnf(map(clauses.__getitem__, c)) for c in examples]
+    )
 
 
 def table_bytes(n: int) -> int:
