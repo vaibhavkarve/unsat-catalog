@@ -33,12 +33,16 @@ random samples.
   variables, this method gives the known count to within a few percent.
 - **Size.** The number of entries times the mean length of an entry in the samples. The
   compressed size and the database size assume the same ratios as for 4 variables.
-- **Time.** The measured time for 4 variables, multiplied by how many more CNFs the search
-  would grow, and by how much longer each CNF takes. A second kind of sample estimates the
-  number of CNFs.
-- **Memory.** The search keeps all CNFs with the same number of clauses in memory. The
-  estimate is the size of the largest such level.
+- **Search.** normal-form's search is a tree, and each step extends a CNF by one clause. The
+  benchmark runs those steps on 5 variables, but keeps only a random sample of CNFs at each
+  level of the tree. Each kept CNF stands for the dropped ones. This gives the number of
+  CNFs that the search extends, and the time that extending them takes.
+- **Rewriting.** The time to rewrite a few of the sampled entries, multiplied by the number
+  of entries.
+- **Memory and disk.** The search holds a fixed table of all renamings in memory, and writes
+  the CNFs that it finds to temporary files. The generator also sorts all the entries in
+  memory before it writes them, so the generator needs far more memory than the search.
 
-The number of entries is known to within a factor of 2 or so. The times and the memory are
-rougher, and could be off by a factor of 10. The conclusion does not change: the current
+The number of entries is known to within a factor of 2 or so, and the times are about as
+rough. The conclusion does not change: the current
 method can't generate the file for 5 variables.
