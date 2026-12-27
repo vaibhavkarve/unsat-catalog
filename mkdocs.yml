@@ -9,7 +9,7 @@ repo_name: vaibhavkarve/unsat-catalogue
 
 theme:
   name: material
-  logo: assets/brand/logo.svg
+  logo: assets/brand/logo-white.svg
   favicon: assets/brand/favicon.svg
   palette:
     - scheme: default
@@ -28,6 +28,7 @@ theme:
     - navigation.expand
     - navigation.top
     - content.code.copy
+    - content.code.annotate
   icon:
     repo: fontawesome/brands/github
 
@@ -56,6 +57,9 @@ markdown_extensions:
   - attr_list
   - pymdownx.arithmatex:
       generic: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
@@ -66,14 +70,16 @@ markdown_extensions:
 
 nav:
     - Home: index.md
-    - What the data is: overview.md
-    - How it is structured: data.md
-    - Python package:
-        - Guide: sdk.md
-        - API reference: api.md
-    - Questions you can answer: examples.md
-    - How it was computed: computation.md
-    - Results and references: results.md
+    - Guides:
+        - Using the Python package: sdk.md
+        - Questions you can answer: examples.md
+    - Explanation:
+        - What the data is: overview.md
+        - How it is structured: data.md
+        - How it was computed: computation.md
+        - Results and references: results.md
+    - API Reference:
+        - unsat_catalogue: api.md
 
 # The script that draws the figures is not part of the site.
 exclude_docs: |
@@ -82,8 +88,10 @@ exclude_docs: |
 
 extra_css:
   - stylesheets/figures.css
+  - stylesheets/accessibility.css
 
 extra_javascript:
+  - javascripts/accessibility.js
   - javascripts/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 

@@ -37,6 +37,12 @@ bundle:
 figures:
     uv run python docs/assets/figures/generate.py
 
+# Check every page of the docs for accessibility, in a browser. The first time, run
+# `uv run playwright install chromium`.
+accessibility:
+    uv run mkdocs build --strict
+    uv run python -m checks.accessibility site
+
 # Serve the docs on localhost.
 docs:
     uv run mkdocs serve
