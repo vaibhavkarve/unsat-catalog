@@ -48,6 +48,10 @@ Every entry is checked with
 [MiniSat](http://minisat.se/) through [PySAT](https://pysathq.github.io/). The code and the
 documentation were written with AI, under the authors' direction.
 
+Each CNF has an id, such as `mu-2-3-1`: it has 2 variables and 3 clauses, and is number 1
+of that size. **MU** is short for *minimally unsatisfiable*, a standard abbreviation in
+research on SAT. The form of the id is this catalogue's own.
+
 ## Quick start
 
 The package needs only Python's standard library.
@@ -78,6 +82,18 @@ The [documentation site](https://vaibhavkarve.github.io/unsat-catalogue/) explai
 [how it was computed](https://vaibhavkarve.github.io/unsat-catalogue/computation/),
 [questions it can answer](https://vaibhavkarve.github.io/unsat-catalogue/examples/) and
 [the results](https://vaibhavkarve.github.io/unsat-catalogue/results/).
+
+## How to cite
+
+```bibtex
+@misc{unsat-catalogue,
+  author = {Karve, Vaibhav and Hirani, Anil N.},
+  title  = {unsat-catalogue: a catalogue of small minimally unsatisfiable {CNFs}},
+  year   = {2026},
+  note   = {Data version 0.0.1},
+  url    = {https://github.com/vaibhavkarve/unsat-catalogue}
+}
+```
 
 ## Versions and licences
 

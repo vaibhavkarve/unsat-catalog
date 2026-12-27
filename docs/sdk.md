@@ -23,6 +23,9 @@ A `Catalogue` can also be used in a `with` block, which closes it at the end.
 
 ## Get an entry by its id
 
+An id has the form `mu-<variables>-<clauses>-<number>`. "mu" stands for minimally
+unsatisfiable (MU).
+
 ```pycon
 >>> entry: Entry | None = catalogue.get("mu-2-3-1")
 >>> entry

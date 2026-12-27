@@ -100,4 +100,4 @@ def test_versions_in_the_docs() -> None:
     readme: str = (ROOT / "README.md").read_text()
     assert f"badge/data-{data}-" in readme
     assert f"badge/code-{code}-" in readme
-    assert f"Data version {data}" in (ROOT / "docs" / "results.md").read_text()
+    assert f"Data version {data}" in readme  # In the BibTeX entry under "How to cite".
