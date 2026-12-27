@@ -38,6 +38,11 @@ benchmark:
     uv run python scripts/benchmark.py
     just figures
 
+# Count the entries with clauses of at most 3 literals (about 10 minutes on 4 cores).
+count:
+    uv run python scripts/count.py
+    just figures
+
 # Redraw the figures of the docs.
 figures:
     uv run python docs/assets/figures/generate.py
