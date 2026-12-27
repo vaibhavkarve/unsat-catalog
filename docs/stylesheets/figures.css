@@ -158,3 +158,52 @@
   margin: 0 0 0.5rem;
   text-align: center;
 }
+
+/* The graphs of multihypergraph.plotting, which take their colors from these variables. The
+   colors follow the site's switch between light and dark, not the setting of the reader's
+   system. */
+:root,
+[data-md-color-scheme="default"] {
+  --mhg-surface: #ffffff;
+  --mhg-line: #1f69c4;
+  --mhg-tint: #d6e4f7;
+  --mhg-vertex: #b8480a;
+  --mhg-label: #ffffff;
+}
+
+[data-md-color-scheme="slate"] {
+  --mhg-surface: #1e2129;
+  --mhg-line: #4a9bf0;
+  --mhg-tint: #1d3a5f;
+  --mhg-vertex: #ea7436;
+  --mhg-label: #12161c;
+}
+
+.md-typeset .graphs {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+}
+
+.md-typeset .graphs figure {
+  border: 1px solid var(--fig-grid);
+  border-radius: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  max-width: none;
+  padding: 0.4rem;
+  width: auto;
+}
+
+.md-typeset .graphs svg {
+  height: auto;
+  margin: auto;
+  max-width: 100%;
+}
+
+.md-typeset .graphs figcaption {
+  font-style: normal;
+  margin: 0.4rem 0 0;
+  max-width: none;
+}
