@@ -31,4 +31,15 @@ The pictures are drawn by
   the dot itself stands for that edge.
 - A label such as `×4` says that the graph has 4 copies of the edge.
 
+## How to read the list of edges
+
+Under each picture, the edges of the graph are listed in *exponent notation*:
+
+- An edge is written as its vertices. So `12` is the edge with the vertices 1 and 2.
+- An edge that occurs more than once is written once, in parentheses. The exponent is the
+  number of copies. So (12)² stands for two copies of the edge `12`.
+
+For example, the entry `mu-2-4-1` has four clauses on the variables 1 and 2. The list under
+its graph is (12)⁴.
+
 --8<-- "docs/assets/graphs.md"

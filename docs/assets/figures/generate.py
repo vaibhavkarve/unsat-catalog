@@ -547,27 +547,28 @@ def entries() -> str:
 
 # Graphs
 # ======
-def graph_of(clauses: Clauses) -> Graph[int]:
+def graph_of(clauses: Clauses) -> Graph[str]:
     """The graph of a CNF: each clause without its negations is an edge.
 
     This is the map π of GraphSAT, for a CNF without tautologies such as every entry.
     """
-    return graph([[abs(literal) for literal in clause] for clause in clauses])
+    # Vertices that are characters are listed as `12`, and numbers would be `(1,2)`.
+    return graph([[str(abs(literal)) for literal in clause] for clause in clauses])
 
 
-def graph_classes(n: int) -> list[tuple[Graph[int], list[str]]]:
+def graph_classes(n: int) -> list[tuple[Graph[str], list[str]]]:
     """Group the entries with ``n`` variables by their graphs, up to isomorphism.
 
     Return the graph of the first entry of each group with the ids of the group, ordered
     by number of edges and then by the id of the first entry.
     """
-    classes: list[tuple[Graph[int], list[str]]] = []
+    classes: list[tuple[Graph[str], list[str]]] = []
     numbers: Counter[int] = Counter()
     for row in rows(n):
         m: int = len(row.clauses)
         numbers[m] += 1
         entry: str = f"mu-{n}-{m}-{numbers[m]}"
-        g: Graph[int] = graph_of(row.clauses)
+        g: Graph[str] = graph_of(row.clauses)
         for representative, ids in classes:
             if isomorphism(g, representative):
                 ids.append(entry)
@@ -581,7 +582,7 @@ def graphs() -> str:
     """The graph of every entry with up to 3 variables, each graph once, as HTML."""
     out: list[str] = []
     for n in (1, 2, 3):
-        classes: list[tuple[Graph[int], list[str]]] = graph_classes(n)
+        classes: list[tuple[Graph[str], list[str]]] = graph_classes(n)
         entries_: str = "1 entry" if len(rows(n)) == 1 else f"{len(rows(n))} entries"
         many: str = "variable" if n == 1 else "variables"
         drawn: str = "1 graph" if len(classes) == 1 else f"{len(classes)} graphs"
