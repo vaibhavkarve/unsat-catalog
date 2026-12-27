@@ -578,6 +578,14 @@ def graph_classes(n: int) -> list[tuple[Graph[str], list[str]]]:
     return classes
 
 
+def picture_of(g: Graph[str]) -> str:
+    """The plot of a graph, with its list of edges, to include in a page."""
+    svg: str = graph_plot(g, repeats=Repeats.LABELED).svg.strip()
+    # multihypergraph 0.2.3 labels the group of the list in a way that ARIA does not allow.
+    # The title of the picture already names the graph.
+    return re.sub(r'(<g class="list") aria-label="[^"]*"', r"\1", svg)
+
+
 def graphs() -> str:
     """The graph of every entry with up to 3 variables, each graph once, as HTML."""
     out: list[str] = []
@@ -590,8 +598,7 @@ def graphs() -> str:
         out.append('<div class="graphs">')
         for g, ids in classes:
             names: str = " ".join(f"<code>{entry}</code>" for entry in ids)
-            picture: str = graph_plot(g, repeats=Repeats.LABELED).svg.strip()
-            out.append(f"<figure>{picture}<figcaption>{names}</figcaption></figure>")
+            out.append(f"<figure>{picture_of(g)}<figcaption>{names}</figcaption></figure>")
         out += ["</div>", ""]
     return "\n".join(out)
 
