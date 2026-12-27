@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.12'",
@@ -1346,11 +1346,11 @@ wheels = [
 
 [[package]]
 name = "multihypergraph"
-version = "0.2.3"
+version = "0.2.4"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/0d/ab/62b4208d6b507dcc0dbc9737c94e5d73a940b66580a3a71bff45a9f7fbbc/multihypergraph-0.2.3.tar.gz", hash = "sha256:42303267252c38ac226cc7af24daf769e645b41208e8e679a78d59a2be14cfeb", size = 51332, upload-time = "2026-12-27T14:56:12.029Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/78/9b/868c4202ce03a881022f7b4176c78576ac6983c0142f9d0a5e501fe7fc8f/multihypergraph-0.2.4.tar.gz", hash = "sha256:88b054b0bfb1a56c6887221fbf63b10c5b78acf6b62ff812e77b146eaca5d2bd", size = 51335, upload-time = "2026-12-27T15:30:54.581Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/12/40/163e72d9cb4920c52875714539bd0bfeb0d221713a9b273d5cb5498b4a7a/multihypergraph-0.2.3-py3-none-any.whl", hash = "sha256:aff8441c6923aa91b3149699e5d1cae90578a1546aecdbf6fef68a67cf5a2f43", size = 49962, upload-time = "2026-12-27T14:56:11.033Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/9f/0512fcf254a2ca2e90849182a7da77c9fb607de599afe2ec7b1c6927af88/multihypergraph-0.2.4-py3-none-any.whl", hash = "sha256:b31aa9a812e9fd8b9dda47b737f28d67f594df2f0b3766045c7f3cb435f0c0b8", size = 49961, upload-time = "2026-12-27T15:30:53.364Z" },
 ]
 
 [[package]]
@@ -2044,8 +2044,9 @@ wheels = [
 
 [[package]]
 name = "unsat-catalog"
-version = "0.2.6"
+version = "0.2.7"
 source = { editable = "." }
+default-groups = ["a11y", "dev", "docs"]
 
 [package.dev-dependencies]
 a11y = [
@@ -2079,7 +2080,7 @@ a11y = [
 ]
 dev = [
     { name = "hypothesis", specifier = ">=6.100,<7" },
-    { name = "multihypergraph", specifier = ">=0.2.3,<0.3" },
+    { name = "multihypergraph", specifier = ">=0.2.4,<0.3" },
     { name = "normal-form", extras = ["isomorphism", "plot"], specifier = ">=0.7.12,<1" },
     { name = "numpy", specifier = ">=2" },
     { name = "pytest", specifier = ">=8,<10" },
