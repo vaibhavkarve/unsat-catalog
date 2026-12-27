@@ -21,6 +21,7 @@ from typing import NamedTuple, TypeAlias
 import matplotlib
 from multihypergraph.morphisms import isomorphism
 from multihypergraph.objects import Graph, graph
+from multihypergraph.plotting import Repeats
 from multihypergraph.plotting import plot as graph_plot
 from normal_form import plotting
 from normal_form.cnf import cnf
@@ -566,7 +567,7 @@ def graphs() -> str:
         out.append('<div class="graphs">')
         for g, ids in classes:
             names: str = " ".join(f"<code>{entry}</code>" for entry in ids)
-            picture: str = graph_plot(g).svg.strip()
+            picture: str = graph_plot(g, repeats=Repeats.LABELED).svg.strip()
             out.append(f"<figure>{picture}<figcaption>{names}</figcaption></figure>")
         out += ["</div>", ""]
     return "\n".join(out)
