@@ -93,6 +93,12 @@ def test_figures_are_up_to_date() -> None:
         assert (folder / f"{name}.svg").read_text() == draw(), "run `just figures`"
 
 
+def test_the_theme_has_normal_forms_colors() -> None:
+    # Material silently falls back to its default for a name that it doesn't know.
+    config: str = (ROOT / "mkdocs.yml").read_text()
+    assert re.findall(r"primary: (\w+ \w+)", config) == ["blue grey"] * 2
+
+
 def test_versions_in_the_docs() -> None:
     data: str = (ROOT / "data" / "VERSION").read_text().strip()
     code: str = re.findall(r'^version = "(.*)"', (ROOT / "pyproject.toml").read_text(), re.M)[

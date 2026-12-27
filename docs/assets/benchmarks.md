@@ -21,7 +21,7 @@ Measured on 2026-12-27 (UTC) with normal-form 0.7.13, canonaut 1.4.0 and Python 
 | Time to rewrite the entries, on one core | 2,000 years |
 | Memory for the search | 175 PB |
 
-## Earlier runs
+## All runs
 
 | Date | normal-form | canonaut | `n1` | `n2` | `n3` | `n4` |
 | --- | --- | --- | --- | --- | --- | --- |

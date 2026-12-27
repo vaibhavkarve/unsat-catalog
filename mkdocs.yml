@@ -13,13 +13,13 @@ theme:
   favicon: assets/brand/favicon.svg
   palette:
     - scheme: default
-      primary: blue gray
+      primary: blue grey  # Material spells the color this way.
       accent: teal
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - scheme: slate
-      primary: blue gray
+      primary: blue grey  # Material spells the color this way.
       accent: teal
       toggle:
         icon: material/brightness-4

@@ -273,7 +273,7 @@ def tables(runs: list[dict[str, Any]]) -> str:
         f"{duration(target['rewrite_seconds'])} |",
         f"| Memory for the search | {amount(target['memory_bytes'])} |",
         "",
-        "## Earlier runs",
+        "## All runs",
         "",
         "| Date | normal-form | canonaut | "
         + " | ".join(f"`n{f['n']}`" for f in last["files"])
