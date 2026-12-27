@@ -1,7 +1,7 @@
 """Write ``data/n<number>.jsonl``: the minimally unsatisfiable CNFs, one per class.
 
-normal-form enumerates the classes. Each one is then rewritten as the first CNF of its class
-in sorted order, so the files don't depend on which CNF the enumeration picks.
+normal-form lists the first CNF of each class in sorted order, with its number of
+automorphisms.
 """
 
 import argparse
@@ -12,8 +12,8 @@ from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
 
-from normal_form.cnf import int_repr
-from normal_form.isomorphism import enumerate_cnfs, first_forms
+from normal_form.cnf import Cnf, int_repr
+from normal_form.isomorphism import enumerate_first_forms
 
 DATA: Path = Path(__file__).resolve().parents[1] / "data"
 MAX_N: int = 4
@@ -26,19 +26,11 @@ def lines(n: int) -> Iterator[str]:
     Entries are ordered by number of clauses, then by their canonical forms. That order
     fixes the number at the end of each ``id``.
     """
-    found: list[tuple[tuple[tuple[object, ...], ...], int]] = sorted(
-        (
-            (int_repr(first), automorphisms)
-            for first, automorphisms in first_forms(
-                enumerate_cnfs(n, minimally_unsat=True, progress=False)
-            )
-        ),
-        key=lambda item: (len(item[0]), item[0]),
-    )
     numbers: Counter[int] = Counter()
-    clauses: tuple[tuple[object, ...], ...]
+    first: Cnf
     automorphisms: int
-    for clauses, automorphisms in found:
+    for first, automorphisms in enumerate_first_forms(n, minimally_unsat=True, progress=False):
+        clauses: tuple[tuple[object, ...], ...] = int_repr(first)
         m: int = len(clauses)
         numbers[m] += 1
         entry: dict[str, object] = {

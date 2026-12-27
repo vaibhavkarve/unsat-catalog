@@ -35,13 +35,13 @@ random samples.
   compressed size and the database size assume the same ratios as for 4 variables.
 - **Search.** normal-form's search is a tree, and each step extends a CNF by one clause. The
   benchmark runs those steps on 5 variables, but keeps only a random sample of CNFs at each
-  level of the tree. Each kept CNF stands for the dropped ones. This gives the number of
-  CNFs that the search extends, and the time that extending them takes.
-- **Rewriting.** The time to rewrite a few of the sampled entries, multiplied by the number
-  of entries.
-- **Memory and disk.** The search holds a fixed table of all renamings in memory, and writes
-  the CNFs that it finds to temporary files. The generator also sorts all the entries in
-  memory before it writes them, so the generator needs far more memory than the search.
+  level of the tree. This gives the work and the time for each entry that the sample finds.
+  Both are then multiplied by the number of entries.
+- **Writing.** The time to write a few of the sampled entries, multiplied by the number of
+  entries.
+- **Memory and disk.** The search holds fixed tables of all renamings in memory, and writes
+  the CNFs that it finds to temporary files. The generator then reads the files back in
+  order.
 
 The number of entries is known to within a factor of 2 or so, and the times are about as
 rough. The conclusion does not change: the current

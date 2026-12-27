@@ -249,21 +249,19 @@ def classes() -> str:
 def pipeline() -> str:
     """Show how the data is computed, checked and published."""
     return svg(
-        462,
-        "normal-form lists one CNF from each class. Each is rewritten as the first of its "
-        "class and saved as JSON Lines. Tests check every entry. A release packs the files "
-        "into a SQLite database, which the Python package reads.",
-        step(28, "Enumerate the classes", "normal-form and canonaut (nauty)"),
+        381,
+        "normal-form lists the first CNF of each class, which is saved as JSON Lines. Tests "
+        "check every entry. A release packs the files into a SQLite database, which the "
+        "Python package reads.",
+        step(28, "List the first CNF of each class", "normal-form"),
         arrow((200, 55), (200, 80)),
-        step(109, "Pick the first of each class", "normal-form"),
+        step(109, "data/n1.jsonl … n4.jsonl", "one entry per line, kept in git", "blue"),
         arrow((200, 136), (200, 161)),
-        step(190, "data/n1.jsonl … n4.jsonl", "one entry per line, kept in git", "blue"),
+        step(190, "Check every entry", "PySAT's MiniSat, and published counts"),
         arrow((200, 217), (200, 242)),
-        step(271, "Check every entry", "PySAT's MiniSat, and published counts"),
+        step(271, "Release the data", "unsat-catalog.db.gz (SQLite)"),
         arrow((200, 298), (200, 323)),
-        step(352, "Release the data", "unsat-catalog.db.gz (SQLite)"),
-        arrow((200, 379), (200, 404)),
-        step(433, "Query it", "Python package, sqlite3, any language"),
+        step(352, "Query it", "Python package, sqlite3, any language"),
     )
 
 

@@ -22,7 +22,7 @@ from typing import Any, NamedTuple
 import estimate
 from generate import lines
 from normal_form import _orderly, isomorphism
-from normal_form.cnf import Clause, Cnf
+from normal_form.cnf import Clause, Cnf, int_repr, sorted_values
 
 from unsat_catalog import bundle
 
@@ -116,11 +116,9 @@ def sample_search(n: int, size: int, seed: int, kept: int = 40) -> Search:
     """
     rng: random.Random = random.Random(seed)
     # These private functions are the very steps of the search.
-    every: list[Any] = isomorphism._candidates(n, None, None)
-    clauses: list[Clause] = [item.clause for item in every]
-    tables: _orderly.Tables = _orderly.build_tables(
-        n, clauses, [item.falsified for item in every], None, minimally_unsat=True
-    )
+    clauses: list[Clause]
+    tables: _orderly.Tables
+    clauses, tables = search_tables(n)
     level: list[_orderly.Node] = [_orderly.root(tables)]
     weight: float = 1.0
     nodes: float = 0.0
@@ -164,21 +162,42 @@ def sample_search(n: int, size: int, seed: int, kept: int = 40) -> Search:
     )
 
 
-def table_bytes(n: int) -> int:
-    """The memory that the search's tables of renamings take on ``n`` variables."""
-    every: list[Any] = isomorphism._candidates(n, None, None)
-    tracemalloc.start()
-    kept: _orderly.Tables = _orderly.build_tables(
-        n,
-        [item.clause for item in every],
-        [item.falsified for item in every],
-        None,
-        minimally_unsat=True,
+def search_tables(n: int) -> tuple[list[Clause], _orderly.Tables]:
+    """The clauses and tables of the search on ``n`` variables, as the generator uses them.
+
+    The clauses are numbered in sorted order, so that the search keeps the first CNF of
+    each class.
+    """
+    every: list[Any] = sorted(
+        isomorphism._candidates(n, None, None), key=lambda item: sorted_values(item.clause)
     )
+    clauses: list[Clause] = [item.clause for item in every]
+    tables: _orderly.Tables = _orderly.build_tables(
+        n, clauses, [item.falsified for item in every], None, minimally_unsat=True
+    )
+    return clauses, tables
+
+
+def table_bytes(n: int) -> int:
+    """The memory that the search's tables take on ``n`` variables."""
+    tracemalloc.start()
+    kept: tuple[list[Clause], _orderly.Tables] = search_tables(n)
     size: int = tracemalloc.get_traced_memory()[0]
     tracemalloc.stop()
     del kept
     return size
+
+
+def write_entries(examples: list[Cnf], n: int) -> None:
+    """Do what the generator does with each CNF that the search finds."""
+    clauses: list[Clause]
+    tables: _orderly.Tables
+    clauses, tables = search_tables(n)
+    number: dict[Clause, int] = {clause: i for i, clause in enumerate(clauses)}
+    for example in examples:
+        chosen: list[int] = sorted(map(number.__getitem__, example))
+        first: Cnf = Cnf(map(clauses.__getitem__, chosen))
+        json.dumps({"clauses": int_repr(first), "n": _orderly.symmetry_count(tables, chosen)})
 
 
 def entry_bytes(n: int, found: estimate.Unsat, count: float) -> float:
@@ -223,10 +242,14 @@ def project(
         sample_search(target, max(samples // 25, 10), seed) for seed in range(seeds)
     ]
     examples: list[Cnf] = [example for search in searches for example in search.examples]
-    # normal-form puts each CNF in canonical form, and the generator then finds its first.
-    one: float = _timed(
-        lambda: list(isomorphism.first_forms(map(isomorphism.canonical_form, examples)))
-    ) / len(examples)
+    # Time to write the entries, without the time to build the tables.
+    setup: float = _timed(lambda: write_entries([], target))
+    one: float = max(_timed(lambda: write_entries(examples, target)) - setup, 0.0) / len(
+        examples
+    )
+    # Samples of the search are uneven, so take what it costs for each entry that it
+    # finds, and multiply by the better estimate of the number of entries.
+    per_entry: float = count / sum(search.entries for search in searches)
     return {
         "n": target,
         "entries": count,
@@ -236,8 +259,8 @@ def project(
         "bytes": count * line,
         "gzip_bytes": count * line * measured["gzip_bytes"] / measured["bytes"],
         "database_bytes": count * line * database_ratio(base),
-        "grown": sum(search.nodes for search in searches) / seeds,
-        "search_seconds": sum(search.seconds for search in searches) / seeds,
+        "grown": per_entry * sum(search.nodes for search in searches),
+        "search_seconds": per_entry * sum(search.seconds for search in searches),
         "rewrite_seconds": count * one,
         "memory_bytes": table_bytes(target),
         # The search writes each CNF to disk, with 2 bytes for each clause.
@@ -305,8 +328,7 @@ def tables(runs: list[dict[str, Any]]) -> str:
         f"| SQLite database | {amount(target['database_bytes'])} |",
         f"| CNFs that the search extends | {scientific(target['grown'])} |",
         f"| Time to search, on one core | {duration(target['search_seconds'])} |",
-        f"| Time to rewrite the entries, on one core | "
-        f"{duration(target['rewrite_seconds'])} |",
+        f"| Time to write the entries, on one core | {duration(target['rewrite_seconds'])} |",
         f"| Memory for the search | {amount(target['memory_bytes'])} |",
         f"| Temporary disk space for the search | {amount(target['disk_bytes'])} |",
         "",

@@ -41,11 +41,9 @@ Brought to you by [Vaibhav Karve](https://vaibhavkarve.github.io) and
 [Anil N. Hirani](https://faculty.math.illinois.edu/~hirani/), Department of Mathematics,
 University of Illinois at Urbana-Champaign.
 
-The CNFs are computed using [normal-form](https://vaibhavkarve.github.io/normal-form/) and
-[canonaut](https://github.com/um-univie/canonaut). canonaut, by Manuel Uhlir and Christoph
-Flamm, is a Rust implementation of the [nauty](https://pallini.di.uniroma1.it/) algorithm.
-Every entry is checked with
-[MiniSat](http://minisat.se/) through [PySAT](https://pysathq.github.io/). The code and the
+The CNFs are computed using [normal-form](https://vaibhavkarve.github.io/normal-form/). Every
+entry is checked with [MiniSat](http://minisat.se/) through
+[PySAT](https://pysathq.github.io/). The code and the
 documentation were written with AI, under the authors' direction.
 
 Each CNF has an id, such as `mu-2-3-1`: it has 2 variables and 3 clauses, and is number 1
