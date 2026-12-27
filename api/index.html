@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://vaibhavkarve.github.io/unsat-catalog/api/">
       
       
-        <link rel="prev" href="../results/">
+        <link rel="prev" href="../benchmarks/">
       
       
       
@@ -73,7 +73,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-gray" data-md-color-accent="teal">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="teal">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -130,7 +130,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-gray" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
@@ -140,7 +140,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-gray" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
@@ -542,6 +542,34 @@
     
   
     Results and references
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
   
 
     
@@ -2778,7 +2806,8 @@ gzipped copy of it, into the second folder.</p>
 <span class="normal"><a href="#unsat_catalog.bundle.bundle--source--__codelineno-0-71">71</a></span>
 <span class="normal"><a href="#unsat_catalog.bundle.bundle--source--__codelineno-0-72">72</a></span>
 <span class="normal"><a href="#unsat_catalog.bundle.bundle--source--__codelineno-0-73">73</a></span>
-<span class="normal"><a href="#unsat_catalog.bundle.bundle--source--__codelineno-0-74">74</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="unsat_catalog.bundle.bundle--source--__codelineno-0-51" name="unsat_catalog.bundle.bundle--source--__codelineno-0-51"></a><span class="k">def</span><span class="w"> </span><span class="nf">bundle</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="normal"><a href="#unsat_catalog.bundle.bundle--source--__codelineno-0-74">74</a></span>
+<span class="normal"><a href="#unsat_catalog.bundle.bundle--source--__codelineno-0-75">75</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="unsat_catalog.bundle.bundle--source--__codelineno-0-51" name="unsat_catalog.bundle.bundle--source--__codelineno-0-51"></a><span class="k">def</span><span class="w"> </span><span class="nf">bundle</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <a id="unsat_catalog.bundle.bundle--source--__codelineno-0-52" name="unsat_catalog.bundle.bundle--source--__codelineno-0-52"></a><span class="w">    </span><span class="sd">"""Build the database, and a gzipped copy of it.</span>
 <a id="unsat_catalog.bundle.bundle--source--__codelineno-0-53" name="unsat_catalog.bundle.bundle--source--__codelineno-0-53"></a>
 <a id="unsat_catalog.bundle.bundle--source--__codelineno-0-54" name="unsat_catalog.bundle.bundle--source--__codelineno-0-54"></a><span class="sd">    Args:</span>
@@ -2791,17 +2820,18 @@ gzipped copy of it, into the second folder.</p>
 <a id="unsat_catalog.bundle.bundle--source--__codelineno-0-61" name="unsat_catalog.bundle.bundle--source--__codelineno-0-61"></a>    <span class="n">out</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <a id="unsat_catalog.bundle.bundle--source--__codelineno-0-62" name="unsat_catalog.bundle.bundle--source--__codelineno-0-62"></a>    <span class="n">database</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">out</span> <span class="o">/</span> <span class="n">DATABASE_NAME</span>
 <a id="unsat_catalog.bundle.bundle--source--__codelineno-0-63" name="unsat_catalog.bundle.bundle--source--__codelineno-0-63"></a>    <span class="n">database</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">missing_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-64" name="unsat_catalog.bundle.bundle--source--__codelineno-0-64"></a>    <span class="n">meta</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-65" name="unsat_catalog.bundle.bundle--source--__codelineno-0-65"></a>        <span class="o">**</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">data</span> <span class="o">/</span> <span class="s2">"versions.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()),</span>
-<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-66" name="unsat_catalog.bundle.bundle--source--__codelineno-0-66"></a>        <span class="s2">"data"</span><span class="p">:</span> <span class="p">(</span><span class="n">data</span> <span class="o">/</span> <span class="s2">"VERSION"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span>
-<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-67" name="unsat_catalog.bundle.bundle--source--__codelineno-0-67"></a>        <span class="s2">"code"</span><span class="p">:</span> <span class="n">version</span><span class="p">(</span><span class="s2">"unsat-catalog"</span><span class="p">),</span>
-<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-68" name="unsat_catalog.bundle.bundle--source--__codelineno-0-68"></a>    <span class="p">}</span>
-<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-69" name="unsat_catalog.bundle.bundle--source--__codelineno-0-69"></a>    <span class="k">with</span> <span class="n">closing</span><span class="p">(</span><span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">database</span><span class="p">))</span> <span class="k">as</span> <span class="n">connection</span><span class="p">,</span> <span class="n">connection</span><span class="p">:</span>
-<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-70" name="unsat_catalog.bundle.bundle--source--__codelineno-0-70"></a>        <span class="n">connection</span><span class="o">.</span><span class="n">executescript</span><span class="p">(</span><span class="n">SCHEMA</span><span class="p">)</span>
-<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-71" name="unsat_catalog.bundle.bundle--source--__codelineno-0-71"></a>        <span class="n">connection</span><span class="o">.</span><span class="n">executemany</span><span class="p">(</span><span class="s2">"INSERT INTO entries VALUES (?, ?, ?, ?, ?)"</span><span class="p">,</span> <span class="n">_rows</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
-<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-72" name="unsat_catalog.bundle.bundle--source--__codelineno-0-72"></a>        <span class="n">connection</span><span class="o">.</span><span class="n">executemany</span><span class="p">(</span><span class="s2">"INSERT INTO meta VALUES (?, ?)"</span><span class="p">,</span> <span class="n">meta</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
-<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-73" name="unsat_catalog.bundle.bundle--source--__codelineno-0-73"></a>    <span class="p">(</span><span class="n">out</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DATABASE_NAME</span><span class="si">}</span><span class="s2">.gz"</span><span class="p">)</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">gzip</span><span class="o">.</span><span class="n">compress</span><span class="p">(</span><span class="n">database</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">(),</span> <span class="n">mtime</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
-<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-74" name="unsat_catalog.bundle.bundle--source--__codelineno-0-74"></a>    <span class="k">return</span> <span class="n">database</span>
+<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-64" name="unsat_catalog.bundle.bundle--source--__codelineno-0-64"></a>    <span class="n">built</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">data</span> <span class="o">/</span> <span class="s2">"versions.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-65" name="unsat_catalog.bundle.bundle--source--__codelineno-0-65"></a>    <span class="n">meta</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-66" name="unsat_catalog.bundle.bundle--source--__codelineno-0-66"></a>        <span class="o">**</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">built</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"normal-form"</span><span class="p">,</span> <span class="s2">"canonaut"</span><span class="p">)},</span>
+<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-67" name="unsat_catalog.bundle.bundle--source--__codelineno-0-67"></a>        <span class="s2">"data"</span><span class="p">:</span> <span class="p">(</span><span class="n">data</span> <span class="o">/</span> <span class="s2">"VERSION"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span>
+<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-68" name="unsat_catalog.bundle.bundle--source--__codelineno-0-68"></a>        <span class="s2">"code"</span><span class="p">:</span> <span class="n">version</span><span class="p">(</span><span class="s2">"unsat-catalog"</span><span class="p">),</span>
+<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-69" name="unsat_catalog.bundle.bundle--source--__codelineno-0-69"></a>    <span class="p">}</span>
+<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-70" name="unsat_catalog.bundle.bundle--source--__codelineno-0-70"></a>    <span class="k">with</span> <span class="n">closing</span><span class="p">(</span><span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">database</span><span class="p">))</span> <span class="k">as</span> <span class="n">connection</span><span class="p">,</span> <span class="n">connection</span><span class="p">:</span>
+<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-71" name="unsat_catalog.bundle.bundle--source--__codelineno-0-71"></a>        <span class="n">connection</span><span class="o">.</span><span class="n">executescript</span><span class="p">(</span><span class="n">SCHEMA</span><span class="p">)</span>
+<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-72" name="unsat_catalog.bundle.bundle--source--__codelineno-0-72"></a>        <span class="n">connection</span><span class="o">.</span><span class="n">executemany</span><span class="p">(</span><span class="s2">"INSERT INTO entries VALUES (?, ?, ?, ?, ?)"</span><span class="p">,</span> <span class="n">_rows</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-73" name="unsat_catalog.bundle.bundle--source--__codelineno-0-73"></a>        <span class="n">connection</span><span class="o">.</span><span class="n">executemany</span><span class="p">(</span><span class="s2">"INSERT INTO meta VALUES (?, ?)"</span><span class="p">,</span> <span class="n">meta</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-74" name="unsat_catalog.bundle.bundle--source--__codelineno-0-74"></a>    <span class="p">(</span><span class="n">out</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DATABASE_NAME</span><span class="si">}</span><span class="s2">.gz"</span><span class="p">)</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">gzip</span><span class="o">.</span><span class="n">compress</span><span class="p">(</span><span class="n">database</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">(),</span> <span class="n">mtime</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+<a id="unsat_catalog.bundle.bundle--source--__codelineno-0-75" name="unsat_catalog.bundle.bundle--source--__codelineno-0-75"></a>    <span class="k">return</span> <span class="n">database</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2855,11 +2885,11 @@ gzipped copy of it, into the second folder.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/unsat_catalog/bundle.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#unsat_catalog.bundle.main--source--__codelineno-0-77">77</a></span>
-<span class="normal"><a href="#unsat_catalog.bundle.main--source--__codelineno-0-78">78</a></span>
-<span class="normal"><a href="#unsat_catalog.bundle.main--source--__codelineno-0-79">79</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="unsat_catalog.bundle.main--source--__codelineno-0-77" name="unsat_catalog.bundle.main--source--__codelineno-0-77"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">arguments</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="unsat_catalog.bundle.main--source--__codelineno-0-78" name="unsat_catalog.bundle.main--source--__codelineno-0-78"></a><span class="w">    </span><span class="sd">"""Bundle the data folder named first into the folder named second."""</span>
-<a id="unsat_catalog.bundle.main--source--__codelineno-0-79" name="unsat_catalog.bundle.main--source--__codelineno-0-79"></a>    <span class="n">bundle</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">arguments</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">Path</span><span class="p">(</span><span class="n">arguments</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#unsat_catalog.bundle.main--source--__codelineno-0-78">78</a></span>
+<span class="normal"><a href="#unsat_catalog.bundle.main--source--__codelineno-0-79">79</a></span>
+<span class="normal"><a href="#unsat_catalog.bundle.main--source--__codelineno-0-80">80</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="unsat_catalog.bundle.main--source--__codelineno-0-78" name="unsat_catalog.bundle.main--source--__codelineno-0-78"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">arguments</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="unsat_catalog.bundle.main--source--__codelineno-0-79" name="unsat_catalog.bundle.main--source--__codelineno-0-79"></a><span class="w">    </span><span class="sd">"""Bundle the data folder named first into the folder named second."""</span>
+<a id="unsat_catalog.bundle.main--source--__codelineno-0-80" name="unsat_catalog.bundle.main--source--__codelineno-0-80"></a>    <span class="n">bundle</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">arguments</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">Path</span><span class="p">(</span><span class="n">arguments</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>

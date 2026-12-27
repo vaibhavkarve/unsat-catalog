@@ -9,6 +9,10 @@
          <lastmod>2026-12-27</lastmod>
     </url>
     <url>
+         <loc>https://vaibhavkarve.github.io/unsat-catalog/benchmarks/</loc>
+         <lastmod>2026-12-27</lastmod>
+    </url>
+    <url>
          <loc>https://vaibhavkarve.github.io/unsat-catalog/computation/</loc>
          <lastmod>2026-12-27</lastmod>
     </url>
@@ -30,6 +34,10 @@
     </url>
     <url>
          <loc>https://vaibhavkarve.github.io/unsat-catalog/sdk/</loc>
+         <lastmod>2026-12-27</lastmod>
+    </url>
+    <url>
+         <loc>https://vaibhavkarve.github.io/unsat-catalog/assets/benchmarks/</loc>
          <lastmod>2026-12-27</lastmod>
     </url>
 </urlset>
