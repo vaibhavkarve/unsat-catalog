@@ -4,6 +4,7 @@ import doctest
 import json
 import re
 import runpy
+from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 
@@ -91,6 +92,22 @@ def test_figures_are_up_to_date() -> None:
     assert {path.stem for path in folder.glob("*.svg")} == set(figures)
     for name, draw in figures.items():
         assert (folder / f"{name}.svg").read_text() == draw(), "run `just figures`"
+
+
+def test_the_list_of_entries_is_up_to_date() -> None:
+    generate: dict = runpy.run_path(str(ROOT / "docs" / "assets" / "figures" / "generate.py"))
+    listed: str = (ROOT / "docs" / "assets" / "entries.md").read_text()
+    assert listed == generate["entries"](), "run `just figures`"
+    assert len(re.findall(r"^\| `mu-", listed, re.MULTILINE)) == 43
+
+    page: str = (ROOT / "docs" / "entries.md").read_text()
+    counts: Counter[int] = Counter(
+        json.loads(line)["m"] for line in (ROOT / "data" / "n4.jsonl").read_text().splitlines()
+    )
+    assert f"| Clauses | {' | '.join(map(str, sorted(counts)))} |" in page
+    assert f"| Entries | {' | '.join(f'{counts[m]:,}' for m in sorted(counts))} |" in page
+    version: str = (ROOT / "data" / "VERSION").read_text().strip()
+    assert f"releases/tag/data-v{version})" in page
 
 
 def test_the_theme_has_normal_forms_colors() -> None:

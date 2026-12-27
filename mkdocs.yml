@@ -76,6 +76,7 @@ nav:
     - Explanation:
         - What the data is: overview.md
         - How it is structured: data.md
+        - Every entry up to 3 variables: entries.md
         - How it was computed: computation.md
         - Results and references: results.md
         - Benchmarks: benchmarks.md
@@ -85,6 +86,7 @@ nav:
 # The script that draws the figures is not part of the site.
 exclude_docs: |
   *.py
+  assets/*.md
   tex-glyphs.json
 
 extra_css:

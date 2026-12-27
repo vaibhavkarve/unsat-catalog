@@ -472,6 +472,38 @@ def plot(n: int, position: int) -> str:
     )
 
 
+# Listing
+# =======
+def formula_latex(clauses: Clauses) -> str:
+    """Write a CNF in LaTeX, one formula for each clause so that a long CNF can wrap."""
+    written: list[str] = [
+        r" \vee ".join(rf"\neg {-x}" if x < 0 else str(x) for x in clause)
+        for clause in clauses
+    ]
+    return " ".join(
+        rf"$\wedge\,({clause})$" if i else f"$({clause})$" for i, clause in enumerate(written)
+    )
+
+
+def entries() -> str:
+    """A table of every entry with up to 3 variables, as Markdown."""
+    out: list[str] = []
+    for n in (1, 2, 3):
+        many: str = "variable" if n == 1 else "variables"
+        out += [f"## {n} {many}", "", "| Id | CNF | Clauses | Automorphisms |"]
+        out += ["| --- | --- | --- | --- |"]
+        numbers: Counter[int] = Counter()
+        for row in rows(n):
+            m: int = len(row.clauses)
+            numbers[m] += 1
+            out.append(
+                f"| `mu-{n}-{m}-{numbers[m]}` | {formula_latex(row.clauses)} | {m} "
+                f"| {row.automorphisms} |"
+            )
+        out.append("")
+    return "\n".join(out)
+
+
 FIGURES: dict[str, Callable[[], str]] = {
     "anatomy": anatomy,
     "classes": classes,
@@ -491,3 +523,4 @@ FIGURES: dict[str, Callable[[], str]] = {
 if __name__ == "__main__":
     for figure_name, draw in FIGURES.items():
         (HERE / f"{figure_name}.svg").write_text(draw())
+    (HERE.parent / "entries.md").write_text(entries())
