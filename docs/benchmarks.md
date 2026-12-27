@@ -12,6 +12,17 @@ How long the data takes to generate, and what one more variable would need. Run
 
 --8<-- "docs/assets/benchmarks.md"
 
+## Clauses of at most 3 literals
+
+If clauses may have at most 3 literals, far fewer entries remain. These counts are exact:
+
+--8<-- "docs/assets/short-clauses.md"
+
+The entries themselves are not listed or stored for 5 variables. To count them,
+`scripts/count.py` grows a CNF one clause at a time. A clause is kept only if every clause
+is still needed, and only one CNF of each isomorphism class is grown. Run `just count` to
+count again.
+
 ## How the estimate is made
 
 Nobody can list the entries with 5 variables, so the number of entries is estimated from

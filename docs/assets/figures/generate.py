@@ -16,7 +16,7 @@ from collections import Counter
 from collections.abc import Callable, Sequence
 from functools import cache, partial
 from pathlib import Path
-from typing import NamedTuple, TypeAlias
+from typing import Any, NamedTuple, TypeAlias
 
 import matplotlib
 from multihypergraph.morphisms import isomorphism
@@ -28,7 +28,8 @@ from normal_form.cnf import cnf
 from normal_form.sat import UnsatCnf
 
 HERE: Path = Path(__file__).resolve().parent
-DATA: Path = HERE.parents[2] / "data"
+ROOT: Path = HERE.parents[2]
+DATA: Path = ROOT / "data"
 WIDTH: int = 400
 Point: TypeAlias = tuple[float, float]
 Clauses: TypeAlias = tuple[tuple[int, ...], ...]
@@ -504,6 +505,27 @@ def id_ranges(n: int) -> str:
     return "\n".join(out) + "\n"
 
 
+def short_clauses(results: Path) -> str:
+    """A table of the entries whose clauses have at most 3 literals, from ``results``."""
+    data: dict[str, Any] = json.loads(results.read_text())
+    out: list[str] = ["| Variables | Entries | All entries |", "| --- | --- | --- |"]
+    for row in data["rows"]:
+        n: int = row["n"]
+        total: str = f"{len(rows(n)):,}" if n <= 4 else "about 10<sup>13</sup>"
+        out.append(f"| {n} | {sum(row['by_clauses'].values()):,} | {total} |")
+    by_m: dict[str, int] = data["rows"][-1]["by_clauses"]
+    largest: int = data["rows"][-1]["n"]
+    out += [
+        "",
+        f"The entries with {largest} variables, by number of clauses:",
+        "",
+        "| Clauses | Entries |",
+        "| --- | --- |",
+        *(f"| {m} | {count:,} |" for m, count in by_m.items()),
+    ]
+    return "\n".join(out) + "\n"
+
+
 def entries() -> str:
     """A table of every entry with up to 3 variables, as Markdown."""
     out: list[str] = []
@@ -595,3 +617,6 @@ if __name__ == "__main__":
     (HERE.parent / "entries.md").write_text(entries())
     (HERE.parent / "graphs.md").write_text(graphs())
     (HERE.parent / "id-ranges-4.md").write_text(id_ranges(4))
+    (HERE.parent / "short-clauses.md").write_text(
+        short_clauses(ROOT / "benchmarks" / "short-clauses.json")
+    )

@@ -22,6 +22,8 @@ dev = [
   "hypothesis>=6.100,<7",
   "pytest>=8,<10",
   "pytest-cov",
+  # `scripts/count.py` uses NumPy.
+  "numpy>=2",
   "ruff",
   "ty",
 ]
