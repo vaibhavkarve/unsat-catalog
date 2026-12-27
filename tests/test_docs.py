@@ -4,7 +4,6 @@ import doctest
 import json
 import re
 import runpy
-from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 
@@ -100,12 +99,17 @@ def test_the_list_of_entries_is_up_to_date() -> None:
     assert listed == generate["entries"](), "run `just figures`"
     assert len(re.findall(r"^\| `mu-", listed, re.MULTILINE)) == 43
 
+    ranges: str = (ROOT / "docs" / "assets" / "id-ranges-4.md").read_text()
+    assert ranges == generate["id_ranges"](4), "run `just figures`"
+    ids: list[str] = [
+        json.loads(line)["id"]
+        for line in (ROOT / "data" / "n4.jsonl").read_text().splitlines()
+    ]
+    # The first and last id of each row are in the data, and the counts add up to all of it.
+    assert set(re.findall(r"mu-4-\d+-\d+", ranges)) <= set(ids)
+    counted: list[str] = re.findall(r"^\| \d+ \| ([\d,]+) \|", ranges, re.MULTILINE)
+    assert sum(int(count.replace(",", "")) for count in counted) == len(ids)
     page: str = (ROOT / "docs" / "entries.md").read_text()
-    counts: Counter[int] = Counter(
-        json.loads(line)["m"] for line in (ROOT / "data" / "n4.jsonl").read_text().splitlines()
-    )
-    assert f"| Clauses | {' | '.join(map(str, sorted(counts)))} |" in page
-    assert f"| Entries | {' | '.join(f'{counts[m]:,}' for m in sorted(counts))} |" in page
     version: str = (ROOT / "data" / "VERSION").read_text().strip()
     assert f"releases/tag/data-v{version})" in page
 

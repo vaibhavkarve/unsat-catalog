@@ -485,6 +485,21 @@ def formula_latex(clauses: Clauses) -> str:
     )
 
 
+def id_ranges(n: int) -> str:
+    """A table of how many entries with ``n`` variables have each number of clauses.
+
+    The entries are numbered from 1 for each number of clauses, so the first and the last
+    id of a row tell which ids exist.
+    """
+    counts: Counter[int] = Counter(len(row.clauses) for row in rows(n))
+    out: list[str] = ["| Clauses | Entries | Ids |", "| --- | --- | --- |"]
+    for m, count in sorted(counts.items()):
+        first: str = f"`mu-{n}-{m}-1`"
+        ids: str = first if count == 1 else f"{first} to `mu-{n}-{m}-{count}`"
+        out.append(f"| {m} | {count:,} | {ids} |")
+    return "\n".join(out) + "\n"
+
+
 def entries() -> str:
     """A table of every entry with up to 3 variables, as Markdown."""
     out: list[str] = []
@@ -524,3 +539,4 @@ if __name__ == "__main__":
     for figure_name, draw in FIGURES.items():
         (HERE / f"{figure_name}.svg").write_text(draw())
     (HERE.parent / "entries.md").write_text(entries())
+    (HERE.parent / "id-ranges-4.md").write_text(id_ranges(4))
