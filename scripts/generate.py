@@ -8,6 +8,7 @@ import argparse
 import json
 from collections import Counter
 from collections.abc import Iterator, Sequence
+from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
 
@@ -59,10 +60,20 @@ def main(arguments: Sequence[str] | None = None) -> None:
     parser.add_argument("--out", type=Path, default=DATA, help="folder to write to")
     options: argparse.Namespace = parser.parse_args(arguments)
     options.out.mkdir(parents=True, exist_ok=True)
+    changed: bool = False
     for n in range(1, options.max_n + 1):
-        (options.out / f"n{n}.jsonl").write_text("".join(lines(n)))
+        path: Path = options.out / f"n{n}.jsonl"
+        text: str = "".join(lines(n))
+        changed |= not path.exists() or path.read_text() != text
+        path.write_text(text)
+    record: Path = options.out / "versions.json"
+    before: dict[str, str] = json.loads(record.read_text()) if record.exists() else {}
     versions: dict[str, str] = {name: version(name) for name in ("normal-form", "canonaut")}
-    (options.out / "versions.json").write_text(json.dumps(versions, indent=2) + "\n")
+    # The date stays while the same versions write the same files.
+    same: bool = not changed and versions.items() <= before.items()
+    today: str = datetime.now(UTC).date().isoformat()
+    versions["generated"] = before.get("generated", today) if same else today
+    record.write_text(json.dumps(versions, indent=2) + "\n")
 
 
 if __name__ == "__main__":

@@ -34,9 +34,12 @@ the original copy of the data. The database is built from it.
 | --- | --- |
 | `n1.jsonl` to `n4.jsonl` | The entries with that many variables, one [JSON](https://jsonlines.org/) object per line |
 | `VERSION` | The version of the data |
-| `versions.json` | The versions of normal-form and canonaut that computed it |
+| `versions.json` | The date the data was generated, and the versions of normal-form and canonaut |
 
 Each file has every entry with its number of variables.
+
+Data 0.0.2 was generated on 2026-12-26 with normal-form 0.7.13 and canonaut
+1.4.0. `versions.json` records all three.
 
 ```json
 {"id":"mu-2-3-1","n":2,"m":3,"clauses":[[-2],[-1],[1,2]],"automorphisms":2}

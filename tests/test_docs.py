@@ -1,6 +1,7 @@
 """Run the Python examples of the README and the docs, and check the figures."""
 
 import doctest
+import json
 import re
 import runpy
 from collections.abc import Callable
@@ -92,6 +93,12 @@ def test_figures_are_up_to_date() -> None:
         assert (folder / f"{name}.svg").read_text() == draw(), "run `just figures`"
 
 
+def test_the_theme_has_normal_forms_colors() -> None:
+    # Material silently falls back to its default for a name that it doesn't know.
+    config: str = (ROOT / "mkdocs.yml").read_text()
+    assert re.findall(r"primary: (\w+ \w+)", config) == ["blue grey"] * 2
+
+
 def test_versions_in_the_docs() -> None:
     data: str = (ROOT / "data" / "VERSION").read_text().strip()
     code: str = re.findall(r'^version = "(.*)"', (ROOT / "pyproject.toml").read_text(), re.M)[
@@ -101,3 +108,10 @@ def test_versions_in_the_docs() -> None:
     assert f"badge/data-{data}-" in readme
     assert f"badge/code-{code}-" in readme
     assert f"Data version {data}" in readme  # In the BibTeX entry under "How to cite".
+    built: dict[str, str] = json.loads((ROOT / "data" / "versions.json").read_text())
+    stated: str = (
+        f"Data {data} was generated on {built['generated']} with normal-form "
+        f"{built['normal-form']} and canonaut"
+    )
+    for page in ("README.md", "docs/data.md"):
+        assert stated in " ".join((ROOT / page).read_text().split()), page
