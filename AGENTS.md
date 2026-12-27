@@ -14,6 +14,8 @@ generate the data, and to read it.
 - Python examples in the README and the docs are run by `tests/test_docs.py`. Add a new page
   with examples to `PAGES` there.
 - After a change to `data/` or to `docs/assets/figures/generate.py`, run `just figures`.
+- The docs site keeps to WCAG 2.2 level AA, also as people with colour blindness see it.
+  After a change to the site, run `just accessibility`. The theme follows normal-form's.
 - Write simple, modest sentences that stay true over time.
 - A plot of an unsatisfiable CNF always has its unsatisfiable core highlighted.
 - Annotate every variable, parameter and return type. Make every `bool` parameter

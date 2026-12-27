@@ -1,0 +1,41 @@
+/* Changes to the Material theme so that every page passes `python -m checks.accessibility`:
+   stronger colours, and links that don't rely on colour alone. */
+:root,
+[data-md-color-scheme="default"] {
+  --md-default-fg-color--light: rgba(0, 0, 0, 0.68);
+  --md-code-hl-constant-color: #5742c2;
+  --md-code-hl-function-color: #8f2f9f;
+  --md-code-hl-keyword-color: #31589e;
+  --md-code-hl-number-color: #a91b1b;
+  --md-code-hl-special-color: #a80e43;
+  --md-code-hl-string-color: #14623c;
+}
+
+[data-md-color-scheme="slate"],
+[data-md-color-scheme="slate"][data-md-color-primary] {
+  --md-default-fg-color--light: rgba(226, 228, 233, 0.72);
+  --md-typeset-a-color: #8fb3f2;
+  --md-code-hl-constant-color: #b3a5f0;
+  --md-code-hl-function-color: #da98e8;
+  --md-code-hl-keyword-color: #93b4ea;
+  --md-code-hl-number-color: #f4a299;
+}
+
+/* People who can't tell the link colour from the text colour see the underline. */
+.md-typeset :is(p, li, td, figcaption) a:not(.headerlink, .md-button, :has(img)) {
+  text-decoration: underline;
+}
+
+/* The footer and the repository's facts in the header are too faint on their own. */
+.md-copyright,
+.md-copyright__highlight {
+  color: var(--md-footer-fg-color);
+}
+
+.md-source__facts {
+  opacity: 1;
+}
+
+.md-source__fact {
+  color: #fff;
+}
