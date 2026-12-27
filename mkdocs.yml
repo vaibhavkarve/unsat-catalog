@@ -77,6 +77,7 @@ nav:
         - What the data is: overview.md
         - How it is structured: data.md
         - Every entry up to 3 variables: entries.md
+        - The graphs of the entries: graphs.md
         - How it was computed: computation.md
         - Results and references: results.md
         - Benchmarks: benchmarks.md

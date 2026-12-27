@@ -19,6 +19,10 @@ from pathlib import Path
 from typing import Any, NamedTuple, TypeAlias
 
 import matplotlib
+from multihypergraph.morphisms import isomorphism
+from multihypergraph.objects import Graph, graph
+from multihypergraph.plotting import Repeats
+from multihypergraph.plotting import plot as graph_plot
 from normal_form import plotting
 from normal_form.cnf import cnf
 from normal_form.sat import UnsatCnf
@@ -541,6 +545,56 @@ def entries() -> str:
     return "\n".join(out)
 
 
+# Graphs
+# ======
+def graph_of(clauses: Clauses) -> Graph[int]:
+    """The graph of a CNF: each clause without its negations is an edge.
+
+    This is the map π of GraphSAT, for a CNF without tautologies such as every entry.
+    """
+    return graph([[abs(literal) for literal in clause] for clause in clauses])
+
+
+def graph_classes(n: int) -> list[tuple[Graph[int], list[str]]]:
+    """Group the entries with ``n`` variables by their graphs, up to isomorphism.
+
+    Return the graph of the first entry of each group with the ids of the group, ordered
+    by number of edges and then by the id of the first entry.
+    """
+    classes: list[tuple[Graph[int], list[str]]] = []
+    numbers: Counter[int] = Counter()
+    for row in rows(n):
+        m: int = len(row.clauses)
+        numbers[m] += 1
+        entry: str = f"mu-{n}-{m}-{numbers[m]}"
+        g: Graph[int] = graph_of(row.clauses)
+        for representative, ids in classes:
+            if isomorphism(g, representative):
+                ids.append(entry)
+                break
+        else:
+            classes.append((g, [entry]))
+    return classes
+
+
+def graphs() -> str:
+    """The graph of every entry with up to 3 variables, each graph once, as HTML."""
+    out: list[str] = []
+    for n in (1, 2, 3):
+        classes: list[tuple[Graph[int], list[str]]] = graph_classes(n)
+        entries_: str = "1 entry" if len(rows(n)) == 1 else f"{len(rows(n))} entries"
+        many: str = "variable" if n == 1 else "variables"
+        drawn: str = "1 graph" if len(classes) == 1 else f"{len(classes)} graphs"
+        out += [f"## {n} {many}", "", f"{entries_}, {drawn}.", ""]
+        out.append('<div class="graphs">')
+        for g, ids in classes:
+            names: str = " ".join(f"<code>{entry}</code>" for entry in ids)
+            picture: str = graph_plot(g, repeats=Repeats.LABELED).svg.strip()
+            out.append(f"<figure>{picture}<figcaption>{names}</figcaption></figure>")
+        out += ["</div>", ""]
+    return "\n".join(out)
+
+
 FIGURES: dict[str, Callable[[], str]] = {
     "anatomy": anatomy,
     "classes": classes,
@@ -561,6 +615,7 @@ if __name__ == "__main__":
     for figure_name, draw in FIGURES.items():
         (HERE / f"{figure_name}.svg").write_text(draw())
     (HERE.parent / "entries.md").write_text(entries())
+    (HERE.parent / "graphs.md").write_text(graphs())
     (HERE.parent / "id-ranges-4.md").write_text(id_ranges(4))
     (HERE.parent / "short-clauses.md").write_text(
         short_clauses(ROOT / "benchmarks" / "short-clauses.json")

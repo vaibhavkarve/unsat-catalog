@@ -1,6 +1,7 @@
 """Run the Python examples of the README and the docs, and check the figures."""
 
 import doctest
+import itertools
 import json
 import re
 import runpy
@@ -112,6 +113,34 @@ def test_the_list_of_entries_is_up_to_date() -> None:
     page: str = (ROOT / "docs" / "entries.md").read_text()
     version: str = (ROOT / "data" / "VERSION").read_text().strip()
     assert f"releases/tag/data-v{version})" in page
+
+
+def renamed_alike(n: int) -> dict[tuple, set[str]]:
+    """Group the ids by graph, by trying every renaming. A check on multihypergraph."""
+    groups: dict[tuple, set[str]] = {}
+    for line in (ROOT / "data" / f"n{n}.jsonl").read_text().splitlines():
+        entry: dict = json.loads(line)
+        key: tuple = min(
+            tuple(sorted(tuple(sorted(to[abs(v) - 1] for v in c)) for c in entry["clauses"]))
+            for to in itertools.permutations(range(n))
+        )
+        groups.setdefault(key, set()).add(entry["id"])
+    return groups
+
+
+@pytest.mark.parametrize(("n", "count"), [(1, 1), (2, 3), (3, 33)])
+def test_each_graph_is_drawn_once(n: int, count: int) -> None:
+    generate: dict = runpy.run_path(str(ROOT / "docs" / "assets" / "figures" / "generate.py"))
+    found: list[set[str]] = [set(ids) for _, ids in generate["graph_classes"](n)]
+    expected: list[set[str]] = list(renamed_alike(n).values())
+    assert len(found) == count
+    assert sorted(map(sorted, found)) == sorted(map(sorted, expected))
+
+
+def test_the_graphs_page_is_up_to_date() -> None:
+    generate: dict = runpy.run_path(str(ROOT / "docs" / "assets" / "figures" / "generate.py"))
+    listed: str = (ROOT / "docs" / "assets" / "graphs.md").read_text()
+    assert listed == generate["graphs"](), "run `just figures`"
 
 
 def test_the_theme_has_normal_forms_colors() -> None:
