@@ -37,6 +37,7 @@ the original copy of the data. The database is built from it.
 | `versions.json` | The date the data was generated, and the versions of normal-form and canonaut |
 
 Each file has every entry with its number of variables.
+[Every entry up to 3 variables](entries.md) lists the smaller files.
 
 Data 0.0.2 was generated on 2026-12-26 with normal-form 0.7.13 and canonaut
 1.4.0. `versions.json` records all three.
