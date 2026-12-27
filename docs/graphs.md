@@ -1,8 +1,8 @@
 # The graphs of the entries
 
 [GraphSAT](https://vaibhavkarve.github.io/graphsat/) studies which graphs can carry an
-unsatisfiable CNF. A CNF gives a graph by a map called
-[$\pi$](https://vaibhavkarve.github.io/graphsat/theory/#from-cnfs-to-graphs):
+unsatisfiable CNF. A CNF gives a graph by
+[GraphSAT's map called $\pi$](https://vaibhavkarve.github.io/graphsat/theory/#from-cnfs-to-graphs):
 
 1. Each variable becomes a vertex.
 2. Each clause becomes an edge on the variables of the clause. Negations are dropped.
