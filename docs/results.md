@@ -28,7 +28,7 @@
 
 ## Bounds on the number of clauses
 
-A minimally unsatisfiable CNF with $n$ variables and $m$ clauses has
+A minimally unsatisfiable (MU) CNF with $n$ variables and $m$ clauses has
 $n + 1 \le m \le 2^n$.
 
 - **At least $n + 1$.** This is known as Tarsi's lemma; see Aharoni and Linial [1]. The
@@ -120,15 +120,10 @@ This gives 1, 2, 8, 154, 89512.
 7. M. Uhlir and C. Flamm, [*canonaut: a safe Rust implementation of the nauty graph
    canonicalization algorithm*](https://doi.org/10.5281/zenodo.21904399), the
    [library](https://github.com/um-univie/canonaut) that finds which CNFs are in the same class.
+8. H. Kleine Büning and O. Kullmann, *Minimal unsatisfiability and autarkies*, in Handbook of
+   Satisfiability, IOS Press (2009), 339–401. A survey that writes MU for "minimally
+   unsatisfiable".
 
 ## How to cite
 
-```bibtex
-@misc{unsat-catalogue,
-  author = {Karve, Vaibhav and Hirani, Anil N.},
-  title  = {unsat-catalogue: a catalogue of small minimally unsatisfiable {CNFs}},
-  year   = {2026},
-  note   = {Data version 0.0.1},
-  url    = {https://github.com/vaibhavkarve/unsat-catalogue}
-}
-```
+See [how to cite](index.md#how-to-cite) on the home page.

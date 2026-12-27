@@ -11,6 +11,9 @@ It is **unsatisfiable**: no choice of true and false for 1 and 2 makes every cla
 It is also **minimally** unsatisfiable: if you remove any one clause, the rest can all be
 true.
 
+Researchers often write **MU** for "minimally unsatisfiable". That is the "mu" at the start
+of every id in this catalogue.
+
 ## Why the minimal ones
 
 Every unsatisfiable CNF contains a minimally unsatisfiable one, called an *unsatisfiable
@@ -22,7 +25,8 @@ small ones shows every way that a few variables can make a CNF unsatisfiable.
 You can rename the variables of a CNF. You can also *flip* a variable, which means swapping
 it with its negation everywhere. Neither changes whether the CNF is satisfiable. CNFs that
 turn into each other this way form a *class*, and the catalogue keeps one CNF from each
-class. That CNF is called an *entry*.
+class. That CNF is called an *entry*. Its id, such as `mu-2-3-1`, says
+that the entry is MU, has 2 variables and 3 clauses, and is number 1 of that size.
 
 <figure class="fig">
 --8<-- "docs/assets/figures/classes.svg"

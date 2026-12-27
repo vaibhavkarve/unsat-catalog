@@ -7,6 +7,11 @@
 <figcaption><strong>Figure 1. The fields of one entry.</strong></figcaption>
 </figure>
 
+The "mu" in an `id` is short for *minimally unsatisfiable*. The abbreviation MU is standard in
+research on SAT [(Kleine Büning and Kullmann)](results.md#references). The rest of the `id` is
+this catalogue's own: the number of variables, the number of clauses, and a number that tells
+apart the entries of that size.
+
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `id` | text | `mu-<variables>-<clauses>-<number>` |
