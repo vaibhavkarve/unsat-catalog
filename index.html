@@ -340,6 +340,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-to-cite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to cite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#versions-and-licences" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -769,6 +780,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-to-cite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to cite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#versions-and-licences" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -863,6 +885,9 @@ Flamm, is a Rust implementation of the <a href="https://pallini.di.uniroma1.it/"
 Every entry is checked with
 <a href="http://minisat.se/">MiniSat</a> through <a href="https://pysathq.github.io/">PySAT</a>. The code and the
 documentation were written with AI, under the authors' direction.</p>
+<p>Each CNF has an id, such as <code>mu-2-3-1</code>: it has 2 variables and 3 clauses, and is number 1
+of that size. <strong>MU</strong> is short for <em>minimally unsatisfiable</em>, a standard abbreviation in
+research on SAT. The form of the id is this catalogue's own.</p>
 <h2 id="quick-start">Quick start</h2>
 <p>The package needs only Python's standard library.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/vaibhavkarve/unsat-catalogue
@@ -885,6 +910,15 @@ has <a href="https://jsonlines.org/">JSON Lines</a> files, and each
 <a href="https://vaibhavkarve.github.io/unsat-catalogue/computation/">how it was computed</a>,
 <a href="https://vaibhavkarve.github.io/unsat-catalogue/examples/">questions it can answer</a> and
 <a href="https://vaibhavkarve.github.io/unsat-catalogue/results/">the results</a>.</p>
+<h2 id="how-to-cite">How to cite</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nc">@misc</span><span class="p">{</span><span class="nl">unsat-catalogue</span><span class="p">,</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Karve, Vaibhav and Hirani, Anil N.}</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="na">title</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{unsat-catalogue: a catalogue of small minimally unsatisfiable {CNFs}}</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="na">year</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="na">note</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{Data version 0.0.1}</span><span class="p">,</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="na">url</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{https://github.com/vaibhavkarve/unsat-catalogue}</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">}</span>
+</code></pre></div>
 <h2 id="versions-and-licences">Versions and licences</h2>
 <p>The data and the code have their own versions. While the data is at 0.0, an <code>id</code> may still
 change. The code is under
