@@ -1,6 +1,6 @@
 [project]
 name = "unsat-catalog"
-version = "0.2.3"
+version = "0.2.4"
 description = "A catalog of small minimally unsatisfiable CNFs, one per isomorphism class"
 authors = [{ name = "Vaibhav Karve", email = "vkarve@protonmail.com" }]
 readme = "README.md"
@@ -20,6 +20,8 @@ dev = [
   "hypothesis>=6.100,<7",
   "pytest>=8,<10",
   "pytest-cov",
+  # `scripts/count.py` uses NumPy.
+  "numpy>=2",
   "ruff",
   "ty",
 ]
