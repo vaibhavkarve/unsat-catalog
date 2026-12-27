@@ -1,6 +1,7 @@
 """Run the Python examples of the README and the docs, and check the figures."""
 
 import doctest
+import json
 import re
 import runpy
 from collections.abc import Callable
@@ -101,3 +102,10 @@ def test_versions_in_the_docs() -> None:
     assert f"badge/data-{data}-" in readme
     assert f"badge/code-{code}-" in readme
     assert f"Data version {data}" in readme  # In the BibTeX entry under "How to cite".
+    built: dict[str, str] = json.loads((ROOT / "data" / "versions.json").read_text())
+    stated: str = (
+        f"Data {data} was generated on {built['generated']} with normal-form "
+        f"{built['normal-form']} and canonaut"
+    )
+    for page in ("README.md", "docs/data.md"):
+        assert stated in " ".join((ROOT / page).read_text().split()), page

@@ -1,6 +1,6 @@
 [project]
 name = "unsat-catalog"
-version = "0.2.0"
+version = "0.2.1"
 description = "A catalog of small minimally unsatisfiable CNFs, one per isomorphism class"
 authors = [{ name = "Vaibhav Karve", email = "vkarve@protonmail.com" }]
 readme = "README.md"
@@ -44,6 +44,7 @@ build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["scripts"]
 filterwarnings = ["error"]
 addopts = "--cov=src --cov=scripts --cov=docs --cov=tests --cov-branch --cov-report=term-missing:skip-covered --cov-fail-under=100"
 
@@ -64,4 +65,5 @@ select = ["E", "F", "W", "I", "B", "UP", "D", "ANN", "FBT"]
 convention = "google"
 
 [tool.ty.environment]
+extra-paths = ["scripts"]
 python-version = "3.11"

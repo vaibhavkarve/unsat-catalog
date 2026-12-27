@@ -8,7 +8,7 @@
 <!-- --8<-- [start:docs] -->
 <p>
   <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/data-0.0.2-e8702a" alt="Data version 0.0.2"></a>
-  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/code-0.2.0-2a9d8f" alt="Code version 0.2.0"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/code-0.2.1-2a9d8f" alt="Code version 0.2.1"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3a7bd5" alt="Python 3.11 and newer">
   <a href="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml"><img src="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
   <a href="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/coverage-100%25-2a9d8f" alt="Test coverage: 100%"></a>
@@ -51,6 +51,8 @@ documentation were written with AI, under the authors' direction.
 Each CNF has an id, such as `mu-2-3-1`: it has 2 variables and 3 clauses, and is number 1
 of that size. **MU** is short for *minimally unsatisfiable*, a standard abbreviation in
 research on SAT. The form of the id is this catalog's own.
+
+Data 0.0.2 was generated on 2026-12-26 with normal-form 0.7.13 and canonaut 1.4.0.
 
 ## Quick start
 

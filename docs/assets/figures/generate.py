@@ -343,6 +343,31 @@ def growth() -> str:
     )
 
 
+def timings() -> str:
+    """Chart the time to generate each file, and the estimate for one more variable."""
+    run: dict = json.loads((DATA.parent / "benchmarks" / "results.json").read_text())[-1]
+    seconds: dict[int, float] = {f["n"]: f["seconds"] for f in run["files"]}
+    estimate: float = sum(run["estimate"][k] for k in ("search_seconds", "rewrite_seconds"))
+    floor: float = math.log10(min(seconds.values())) - 0.3
+    top: float = math.log10(estimate) - floor
+    years: str = f"{float(f'{estimate / (365.25 * 24 * 3600):.2g}'):,.0f} years"
+    values: list[tuple[str, float, str]] = [
+        (f"n = {n}", (math.log10(s) - floor) / top, f"{s:.3f} s" if s < 1 else f"{s:.0f} s")
+        for n, s in seconds.items()
+    ]
+    n: int = run["estimate"]["n"]
+    values.append((f"n = {n}", 1.0, f"about {years}"))
+    # The bars leave room for the long label of the last one.
+    values = [(name, size * 0.72, value) for name, size, value in values]
+    return bars(
+        "Bar chart, on a log scale, of the time to generate each file: "
+        + ", ".join(f"{name}: {value}" for name, _, value in values)
+        + ".",
+        "Time to generate, on a log scale (last is an estimate)",
+        values,
+    )
+
+
 def symmetries() -> str:
     """Chart how many symmetries the entries with 4 variables have."""
     counts: Counter[int] = Counter(row.automorphisms for row in rows(4))
@@ -453,6 +478,7 @@ FIGURES: dict[str, Callable[[], str]] = {
     "pipeline": pipeline,
     "schema": schema,
     "growth": growth,
+    "timings": timings,
     "by-clauses-3": partial(by_clauses, 3),
     "by-clauses-4": partial(by_clauses, 4),
     "symmetries": symmetries,

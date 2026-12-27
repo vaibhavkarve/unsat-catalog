@@ -78,6 +78,7 @@ nav:
         - How it is structured: data.md
         - How it was computed: computation.md
         - Results and references: results.md
+        - Benchmarks: benchmarks.md
     - API Reference:
         - unsat_catalog: api.md
 

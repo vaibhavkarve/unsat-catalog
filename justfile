@@ -33,6 +33,11 @@ generate:
 # Build the SQLite database into dist/.
 bundle:
     uv run python -m unsat_catalog.bundle data dist
+# Time the generation of data/, and estimate 5 variables (about 10 minutes).
+benchmark:
+    uv run python scripts/benchmark.py
+    just figures
+
 # Redraw the figures of the docs.
 figures:
     uv run python docs/assets/figures/generate.py

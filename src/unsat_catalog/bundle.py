@@ -61,8 +61,9 @@ def bundle(data: Path, out: Path) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     database: Path = out / DATABASE_NAME
     database.unlink(missing_ok=True)
+    built: dict[str, str] = json.loads((data / "versions.json").read_text())
     meta: dict[str, str] = {
-        **json.loads((data / "versions.json").read_text()),
+        **{name: built[name] for name in ("normal-form", "canonaut")},
         "data": (data / "VERSION").read_text().strip(),
         "code": version("unsat-catalog"),
     }

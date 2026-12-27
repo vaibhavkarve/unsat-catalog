@@ -61,7 +61,8 @@ def test_find_nothing(catalog: Catalog, cnf: list[list[int]]) -> None:
 
 def test_versions(catalog: Catalog) -> None:
     built: dict[str, str] = json.loads((DATA / "versions.json").read_text())
-    assert catalog.versions == {**built, "data": DATA_VERSION, "code": "0.2.0"}
+    del built["generated"]
+    assert catalog.versions == {**built, "data": DATA_VERSION, "code": "0.2.1"}
 
 
 def test_a_download_is_kept(
@@ -89,4 +90,5 @@ def test_generate_gives_the_files_in_the_repository(tmp_path: Path) -> None:
     assert set(json.loads((tmp_path / "versions.json").read_text())) == {
         "normal-form",
         "canonaut",
+        "generated",
     }
