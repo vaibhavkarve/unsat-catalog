@@ -1,8 +1,8 @@
 /* Colours, text and layout of the figures that docs/assets/figures/generate.py draws.
 
-   Each colour is chosen separately for light and dark mode. test_docs.py checks that text
-   has a contrast of at least 4.5:1 with what it is on, and that every shape and line that
-   carries meaning has at least 3:1 (WCAG 2.2, level AA). */
+   Each colour is chosen separately for light and dark mode. test_colours.py checks, with and
+   without colour blindness, that text has a contrast of at least 4.5:1 with what it is on,
+   and that every shape and line that carries meaning has at least 3:1 (WCAG 2.2, level AA). */
 :root {
   --fig-surface: #ffffff;
   --fig-node: #f1f4f8;
