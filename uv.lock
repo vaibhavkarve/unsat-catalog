@@ -2034,8 +2034,8 @@ wheels = [
 ]
 
 [[package]]
-name = "unsat-catalogue"
-version = "0.1.0"
+name = "unsat-catalog"
+version = "0.2.0"
 source = { editable = "." }
 
 [package.dev-dependencies]

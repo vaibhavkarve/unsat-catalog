@@ -1,34 +1,34 @@
 <h1 align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/vaibhavkarve/unsat-catalogue/raw/main/docs/assets/brand/banner-dark.svg">
-    <img src="https://github.com/vaibhavkarve/unsat-catalogue/raw/main/docs/assets/brand/banner-light.svg" width="640" alt="unsat-catalogue: small minimally unsatisfiable CNFs">
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/vaibhavkarve/unsat-catalog/raw/main/docs/assets/brand/banner-dark.svg">
+    <img src="https://github.com/vaibhavkarve/unsat-catalog/raw/main/docs/assets/brand/banner-light.svg" width="640" alt="unsat-catalog: small minimally unsatisfiable CNFs">
   </picture>
 </h1>
 
 <!-- --8<-- [start:docs] -->
 <p>
-  <a href="https://github.com/vaibhavkarve/unsat-catalogue/releases"><img src="https://img.shields.io/badge/data-0.0.1-e8702a" alt="Data version 0.0.1"></a>
-  <a href="https://github.com/vaibhavkarve/unsat-catalogue/releases"><img src="https://img.shields.io/badge/code-0.1.0-2a9d8f" alt="Code version 0.1.0"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/data-0.0.2-e8702a" alt="Data version 0.0.2"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/code-0.2.0-2a9d8f" alt="Code version 0.2.0"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3a7bd5" alt="Python 3.11 and newer">
-  <a href="https://github.com/vaibhavkarve/unsat-catalogue/actions/workflows/ci.yml"><img src="https://github.com/vaibhavkarve/unsat-catalogue/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
-  <a href="https://github.com/vaibhavkarve/unsat-catalogue/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/coverage-100%25-2a9d8f" alt="Test coverage: 100%"></a>
-  <a href="https://vaibhavkarve.github.io/unsat-catalogue/"><img src="https://img.shields.io/badge/docs-mkdocs-3a7bd5" alt="Documentation"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml"><img src="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/coverage-100%25-2a9d8f" alt="Test coverage: 100%"></a>
+  <a href="https://vaibhavkarve.github.io/unsat-catalog/"><img src="https://img.shields.io/badge/docs-mkdocs-3a7bd5" alt="Documentation"></a>
   <br>
-  <a href="https://github.com/vaibhavkarve/unsat-catalogue/blob/main/LICENSE"><img src="https://img.shields.io/badge/code%20license-GPL--3.0--or--later-6c5ce7" alt="Code license: GPL-3.0-or-later"></a>
-  <a href="https://github.com/vaibhavkarve/unsat-catalogue/blob/main/data/LICENSE"><img src="https://img.shields.io/badge/data%20license-CC%20BY%204.0-6c5ce7" alt="Data license: CC BY 4.0"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalog/blob/main/LICENSE"><img src="https://img.shields.io/badge/code%20license-GPL--3.0--or--later-6c5ce7" alt="Code license: GPL-3.0-or-later"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalog/blob/main/data/LICENSE"><img src="https://img.shields.io/badge/data%20license-CC%20BY%204.0-6c5ce7" alt="Data license: CC BY 4.0"></a>
   <a href="https://peps.python.org/pep-0561/"><img src="https://img.shields.io/badge/types-typed-2a9d8f" alt="Typed (PEP 561)"></a>
   <a href="https://github.com/astral-sh/ty"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ty/main/assets/badge/v0.json" alt="Checked with ty"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Linted with Ruff"></a>
   <a href="https://github.com/astral-sh/uv"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json" alt="Managed with uv"></a>
-  <a href="https://0rwx.com/"><img src="https://github.com/vaibhavkarve/unsat-catalogue/raw/main/docs/assets/ai-w.png" width="20" height="20" alt="AI:W, AI collaboration"></a>
+  <a href="https://0rwx.com/"><img src="https://github.com/vaibhavkarve/unsat-catalog/raw/main/docs/assets/ai-w.png" width="20" height="20" alt="AI:W, AI collaboration"></a>
 </p>
 
-This is a catalogue of small **minimally unsatisfiable** CNFs. No assignment satisfies such a
+This is a catalog of small **minimally unsatisfiable** CNFs. No assignment satisfies such a
 CNF. If you remove any one clause, some assignment satisfies the remaining clauses. Every
 unsatisfiable CNF contains a minimally unsatisfiable CNF among its clauses.
 
-The catalogue lists those with up to 4 variables. Some CNFs differ only in the names of
-their variables, or in which variables are negated. The catalogue keeps one of them.
+The catalog lists those with up to 4 variables. Some CNFs differ only in the names of
+their variables, or in which variables are negated. The catalog keeps one of them.
 
 | Variables | CNFs |
 | --- | --- |
@@ -50,55 +50,55 @@ documentation were written with AI, under the authors' direction.
 
 Each CNF has an id, such as `mu-2-3-1`: it has 2 variables and 3 clauses, and is number 1
 of that size. **MU** is short for *minimally unsatisfiable*, a standard abbreviation in
-research on SAT. The form of the id is this catalogue's own.
+research on SAT. The form of the id is this catalog's own.
 
 ## Quick start
 
 The package needs only Python's standard library.
 
 ```shell
-pip install git+https://github.com/vaibhavkarve/unsat-catalogue
+pip install git+https://github.com/vaibhavkarve/unsat-catalog
 ```
 
 ```python
-from unsat_catalogue import Catalogue
+from unsat_catalog import Catalog
 
-with Catalogue.download() as catalogue:
-    print(catalogue.get("mu-2-3-1"))
-    print(len(list(catalogue.select(n=3, m=4))))
-    print(catalogue.find([[7], [-7, 9], [-9]]))
+with Catalog.download() as catalog:
+    print(catalog.get("mu-2-3-1"))
+    print(len(list(catalog.select(n=3, m=4))))
+    print(catalog.find([[7], [-7, 9], [-9]]))
 ```
 
-You don't need Python to use the data: [`data/`](https://github.com/vaibhavkarve/unsat-catalogue/tree/main/data)
+You don't need Python to use the data: [`data/`](https://github.com/vaibhavkarve/unsat-catalog/tree/main/data)
 has [JSON Lines](https://jsonlines.org/) files, and each
-[release](https://github.com/vaibhavkarve/unsat-catalogue/releases) has a SQLite database.
+[release](https://github.com/vaibhavkarve/unsat-catalog/releases) has a SQLite database.
 
 ## Documentation
 
-The [documentation site](https://vaibhavkarve.github.io/unsat-catalogue/) explains
-[what the data is for](https://vaibhavkarve.github.io/unsat-catalogue/overview/),
-[how it is structured](https://vaibhavkarve.github.io/unsat-catalogue/data/),
-[how to use the package](https://vaibhavkarve.github.io/unsat-catalogue/sdk/),
-[how it was computed](https://vaibhavkarve.github.io/unsat-catalogue/computation/),
-[questions it can answer](https://vaibhavkarve.github.io/unsat-catalogue/examples/) and
-[the results](https://vaibhavkarve.github.io/unsat-catalogue/results/).
+The [documentation site](https://vaibhavkarve.github.io/unsat-catalog/) explains
+[what the data is for](https://vaibhavkarve.github.io/unsat-catalog/overview/),
+[how it is structured](https://vaibhavkarve.github.io/unsat-catalog/data/),
+[how to use the package](https://vaibhavkarve.github.io/unsat-catalog/sdk/),
+[how it was computed](https://vaibhavkarve.github.io/unsat-catalog/computation/),
+[questions it can answer](https://vaibhavkarve.github.io/unsat-catalog/examples/) and
+[the results](https://vaibhavkarve.github.io/unsat-catalog/results/).
 
 ## How to cite
 
 ```bibtex
-@misc{unsat-catalogue,
+@misc{unsat-catalog,
   author = {Karve, Vaibhav and Hirani, Anil N.},
-  title  = {unsat-catalogue: a catalogue of small minimally unsatisfiable {CNFs}},
+  title  = {unsat-catalog: a catalog of small minimally unsatisfiable {CNFs}},
   year   = {2026},
-  note   = {Data version 0.0.1},
-  url    = {https://github.com/vaibhavkarve/unsat-catalogue}
+  note   = {Data version 0.0.2},
+  url    = {https://github.com/vaibhavkarve/unsat-catalog}
 }
 ```
 
-## Versions and licences
+## Versions and licenses
 
 The data and the code have their own versions. While the data is at 0.0, an `id` may still
 change. The code is under
-[GPL-3.0-or-later](https://github.com/vaibhavkarve/unsat-catalogue/blob/main/LICENSE). The
-data is under [CC BY 4.0](https://github.com/vaibhavkarve/unsat-catalogue/blob/main/data/LICENSE).
+[GPL-3.0-or-later](https://github.com/vaibhavkarve/unsat-catalog/blob/main/LICENSE). The
+data is under [CC BY 4.0](https://github.com/vaibhavkarve/unsat-catalog/blob/main/data/LICENSE).
 <!-- --8<-- [end:docs] -->

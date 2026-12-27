@@ -1,4 +1,4 @@
-"""Contrast of colours, as people with and without colour blindness see them."""
+"""Contrast of colors, as people with and without color blindness see them."""
 
 from collections.abc import Sequence
 from typing import TypeAlias
@@ -7,7 +7,7 @@ RGB: TypeAlias = tuple[float, float, float]
 """Red, green and blue in linear light, each from 0 to 1."""
 
 VISIONS: dict[str, tuple[RGB, RGB, RGB] | None] = {
-    # The matrices of Machado, Oliveira and Fernandes (2009) for complete colour blindness.
+    # The matrices of Machado, Oliveira and Fernandes (2009) for complete color blindness.
     "typical vision": None,
     "protanopia": (
         (0.152286, 1.052583, -0.204868),
@@ -39,46 +39,45 @@ def linear(channels: Sequence[int]) -> RGB:
     return red, green, blue
 
 
-def parse(colour: str) -> RGB:
-    """Read a ``#rrggbb`` colour."""
-    return linear([int(colour[i : i + 2], 16) for i in (1, 3, 5)])
+def parse(color: str) -> RGB:
+    """Read a ``#rrggbb`` color."""
+    return linear([int(color[i : i + 2], 16) for i in (1, 3, 5)])
 
 
-def seen(colour: RGB, vision: str) -> RGB:
-    """The colour as it looks with one of the `VISIONS`."""
+def seen(color: RGB, vision: str) -> RGB:
+    """The color as it looks with one of the `VISIONS`."""
     matrix: tuple[RGB, RGB, RGB] | None = VISIONS[vision]
     if matrix is None:
-        return colour
+        return color
     red: float
     green: float
     blue: float
     red, green, blue = (
-        min(1.0, max(0.0, sum(a * b for a, b in zip(row, colour, strict=True))))
+        min(1.0, max(0.0, sum(a * b for a, b in zip(row, color, strict=True))))
         for row in matrix
     )
     return red, green, blue
 
 
-def contrast(colour1: RGB, colour2: RGB) -> float:
-    """The WCAG contrast ratio of two colours, from 1 to 21."""
+def contrast(color1: RGB, color2: RGB) -> float:
+    """The WCAG contrast ratio of two colors, from 1 to 21."""
     dark: float
     light: float
     dark, light = sorted(
-        0.2126 * red + 0.7152 * green + 0.0722 * blue
-        for red, green, blue in (colour1, colour2)
+        0.2126 * red + 0.7152 * green + 0.0722 * blue for red, green, blue in (color1, color2)
     )
     return (light + 0.05) / (dark + 0.05)
 
 
-def difference(colour1: RGB, colour2: RGB) -> float:
-    """How different two colours look: their distance in the OKLab colour space."""
+def difference(color1: RGB, color2: RGB) -> float:
+    """How different two colors look: their distance in the OKLab color space."""
 
-    def oklab(colour: RGB) -> RGB:
+    def oklab(color: RGB) -> RGB:
         long: float
         medium: float
         short: float
         long, medium, short = (
-            sum(a * b for a, b in zip(row, colour, strict=True)) ** (1 / 3)
+            sum(a * b for a, b in zip(row, color, strict=True)) ** (1 / 3)
             for row in (
                 (0.4122214708, 0.5363325363, 0.0514459929),
                 (0.2119034982, 0.6806995451, 0.1073969566),
@@ -91,6 +90,4 @@ def difference(colour1: RGB, colour2: RGB) -> float:
             0.0259040371 * long + 0.7827717662 * medium - 0.8086757660 * short,
         )
 
-    return (
-        sum((a - b) ** 2 for a, b in zip(oklab(colour1), oklab(colour2), strict=True)) ** 0.5
-    )
+    return sum((a - b) ** 2 for a, b in zip(oklab(color1), oklab(color2), strict=True)) ** 0.5

@@ -58,7 +58,7 @@ Each of the first three rows is the own assignment of one clause.
 ### Telling classes apart
 
 Two CNFs are in the same class if renaming and flipping variables turns one into the other.
-To find this out, each CNF is drawn as a graph with coloured vertices.
+To find this out, each CNF is drawn as a graph with colored vertices.
 [canonaut](https://github.com/um-univie/canonaut) then redraws the graph in a standard way,
 so that CNFs of the same class give the same graph. canonaut, by Manuel Uhlir and Christoph
 Flamm, is a Rust implementation of the [nauty](https://pallini.di.uniroma1.it/) algorithm. See normal-form's page on
@@ -69,7 +69,7 @@ Enumeration needs no SAT solver.
 ## 2. Pick the first of each class
 
 Which CNF of a class nauty picks depends on the version of nauty. That choice is also hard
-to work out by hand. So the catalogue stores a CNF that anyone can find, using these steps:
+to work out by hand. So the catalog stores a CNF that anyone can find, using these steps:
 
 1. Sort the integers of each clause, so that `[2, -1]` becomes `[-1, 2]`.
 2. Sort the clauses as lists. So `[-2]` comes before `[-2, 1]`, which comes before `[-1]`.
@@ -127,10 +127,10 @@ with published counts.
 With [uv](https://docs.astral.sh/uv/) installed:
 
 ```shell
-git clone https://github.com/vaibhavkarve/unsat-catalogue
-cd unsat-catalogue
+git clone https://github.com/vaibhavkarve/unsat-catalog
+cd unsat-catalog
 uv run python scripts/generate.py
-uv run python -m unsat_catalogue.bundle data dist
+uv run python -m unsat_catalog.bundle data dist
 ```
 
 ## Software

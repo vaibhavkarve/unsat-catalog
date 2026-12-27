@@ -90,7 +90,7 @@ def renumber(clauses: Iterable[Iterable[int]]) -> Clauses:
     )
 
 
-def canonicalise(clauses: Iterable[Iterable[int]]) -> Canonical:
+def canonicalize(clauses: Iterable[Iterable[int]]) -> Canonical:
     """Find the canonical form of a CNF, and count its symmetries.
 
     Raises:
@@ -110,5 +110,5 @@ def canonicalise(clauses: Iterable[Iterable[int]]) -> Canonical:
 
 
 def canonical_form(clauses: Iterable[Iterable[int]]) -> Clauses:
-    """Find the canonical form of a CNF. See `canonicalise` for the errors."""
-    return canonicalise(clauses).clauses
+    """Find the canonical form of a CNF. See `canonicalize` for the errors."""
+    return canonicalize(clauses).clauses

@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from tests.test_variable_annotations import unannotated_variables
-from unsat_catalogue import Catalogue, bundle
+from unsat_catalog import Catalog, bundle
 
 ROOT: Path = Path(__file__).resolve().parents[1]
 PAGES: list[str] = [
@@ -44,14 +44,14 @@ def run_doctest(source: str, namespace: dict[str, object], name: str) -> None:
 
 @pytest.mark.parametrize("page", PAGES)
 def test_examples_run(page: str, database: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    opened: list[Catalogue] = []
+    opened: list[Catalog] = []
 
-    def local() -> Catalogue:
-        opened.append(Catalogue(database))
+    def local() -> Catalog:
+        opened.append(Catalog(database))
         return opened[-1]
 
     # The examples use the data in the repository instead of a release.
-    monkeypatch.setattr(Catalogue, "download", local)
+    monkeypatch.setattr(Catalog, "download", local)
     blocks: list[tuple[str, str]] = CODE_BLOCK.findall((ROOT / page).read_text())
     assert blocks
     namespace: dict[str, object] = {"__name__": "docs"}
@@ -61,8 +61,8 @@ def test_examples_run(page: str, database: Path, monkeypatch: pytest.MonkeyPatch
             run_doctest(block, namespace, name)
         else:
             exec(compile(block, name, "exec"), namespace)
-    for catalogue in opened:
-        catalogue.close()
+    for catalog in opened:
+        catalog.close()
 
 
 @pytest.mark.parametrize("page", PAGES)

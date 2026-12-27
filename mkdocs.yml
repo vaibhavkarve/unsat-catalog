@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=https://squidfunk.github.io/mkdocs-material/schema.json
 
-site_name: unsat-catalogue
-site_description: A catalogue of small minimally unsatisfiable CNFs, one per isomorphism class.
-site_url: https://vaibhavkarve.github.io/unsat-catalogue/
+site_name: unsat-catalog
+site_description: A catalog of small minimally unsatisfiable CNFs, one per isomorphism class.
+site_url: https://vaibhavkarve.github.io/unsat-catalog/
 
-repo_url: https://github.com/vaibhavkarve/unsat-catalogue
-repo_name: vaibhavkarve/unsat-catalogue
+repo_url: https://github.com/vaibhavkarve/unsat-catalog
+repo_name: vaibhavkarve/unsat-catalog
 
 theme:
   name: material
@@ -13,13 +13,13 @@ theme:
   favicon: assets/brand/favicon.svg
   palette:
     - scheme: default
-      primary: blue grey
+      primary: blue gray
       accent: teal
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - scheme: slate
-      primary: blue grey
+      primary: blue gray
       accent: teal
       toggle:
         icon: material/brightness-4
@@ -79,7 +79,7 @@ nav:
         - How it was computed: computation.md
         - Results and references: results.md
     - API Reference:
-        - unsat_catalogue: api.md
+        - unsat_catalog: api.md
 
 # The script that draws the figures is not part of the site.
 exclude_docs: |

@@ -1,25 +1,25 @@
 # Using the Python package
 
-`unsat_catalogue` reads the database. The package needs Python 3.11 or newer, and only the
+`unsat_catalog` reads the database. The package needs Python 3.11 or newer, and only the
 standard library.
 
 ```shell
-pip install git+https://github.com/vaibhavkarve/unsat-catalogue
+pip install git+https://github.com/vaibhavkarve/unsat-catalog
 ```
 
-## Open the catalogue
+## Open the catalog
 
 ```python
-from unsat_catalogue import Catalogue, Entry
+from unsat_catalog import Catalog, Entry
 
-catalogue: Catalogue = Catalogue.download()
+catalog: Catalog = Catalog.download()
 ```
 
 The first call downloads the data release that matches the package, and keeps it in
-`~/.cache/unsat-catalogue`. Later calls use that copy. To open a database that you already
-have, write `Catalogue(Path("unsat-catalogue.db"))`.
+`~/.cache/unsat-catalog`. Later calls use that copy. To open a database that you already
+have, write `Catalog(Path("unsat-catalog.db"))`.
 
-A `Catalogue` can also be used in a `with` block, which closes it at the end.
+A `Catalog` can also be used in a `with` block, which closes it at the end.
 
 ## Get an entry by its id
 
@@ -27,10 +27,10 @@ An id has the form `mu-<variables>-<clauses>-<number>`. "mu" stands for minimall
 unsatisfiable (MU).
 
 ```pycon
->>> entry: Entry | None = catalogue.get("mu-2-3-1")
+>>> entry: Entry | None = catalog.get("mu-2-3-1")
 >>> entry
 Entry(id='mu-2-3-1', n=2, m=3, clauses=((-2,), (-1,), (1, 2)), automorphisms=2)
->>> catalogue.get("mu-9-9-9") is None
+>>> catalog.get("mu-9-9-9") is None
 True
 
 ```
@@ -41,9 +41,9 @@ True
 an iterator, so the entries are not all loaded at once.
 
 ```pycon
->>> [e.id for e in catalogue.select(n=2)]
+>>> [e.id for e in catalog.select(n=2)]
 ['mu-2-3-1', 'mu-2-3-2', 'mu-2-4-1']
->>> sum(1 for e in catalogue.select(m=4))
+>>> sum(1 for e in catalog.select(m=4))
 11
 
 ```
@@ -54,9 +54,9 @@ an iterator, so the entries are not all loaded at once.
 in the same class as your CNF: the one you get by renaming and flipping its variables.
 
 ```pycon
->>> catalogue.find([[7], [-7, 9], [-9]]).id
+>>> catalog.find([[7], [-7, 9], [-9]]).id
 'mu-2-3-1'
->>> catalogue.find([[1, 2]]) is None  # Satisfiable, so it has no entry.
+>>> catalog.find([[1, 2]]) is None  # Satisfiable, so it has no entry.
 True
 
 ```
@@ -67,9 +67,9 @@ True
 ## Versions
 
 ```pycon
->>> sorted(catalogue.versions)
+>>> sorted(catalog.versions)
 ['canonaut', 'code', 'data', 'normal-form']
->>> catalogue.close()
+>>> catalog.close()
 
 ```
 

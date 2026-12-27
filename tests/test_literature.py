@@ -56,7 +56,7 @@ def test_saturated_counts_agree_with_peitl_and_szeider() -> None:
 
 
 def test_disjoint_entries_give_a018926() -> None:
-    labelled: dict[int, int] = {
+    labeled: dict[int, int] = {
         k: sum(
             2**k * math.factorial(k) // e["automorphisms"]
             for e in entries(k)
@@ -65,7 +65,7 @@ def test_disjoint_entries_give_a018926() -> None:
         for k in SIZES
     }
     assert [
-        1 + sum(math.comb(n, k) * labelled[k] for k in range(1, n + 1)) for n in range(5)
+        1 + sum(math.comb(n, k) * labeled[k] for k in range(1, n + 1)) for n in range(5)
     ] == A018926
 
 

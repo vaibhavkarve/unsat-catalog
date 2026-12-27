@@ -1,6 +1,6 @@
 """Pack the JSON Lines files of ``data/`` into one SQLite database.
 
-Run ``python -m unsat_catalogue.bundle data dist``. It writes ``unsat-catalogue.db``, and a
+Run ``python -m unsat_catalog.bundle data dist``. It writes ``unsat-catalog.db``, and a
 gzipped copy of it, into the second folder.
 """
 
@@ -13,7 +13,7 @@ from contextlib import closing
 from importlib.metadata import version
 from pathlib import Path
 
-DATABASE_NAME: str = "unsat-catalogue.db"
+DATABASE_NAME: str = "unsat-catalog.db"
 SCHEMA: str = """
 CREATE TABLE entries (
     id TEXT PRIMARY KEY,
@@ -64,7 +64,7 @@ def bundle(data: Path, out: Path) -> Path:
     meta: dict[str, str] = {
         **json.loads((data / "versions.json").read_text()),
         "data": (data / "VERSION").read_text().strip(),
-        "code": version("unsat-catalogue"),
+        "code": version("unsat-catalog"),
     }
     with closing(sqlite3.connect(database)) as connection, connection:
         connection.executescript(SCHEMA)

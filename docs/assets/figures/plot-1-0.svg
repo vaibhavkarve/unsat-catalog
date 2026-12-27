@@ -38,7 +38,7 @@ z
 </g>
 <g id="PatchCollection_2">
 <defs>
-<path id="m1f33c4e2ca" d="M 18.845568 -71.712
+<path id="mf4105c0608" d="M 18.845568 -71.712
 L 34.895232 -71.712
 Q 38.016 -71.712 38.016 -68.591232
 L 38.016 -52.541568
@@ -51,12 +51,12 @@ z
 " style="stroke: var(--fig-edge)"/>
 </defs>
 <g>
-<use xlink:href="#m1f33c4e2ca" x="0" y="153.650711" style="fill: var(--fig-grid); stroke: var(--fig-edge)"/>
+<use xlink:href="#mf4105c0608" x="0" y="153.650711" style="fill: var(--fig-grid); stroke: var(--fig-edge)"/>
 </g>
 </g>
 <g id="PatchCollection_3">
 <defs>
-<path id="m87d6846123" d="M 18.845568 -36.4608
+<path id="m685282fd26" d="M 18.845568 -36.4608
 L 34.895232 -36.4608
 Q 38.016 -36.4608 38.016 -33.340032
 L 38.016 -17.290368
@@ -69,12 +69,12 @@ z
 " style="stroke: var(--fig-edge)"/>
 </defs>
 <g>
-<use xlink:href="#m87d6846123" x="0" y="153.650711" style="fill: var(--fig-grid); stroke: var(--fig-edge)"/>
+<use xlink:href="#m685282fd26" x="0" y="153.650711" style="fill: var(--fig-grid); stroke: var(--fig-edge)"/>
 </g>
 </g>
 <g id="PatchCollection_4">
 <defs>
-<path id="ma758ebb7b2" d="M 15.9264 -121.392
+<path id="m23a7eb48f4" d="M 15.9264 -121.392
 L 26.2944 -121.392
 Q 28.3104 -121.392 28.3104 -119.376
 L 28.3104 -109.008
@@ -87,12 +87,12 @@ z
 " style="stroke: var(--fig-edge)"/>
 </defs>
 <g>
-<use xlink:href="#ma758ebb7b2" x="0" y="153.650711" style="fill: var(--fig-grid); stroke: var(--fig-edge)"/>
+<use xlink:href="#m23a7eb48f4" x="0" y="153.650711" style="fill: var(--fig-grid); stroke: var(--fig-edge)"/>
 </g>
 </g>
 <g id="PatchCollection_5">
 <defs>
-<path id="mfd405d9a0e" d="M 100.1664 -121.392
+<path id="mc54f09939a" d="M 100.1664 -121.392
 L 110.5344 -121.392
 Q 112.5504 -121.392 112.5504 -119.376
 L 112.5504 -109.008
@@ -105,7 +105,7 @@ z
 " style="stroke: var(--fig-edge)"/>
 </defs>
 <g>
-<use xlink:href="#mfd405d9a0e" x="0" y="153.650711" style="fill: var(--fig-grid); stroke: var(--fig-edge)"/>
+<use xlink:href="#mc54f09939a" x="0" y="153.650711" style="fill: var(--fig-grid); stroke: var(--fig-edge)"/>
 </g>
 </g>
 <g id="text_1">

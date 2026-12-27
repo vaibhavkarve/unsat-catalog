@@ -8,8 +8,8 @@ from typing import NamedTuple
 
 import pytest
 
-from unsat_catalogue import DATA_VERSION
-from unsat_catalogue.canonical import Canonical, Clauses, canonical_form, canonicalise
+from unsat_catalog import DATA_VERSION
+from unsat_catalog.canonical import Canonical, Clauses, canonical_form, canonicalize
 
 DATA: Path = Path(__file__).resolve().parents[1] / "data"
 COUNTS: dict[int, int] = {1: 1, 2: 3, 3: 39, 4: 42220}
@@ -99,7 +99,7 @@ def test_entries(n: int) -> None:
         # Unsatisfiable, and removing any clause leaves an assignment that works.
         assert seen == full
         assert all(masks[c] & ~twice for c in row.clauses)
-        assert canonicalise(row.clauses) == Canonical(row.clauses, row.automorphisms)
+        assert canonicalize(row.clauses) == Canonical(row.clauses, row.automorphisms)
 
 
 @pytest.mark.parametrize("n", [1, 2, 3])

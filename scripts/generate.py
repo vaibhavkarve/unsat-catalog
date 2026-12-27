@@ -1,7 +1,7 @@
 """Write ``data/n<number>.jsonl``: the minimally unsatisfiable CNFs, one per class.
 
 normal-form enumerates the classes. Each one is then rewritten in the canonical form of
-`unsat_catalogue.canonical`, so the files don't depend on how normal-form picks a CNF.
+`unsat_catalog.canonical`, so the files don't depend on how normal-form picks a CNF.
 """
 
 import argparse
@@ -14,7 +14,7 @@ from pathlib import Path
 from normal_form.cnf import int_repr
 from normal_form.isomorphism import enumerate_cnfs
 
-from unsat_catalogue.canonical import Canonical, canonicalise
+from unsat_catalog.canonical import Canonical, canonicalize
 
 DATA: Path = Path(__file__).resolve().parents[1] / "data"
 MAX_N: int = 4
@@ -29,7 +29,7 @@ def lines(n: int) -> Iterator[str]:
     """
     found: list[Canonical] = sorted(
         (
-            canonicalise([int(str(x)) for x in row] for row in int_repr(cnf_instance))
+            canonicalize([int(str(x)) for x in row] for row in int_repr(cnf_instance))
             for cnf_instance in enumerate_cnfs(n, minimally_unsat=True, progress=False)
         ),
         key=lambda item: (len(item.clauses), item.clauses),

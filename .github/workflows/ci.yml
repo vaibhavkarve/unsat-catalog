@@ -54,7 +54,7 @@ jobs:
       - run: uv run --locked mkdocs build --strict
 
   accessibility:
-    name: Accessibility and colour blindness
+    name: Accessibility and color blindness
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -83,7 +83,7 @@ jobs:
           /tmp/venv/bin/pip install .
           /tmp/venv/bin/pip list
           cd /tmp
-          /tmp/venv/bin/python -c 'import unsat_catalogue'
+          /tmp/venv/bin/python -c 'import unsat_catalog'
 
   data:
     name: Data

@@ -4,11 +4,11 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from unsat_catalogue.canonical import (
+from unsat_catalog.canonical import (
     Canonical,
     Clauses,
     canonical_form,
-    canonicalise,
+    canonicalize,
     renumber,
 )
 
@@ -40,7 +40,7 @@ def images(clauses: Clauses) -> list[Clauses]:
 def test_the_canonical_form_is_the_first_of_the_class(cnf: list[list[int]]) -> None:
     numbered: Clauses = renumber(cnf)
     every: list[Clauses] = images(numbered)
-    result: Canonical = canonicalise(cnf)
+    result: Canonical = canonicalize(cnf)
     assert result.clauses == min(every)
     assert result.automorphisms == every.count(numbered)
 
@@ -62,9 +62,9 @@ def test_repeats_are_dropped() -> None:
 @pytest.mark.parametrize("cnf", [[[0]], [[]], [[1, -1]]])
 def test_bad_clauses_are_refused(cnf: list[list[int]]) -> None:
     with pytest.raises(ValueError, match="nonempty"):
-        canonicalise(cnf)
+        canonicalize(cnf)
 
 
 def test_too_many_variables_are_refused() -> None:
     with pytest.raises(ValueError, match="At most 5"):
-        canonicalise([[1, 2, 3, 4, 5, 6]])
+        canonicalize([[1, 2, 3, 4, 5, 6]])
