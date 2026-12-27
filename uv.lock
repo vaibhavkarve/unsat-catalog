@@ -2044,7 +2044,7 @@ wheels = [
 
 [[package]]
 name = "unsat-catalog"
-version = "0.2.4"
+version = "0.2.5"
 source = { editable = "." }
 default-groups = ["a11y", "dev", "docs"]
 
