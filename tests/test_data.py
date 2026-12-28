@@ -5,8 +5,9 @@ import hashlib
 import itertools as it
 import json
 import runpy
-from collections.abc import Callable, Iterator
+from collections.abc import Iterator
 from pathlib import Path
+from types import FunctionType
 from typing import NamedTuple
 
 import pytest
@@ -142,7 +143,7 @@ def test_the_limited_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> No
         tmp_path, tmp_path, n=3, max_clause_size=2, processes=1
     )
     assert gzip.decompress(path.read_bytes()).decode() == "".join(listed)
-    main: Callable[[list[str]], None] = generate["main"]
+    main: FunctionType = generate["main"]
     small: dict[str, object] = {"LISTED_N": 3, "LISTED_SIZE": 2, "DATA": tmp_path}
     for name, value in small.items():
         monkeypatch.setitem(main.__globals__, name, value)
