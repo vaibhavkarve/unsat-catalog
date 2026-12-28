@@ -70,13 +70,12 @@ def test_disjoint_entries_give_a018926() -> None:
 
 
 def test_the_numbers_on_the_results_page() -> None:
-    table: list[tuple[str, str, str, str]] = re.findall(
-        r"^\| (\d) \| ([\d,]+) \| (\d+)(?: to (\d+))? \|$", RESULTS, re.M
+    table: list[tuple[str, str, str]] = re.findall(
+        r"^\| (\d) \| (\d+)(?: to (\d+))? \|$", RESULTS, re.M
     )
     assert len(table) == 4
-    for n, count, low, high in table:
+    for n, low, high in table:
         sizes: list[int] = [e["m"] for e in entries(int(n))]
-        assert int(count.replace(",", "")) == len(sizes)
         assert (int(low), int(high or low)) == (min(sizes), max(sizes))
     deficiency_one: list[int] = [sum(e["m"] == n + 1 for e in entries(n)) for n in SIZES]
     assert deficiency_one == [1, 2, 10, 86]

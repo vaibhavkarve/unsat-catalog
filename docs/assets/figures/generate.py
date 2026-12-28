@@ -12,6 +12,7 @@ import io
 import json
 import math
 import re
+import runpy
 from collections import Counter
 from collections.abc import Callable, Sequence
 from functools import cache, partial
@@ -524,6 +525,36 @@ def short_clauses(results: Path) -> str:
     return "\n".join(out) + "\n"
 
 
+def mu_counts(results: Path, largest: int = 10) -> str:
+    """A table of the entries for each number of variables and each limit on clauses.
+
+    Args:
+        results: the file with the counts for clauses of at most 3 literals.
+        largest: the most variables to have a row for.
+    """
+    script: Path = ROOT / "scripts" / "count_two.py"
+    two: Callable[[int], Counter[int]] = runpy.run_path(str(script))["count"]
+    three: dict[int, int] = {
+        row["n"]: sum(row["by_clauses"].values())
+        for row in json.loads(results.read_text())["rows"]
+    }
+    runs: list[dict[str, Any]] = json.loads((ROOT / "benchmarks" / "results.json").read_text())
+    estimate: dict[str, Any] = runs[-1]["estimate"]
+    out: list[str] = [
+        "| Variables | At most 2 literals | At most 3 literals | Any length |",
+        "| --- | --- | --- | --- |",
+    ]
+    for n in range(1, largest + 1):
+        short: str = f"{three[n]:,}" if n in three else "not known"
+        every: str = f"{len(rows(n)):,}" if n <= 4 else "not known"
+        if n == estimate["n"]:
+            exponent: int = math.floor(math.log10(estimate["entries"]))
+            leading: int = round(estimate["entries"] / 10**exponent)
+            every = f"*estimate: {leading} × 10<sup>{exponent}</sup>*"
+        out.append(f"| {n} | {two(n).total():,} | {short} | {every} |")
+    return "\n".join(out) + "\n"
+
+
 def entries() -> str:
     """A table of every entry with up to 3 variables, as Markdown."""
     out: list[str] = []
@@ -616,6 +647,9 @@ if __name__ == "__main__":
     (HERE.parent / "entries.md").write_text(entries())
     (HERE.parent / "graphs.md").write_text(graphs())
     (HERE.parent / "id-ranges-4.md").write_text(id_ranges(4))
+    (HERE.parent / "mu-counts.md").write_text(
+        mu_counts(ROOT / "benchmarks" / "short-clauses.json")
+    )
     (HERE.parent / "short-clauses.md").write_text(
         short_clauses(ROOT / "benchmarks" / "short-clauses.json")
     )
