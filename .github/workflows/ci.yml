@@ -100,13 +100,15 @@ jobs:
           uv run --locked python scripts/generate.py
           git diff --exit-code -- 'data/*.jsonl'
           test -z "$(git status --porcelain -- 'data/*.jsonl')"
+      - name: The 5-variable file of the release has its checksum
+        run: uv run --locked python scripts/generate.py --listed dist
       - name: A change to the data raises its version
         if: github.event_name == 'pull_request'
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           changed() { ! git diff --quiet "$BASE...HEAD" -- "$@"; }
-          if changed 'data/*.jsonl' && ! changed data/VERSION; then
+          if changed 'data/*.jsonl' 'data/*.sha256' && ! changed data/VERSION; then
             echo "data/ changed, but data/VERSION did not."
             exit 1
           fi

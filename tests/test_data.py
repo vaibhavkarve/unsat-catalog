@@ -1,8 +1,11 @@
 """Check every entry in ``data/``, and the smaller files against a separate search."""
 
+import gzip
+import hashlib
 import itertools as it
 import json
-from collections.abc import Iterator
+import runpy
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import NamedTuple
 
@@ -117,3 +120,35 @@ def test_nothing_is_missing(n: int) -> None:
 
 def test_the_package_downloads_this_version() -> None:
     assert (DATA / "VERSION").read_text().strip() == DATA_VERSION
+
+
+def test_the_limited_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    generate: dict = runpy.run_path(str(DATA.parent / "scripts" / "generate.py"))
+    short: list[str] = [
+        line
+        for line in (DATA / "n3.jsonl").read_text().splitlines()
+        if max(map(len, json.loads(line)["clauses"])) <= 2
+    ]
+    listed: list[str] = list(generate["lines"](3, max_clause_size=2))
+    entries: list[dict] = [json.loads(line) for line in listed]
+    assert [entry["clauses"] for entry in entries] == [
+        json.loads(line)["clauses"] for line in short
+    ]
+    assert all(entry["id"].endswith("-max2lit") for entry in entries)
+
+    record: Path = tmp_path / "n3-max2lit.sha256"
+    record.write_text(f"{hashlib.sha256(''.join(listed).encode()).hexdigest()}  x\n")
+    path: Path = generate["write_listed"](
+        tmp_path, tmp_path, n=3, max_clause_size=2, processes=1
+    )
+    assert gzip.decompress(path.read_bytes()).decode() == "".join(listed)
+    main: Callable[[list[str]], None] = generate["main"]
+    small: dict[str, object] = {"LISTED_N": 3, "LISTED_SIZE": 2, "DATA": tmp_path}
+    for name, value in small.items():
+        monkeypatch.setitem(main.__globals__, name, value)
+    path.unlink()
+    main(["--listed", str(tmp_path)])
+    assert path.is_file()
+    record.write_text("0  x\n")
+    with pytest.raises(ValueError, match="checksum"):
+        generate["write_listed"](tmp_path, tmp_path, n=3, max_clause_size=2, processes=1)

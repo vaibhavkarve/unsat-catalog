@@ -17,6 +17,6 @@ Each row below is for one number of clauses. The last number of an id counts up 
 --8<-- "docs/assets/id-ranges-4.md"
 
 Download them as the database of the
-[latest data release](https://github.com/vaibhavkarve/unsat-catalog/releases/tag/data-v0.0.2),
+[latest data release](https://github.com/vaibhavkarve/unsat-catalog/releases/tag/data-v0.0.3),
 or as [`n4.jsonl`](https://github.com/vaibhavkarve/unsat-catalog/blob/main/data/n4.jsonl).
 [How the data is structured](data.md) explains both.

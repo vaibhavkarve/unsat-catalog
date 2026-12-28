@@ -18,8 +18,9 @@ If clauses may have at most 3 literals, far fewer entries remain. These counts a
 
 --8<-- "docs/assets/short-clauses.md"
 
-The entries themselves are not listed or stored for 5 variables. To count them,
-`scripts/count.py` grows a CNF one clause at a time. A clause is kept only if every clause
+The 5-variable entries with at most 3 literals are a
+[download on each data release](data.md#five-variables). To check their number,
+`scripts/count.py` counts them without listing them. It grows a CNF one clause at a time. A clause is kept only if every clause
 is still needed, and only one CNF of each isomorphism class is grown. Run `just count` to
 count again.
 
