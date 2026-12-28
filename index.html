@@ -913,8 +913,8 @@ README.md can't do. So this page replaces that part of README.md. -->
 </h1>
 
 <p>
-  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/data-0.0.3-e8702a" alt="Data version 0.0.3"></a>
-  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/code-0.3.2-2a9d8f" alt="Code version 0.3.2"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/data-0.0.4-e8702a" alt="Data version 0.0.4"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/code-0.3.3-2a9d8f" alt="Code version 0.3.3"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3a7bd5" alt="Python 3.11 and newer">
   <a href="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml"><img src="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
   <a href="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/coverage-100%25-2a9d8f" alt="Test coverage: 100%"></a>
@@ -967,6 +967,9 @@ their variables, or in which variables are negated. The catalog keeps one of the
 <p>The 5-variable entries are
 <a href="https://vaibhavkarve.github.io/unsat-catalog/data/#five-variables">a separate download</a>,
 and the Python package does not read them.</p>
+<p>The CNFs with 5 to 8 variables and clauses of at most 2 literals are in
+<a href="https://vaibhavkarve.github.io/unsat-catalog/data/#at-most-2-literals">their own files</a>.
+The Python package does not read them either.</p>
 <p>Brought to you by <a href="https://vaibhavkarve.github.io">Vaibhav Karve</a> and
 <a href="https://faculty.math.illinois.edu/~hirani/">Anil N. Hirani</a>, Department of Mathematics,
 University of Illinois at Urbana-Champaign.</p>
@@ -977,7 +980,7 @@ documentation were written with AI, under the authors' direction.</p>
 <p>Each CNF has an id, such as <code>mu-2-3-1</code>: it has 2 variables and 3 clauses, and is number 1
 of that size. <strong>MU</strong> is short for <em>minimally unsatisfiable</em>, a standard abbreviation in
 research on SAT. The form of the id is this catalog's own.</p>
-<p>Data 0.0.3 was generated on 2026-12-28 with normal-form 0.7.18 and canonaut 1.4.0.</p>
+<p>Data 0.0.4 was generated on 2026-12-28 with normal-form 0.7.18 and canonaut 1.4.0.</p>
 <h2 id="quick-start">Quick start</h2>
 <p>The package needs only Python's standard library.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/vaibhavkarve/unsat-catalog
@@ -1005,7 +1008,7 @@ has <a href="https://jsonlines.org/">JSON Lines</a> files, and each
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Karve, Vaibhav and Hirani, Anil N.}</span><span class="p">,</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="na">title</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{unsat-catalog: a catalog of small minimally unsatisfiable {CNFs}}</span><span class="p">,</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="na">year</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="na">note</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{Data version 0.0.3}</span><span class="p">,</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="na">note</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{Data version 0.0.4}</span><span class="p">,</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="na">url</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{https://github.com/vaibhavkarve/unsat-catalog}</span>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">}</span>
 </code></pre></div>
