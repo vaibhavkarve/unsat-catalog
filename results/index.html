@@ -663,6 +663,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#clauses-of-at-most-2-literals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clauses of at most 2 literals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#by-number-of-clauses" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -933,6 +944,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#clauses-of-at-most-2-literals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clauses of at most 2 literals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#by-number-of-clauses" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1059,37 +1081,151 @@
 
 <h1 id="results">Results</h1>
 <h2 id="how-many-there-are">How many there are</h2>
+<p>Each row below counts the classes of minimally unsatisfiable (MU) CNFs with exactly that
+many variables. The columns limit the number of literals in a clause. The limit "at most 3"
+includes the clauses of 1 and 2 literals too.</p>
 <table>
 <thead>
 <tr>
 <th>Variables</th>
-<th>Classes</th>
-<th>Clauses</th>
+<th>At most 2 literals</th>
+<th>At most 3 literals</th>
+<th>Any length</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
 <td>1</td>
-<td>2</td>
+<td>1</td>
+<td>1</td>
 </tr>
 <tr>
 <td>2</td>
 <td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7</td>
+<td>39</td>
+<td>39</td>
+</tr>
+<tr>
+<td>4</td>
+<td>15</td>
+<td>3,759</td>
+<td>42,220</td>
+</tr>
+<tr>
+<td>5</td>
+<td>32</td>
+<td>5,669,260</td>
+<td><em>estimate: 1 × 10<sup>13</sup></em></td>
+</tr>
+<tr>
+<td>6</td>
+<td>72</td>
+<td>not known</td>
+<td>not known</td>
+</tr>
+<tr>
+<td>7</td>
+<td>165</td>
+<td>not known</td>
+<td>not known</td>
+</tr>
+<tr>
+<td>8</td>
+<td>403</td>
+<td>not known</td>
+<td>not known</td>
+</tr>
+<tr>
+<td>9</td>
+<td>1,030</td>
+<td>not known</td>
+<td>not known</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2,727</td>
+<td>not known</td>
+<td>not known</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A number in plain type is exact.</li>
+<li>A number in italics is an <em>estimate</em> from random samples. The
+  <a href="../benchmarks/#how-the-estimate-is-made">benchmarks page</a> explains how it is made.</li>
+<li>"Not known" means that we have neither a count nor an estimate.</li>
+</ul>
+<p>The catalog's data has the entries of any length up to 4 variables, and the entries of at
+most 3 literals for <a href="../data/#five-variables">5 variables</a>.</p>
+<p>The numbers of clauses of all the entries up to 4 variables are:</p>
+<table>
+<thead>
+<tr>
+<th>Variables</th>
+<th>Clauses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
 <td>3 to 4</td>
 </tr>
 <tr>
 <td>3</td>
-<td>39</td>
 <td>4 to 8</td>
 </tr>
 <tr>
 <td>4</td>
-<td>42,220</td>
 <td>5 to 16</td>
 </tr>
 </tbody>
 </table>
+<h2 id="clauses-of-at-most-2-literals">Clauses of at most 2 literals</h2>
+<p>CNFs with at most 2 literals in each clause are fully understood. Abbasizanjani and
+Kullmann [9] describe every MU CNF of this kind. So these CNFs can be counted without
+listing them, for any number of variables.</p>
+<p>An MU CNF with <span class="arithmatex">\(n\)</span> variables and clauses of at most 2 literals has <span class="arithmatex">\(n + k\)</span> clauses, where
+<span class="arithmatex">\(k\)</span> is from 1 to <span class="arithmatex">\(n\)</span>. The number <span class="arithmatex">\(k\)</span> is called the <em>deficiency</em>. With 3 variables:</p>
+<table>
+<thead>
+<tr>
+<th>Deficiency</th>
+<th>Clauses</th>
+<th>Classes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>These add up to the 7 in the table above. <code>scripts/count_two.py</code> computes the numbers, and
+its first lines explain how. The tests compare the numbers with a search for up to 5
+variables.</p>
 <figure class="fig">
 <svg viewBox="0 0 400 138" role="img" aria-label="Bar chart, on a log scale, of the number of entries for 1 to 4 variables: 1, 3, 39, 42,220." xmlns="http://www.w3.org/2000/svg">
 <text x="1" y="17" text-anchor="start" class="small muted">Entries, on a log scale</text>
@@ -2622,6 +2758,8 @@ each corner belongs to exactly one clause. So the clauses cut the cube into smal
 <li>H. Kleine Büning and O. Kullmann, <em>Minimal unsatisfiability and autarkies</em>, in Handbook of
    Satisfiability, IOS Press (2009), 339–401. A survey that writes MU for "minimally
    unsatisfiable".</li>
+<li>H. Abbasizanjani and O. Kullmann,
+   <a href="https://arxiv.org/abs/2003.03639"><em>The classification of minimally unsatisfiable 2-CNFs</em></a>.</li>
 </ol>
 <h2 id="how-to-cite">How to cite</h2>
 <p>See <a href="../#how-to-cite">how to cite</a> on the home page.</p>
@@ -2645,7 +2783,7 @@ each corner belongs to exactly one clause. So the clauses cut the cube into smal
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 27, 2026 02:29:53 UTC">December 27, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 02:24:34 UTC">December 28, 2026</span>
   </span>
 
     
