@@ -1,6 +1,6 @@
 [project]
 name = "unsat-catalog"
-version = "0.3.1"
+version = "0.3.2"
 description = "A catalog of small minimally unsatisfiable CNFs, one per isomorphism class"
 authors = [{ name = "Vaibhav Karve", email = "vkarve@protonmail.com" }]
 readme = "README.md"

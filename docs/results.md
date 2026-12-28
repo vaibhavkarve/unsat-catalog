@@ -2,12 +2,47 @@
 
 ## How many there are
 
-| Variables | Classes | Clauses |
+Each row below counts the classes of minimally unsatisfiable (MU) CNFs with exactly that
+many variables. The columns limit the number of literals in a clause. The limit "at most 3"
+includes the clauses of 1 and 2 literals too.
+
+--8<-- "docs/assets/mu-counts.md"
+
+- A number in plain type is exact.
+- A number in italics is an *estimate* from random samples. The
+  [benchmarks page](benchmarks.md#how-the-estimate-is-made) explains how it is made.
+- "Not known" means that we have neither a count nor an estimate.
+
+The catalog's data has the entries of any length up to 4 variables, and the entries of at
+most 3 literals for [5 variables](data.md#five-variables).
+
+The numbers of clauses of all the entries up to 4 variables are:
+
+| Variables | Clauses |
+| --- | --- |
+| 1 | 2 |
+| 2 | 3 to 4 |
+| 3 | 4 to 8 |
+| 4 | 5 to 16 |
+
+## Clauses of at most 2 literals
+
+CNFs with at most 2 literals in each clause are fully understood. Abbasizanjani and
+Kullmann [9] describe every MU CNF of this kind. So these CNFs can be counted without
+listing them, for any number of variables.
+
+An MU CNF with $n$ variables and clauses of at most 2 literals has $n + k$ clauses, where
+$k$ is from 1 to $n$. The number $k$ is called the *deficiency*. With 3 variables:
+
+| Deficiency | Clauses | Classes |
 | --- | --- | --- |
-| 1 | 1 | 2 |
-| 2 | 3 | 3 to 4 |
-| 3 | 39 | 4 to 8 |
-| 4 | 42,220 | 5 to 16 |
+| 1 | 4 | 4 |
+| 2 | 5 | 2 |
+| 3 | 6 | 1 |
+
+These add up to the 7 in the table above. `scripts/count_two.py` computes the numbers, and
+its first lines explain how. The tests compare the numbers with a search for up to 5
+variables.
 
 <figure class="fig">
 --8<-- "docs/assets/figures/growth.svg"
@@ -123,6 +158,8 @@ This gives 1, 2, 8, 154, 89512.
 8. H. Kleine Büning and O. Kullmann, *Minimal unsatisfiability and autarkies*, in Handbook of
    Satisfiability, IOS Press (2009), 339–401. A survey that writes MU for "minimally
    unsatisfiable".
+9. H. Abbasizanjani and O. Kullmann,
+   [*The classification of minimally unsatisfiable 2-CNFs*](https://arxiv.org/abs/2003.03639).
 
 ## How to cite
 
