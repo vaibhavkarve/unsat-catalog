@@ -75,7 +75,7 @@ def every_minimally_unsat(n: int) -> Iterator[Clauses]:
 
 
 def test_there_is_one_file_for_each_size() -> None:
-    assert sorted(path.name for path in DATA.glob("n*.jsonl")) == [
+    assert sorted(path.name for path in DATA.glob("n[0-9].jsonl")) == [
         f"n{n}.jsonl" for n in COUNTS
     ]
 

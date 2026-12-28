@@ -3,6 +3,9 @@
 normal-form lists the first CNF of each class in sorted order, with its number of
 automorphisms.
 
+``data/`` also has ``n<number>-max2lit.jsonl`` for 5 to 8 variables: the entries whose
+clauses have at most 2 literals. `two_literals` lists these, much faster.
+
 With ``--listed FOLDER``, write ``n5-max3lit.jsonl.gz`` instead: the entries with 5 variables
 and clauses of at most 3 literals. This file is too large to keep in ``data/``. Each data
 release has it, and ``data/n5-max3lit.sha256`` holds the checksum of its contents.
@@ -21,10 +24,13 @@ from pathlib import Path
 
 from normal_form.cnf import Cnf, int_repr
 from normal_form.isomorphism import enumerate_first_forms
+from two_literals import classes
 
 DATA: Path = Path(__file__).resolve().parents[1] / "data"
 MAX_N: int = 4
 """``data/`` has every class with at most this many variables."""
+MAX_TWO_N: int = 8
+"""``data/`` has every class with clauses of at most 2 literals up to this many variables."""
 LISTED_N: int = 5
 """The number of variables of the file that only the releases have."""
 LISTED_SIZE: int = 3
@@ -59,6 +65,30 @@ def lines(n: int, *, max_clause_size: int | None = None, processes: int = 1) -> 
         numbers[m] += 1
         entry: dict[str, object] = {
             "id": f"mu-{n}-{m}-{numbers[m]}{suffix}",
+            "n": n,
+            "m": m,
+            "clauses": clauses,
+            "automorphisms": automorphisms,
+        }
+        yield json.dumps(entry, separators=(",", ":")) + "\n"
+
+
+def two_literal_lines(n: int) -> Iterator[str]:
+    """The lines of the file of entries with clauses of at most 2 literals.
+
+    The lines are the ones that ``lines(n, max_clause_size=2)`` gives.
+
+    Args:
+        n: the number of variables.
+    """
+    numbers: Counter[int] = Counter()
+    clauses: tuple[tuple[int, ...], ...]
+    automorphisms: int
+    for clauses, automorphisms in classes(n).items():
+        m: int = len(clauses)
+        numbers[m] += 1
+        entry: dict[str, object] = {
+            "id": f"mu-{n}-{m}-{numbers[m]}-max2lit",
             "n": n,
             "m": m,
             "clauses": clauses,
@@ -111,6 +141,9 @@ def main(arguments: Sequence[str] | None = None) -> None:
     """
     parser: argparse.ArgumentParser = argparse.ArgumentParser(description="Build the data.")
     parser.add_argument("--max-n", type=int, default=MAX_N, help="most variables")
+    parser.add_argument(
+        "--max-two-n", type=int, default=MAX_TWO_N, help="most variables for 2 literals"
+    )
     parser.add_argument("--out", type=Path, default=DATA, help="folder to write to")
     parser.add_argument(
         "--listed", type=Path, help=f"write only the {LISTED_N}-variable file, to this folder"
@@ -127,9 +160,17 @@ def main(arguments: Sequence[str] | None = None) -> None:
         return
     options.out.mkdir(parents=True, exist_ok=True)
     changed: bool = False
-    for n in range(1, options.max_n + 1):
-        path: Path = options.out / f"n{n}.jsonl"
-        text: str = "".join(lines(n))
+    files: dict[str, Iterator[str]] = {
+        f"n{n}.jsonl": lines(n) for n in range(1, options.max_n + 1)
+    }
+    # The smaller files have the entries of 2 literals already.
+    for n in range(MAX_N + 1, options.max_two_n + 1):
+        files[f"n{n}-max2lit.jsonl"] = two_literal_lines(n)
+    name: str
+    content: Iterator[str]
+    for name, content in files.items():
+        path: Path = options.out / name
+        text: str = "".join(content)
         changed |= not path.exists() or path.read_text() != text
         path.write_text(text)
     record: Path = options.out / "versions.json"

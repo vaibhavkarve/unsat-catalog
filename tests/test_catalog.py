@@ -62,7 +62,7 @@ def test_find_nothing(catalog: Catalog, cnf: list[list[int]]) -> None:
 def test_versions(catalog: Catalog) -> None:
     built: dict[str, str] = json.loads((DATA / "versions.json").read_text())
     del built["generated"]
-    assert catalog.versions == {**built, "data": DATA_VERSION, "code": "0.3.2"}
+    assert catalog.versions == {**built, "data": DATA_VERSION, "code": "0.3.3"}
 
 
 def test_a_download_is_kept(
@@ -84,7 +84,10 @@ def test_generate_gives_the_files_in_the_repository(tmp_path: Path) -> None:
     main: Callable[[list[str]], None]
     main = runpy.run_path(str(ROOT / "scripts" / "generate.py"))["main"]
     # CI also regenerates the largest file, which takes much longer.
-    main(["--max-n", "3", "--out", str(tmp_path)])
+    main(["--max-n", "3", "--max-two-n", "6", "--out", str(tmp_path)])
+    for n in (5, 6):
+        name: str = f"n{n}-max2lit.jsonl"
+        assert (tmp_path / name).read_text() == (DATA / name).read_text()
     for n in (1, 2, 3):
         assert (tmp_path / f"n{n}.jsonl").read_text() == (DATA / f"n{n}.jsonl").read_text()
     assert set(json.loads((tmp_path / "versions.json").read_text())) == {

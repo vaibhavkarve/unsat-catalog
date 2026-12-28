@@ -35,7 +35,7 @@ def clauses_text(clauses: Sequence[Sequence[int]]) -> str:
 
 def _rows(data: Path) -> Iterator[tuple[str, int, int, str, int]]:
     """Read every entry of the files ``n<number>.jsonl``, smallest number first."""
-    for path in sorted(data.glob("n*.jsonl"), key=lambda p: int(p.stem[1:])):
+    for path in sorted(data.glob("n[0-9].jsonl"), key=lambda p: int(p.stem[1:])):
         with path.open() as file:
             for line in file:
                 entry: dict = json.loads(line)

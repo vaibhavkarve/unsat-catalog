@@ -33,18 +33,43 @@ the original copy of the data. The database is built from it.
 | File | Holds |
 | --- | --- |
 | `n1.jsonl` to `n4.jsonl` | The entries with that many variables, one [JSON](https://jsonlines.org/) object per line |
+| `n5-max2lit.jsonl` to `n8-max2lit.jsonl` | The entries with 5 to 8 variables whose clauses have [at most 2 literals](#at-most-2-literals) |
 | `VERSION` | The version of the data |
 | `versions.json` | The date the data was generated, and the versions of normal-form and canonaut |
 
-Each file has every entry with its number of variables.
+Each of `n1.jsonl` to `n4.jsonl` has every entry with its number of variables.
 [Every entry up to 3 variables](entries.md) lists the smaller files.
 
-Data 0.0.3 was generated on 2026-12-28 with normal-form 0.7.18 and canonaut
+Data 0.0.4 was generated on 2026-12-28 with normal-form 0.7.18 and canonaut
 1.4.0. `versions.json` records all three.
 
 ```json
 {"id":"mu-2-3-1","n":2,"m":3,"clauses":[[-2],[-1],[1,2]],"automorphisms":2}
 ```
+
+## At most 2 literals
+
+The catalog also lists, for up to 8 variables, the CNFs in which every clause has at most 2
+literals. This is the case known as 2-SAT.
+
+| Variables | Entries | Where they are |
+| --- | --- | --- |
+| 1 to 4 | 26 | Among the other entries of `n1.jsonl` to `n4.jsonl` |
+| 5 | 32 | `n5-max2lit.jsonl` |
+| 6 | 72 | `n6-max2lit.jsonl` |
+| 7 | 165 | `n7-max2lit.jsonl` |
+| 8 | 403 | `n8-max2lit.jsonl` |
+
+The entries have the same fields as the others. Each `id` in these four files ends in
+`max2lit`, as in `mu-5-6-1-max2lit`. The number before it counts only the listed CNFs of
+that size. The files are in `data/` and attached to each
+[data release](https://github.com/vaibhavkarve/unsat-catalog/releases) from 0.0.4 on. The
+SQLite database and the Python package don't include these entries.
+
+normal-form's search can't reach 8 variables in reasonable time. So these files are made a
+different way, which uses the
+[structure of these CNFs](results.md#clauses-of-at-most-2-literals).
+`scripts/two_literals.py` starts from the entries with one variable less, and explains how.
 
 ## Five variables
 
@@ -62,7 +87,7 @@ keep in the repository, so it is attached to each
 SQLite database and the Python package don't include these entries.
 
 ```shell
-curl -LO https://github.com/vaibhavkarve/unsat-catalog/releases/download/data-v0.0.3/n5-max3lit.jsonl.gz
+curl -LO https://github.com/vaibhavkarve/unsat-catalog/releases/download/data-v0.0.4/n5-max3lit.jsonl.gz
 gunzip -c n5-max3lit.jsonl.gz | head -n 3
 ```
 

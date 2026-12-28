@@ -31,9 +31,9 @@ jobs:
           uv run --locked python -m unsat_catalog.bundle data dist
           # Takes about 6 minutes, and fails if the checksum in data/ differs.
           uv run --locked python scripts/generate.py --listed dist
-          gh release create "$tag" dist/unsat-catalog.db.gz dist/n5-max3lit.jsonl.gz \
+          gh release create "$tag" dist/unsat-catalog.db.gz dist/n5-max3lit.jsonl.gz data/n*-max2lit.jsonl \
             --target "$GITHUB_SHA" --title "Data $(cat data/VERSION)" \
-            --notes "unsat-catalog.db.gz: every entry with up to 4 variables, as a SQLite database. n5-max3lit.jsonl.gz: the entries with 5 variables and clauses of at most 3 literals."
+            --notes "unsat-catalog.db.gz: every entry with up to 4 variables, as a SQLite database. n5-max3lit.jsonl.gz: the entries with 5 variables and clauses of at most 3 literals. n5-max2lit.jsonl to n8-max2lit.jsonl: the entries with 5 to 8 variables and clauses of at most 2 literals."
       - name: Release the code
         env:
           GH_TOKEN: ${{ github.token }}
