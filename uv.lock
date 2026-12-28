@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.12'",
@@ -1355,16 +1355,16 @@ wheels = [
 
 [[package]]
 name = "normal-form"
-version = "0.7.13"
+version = "0.7.18"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "loguru" },
     { name = "python-sat" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e9/ad/1858f91d5db22bff00e436938a8b1f436a9630af4df771cbed185c696b2c/normal_form-0.7.13.tar.gz", hash = "sha256:17052eef49f1c540c0b02da38dca1563108d78c0e32dea22eebf93006c88f1f5", size = 103261, upload-time = "2026-12-26T17:51:23.359Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8e/e4/da30bcbdaf0e172739faa2777323282de3654d929e2d4204d185fe5b272f/normal_form-0.7.18.tar.gz", hash = "sha256:78300ca6552e3a3b0fe007184c9ab7b331950abb33c1dc54b751215ef3b984e9", size = 114334, upload-time = "2026-12-27T23:40:56.934Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/94/7d/f42239e4cd642bf6e25ea247d5844e03adc4549852a1611d108fdd92b9fe/normal_form-0.7.13-py3-none-any.whl", hash = "sha256:4b2a16016bd917d9921e11035641f573a401083b357a9be72795fcc90a927758", size = 118923, upload-time = "2026-12-26T17:51:22.203Z" },
+    { url = "https://files.pythonhosted.org/packages/86/55/305e68a5ecb4e6c258b80aae385d7b5ea26e7d7ba3d58e420dcc8a43f225/normal_form-0.7.18-py3-none-any.whl", hash = "sha256:92590975e2106676e442c267b2237874cd96e0a3e7217770842dd28cf9cbd4c0", size = 130873, upload-time = "2026-12-27T23:40:55.458Z" },
 ]
 
 [package.optional-dependencies]
@@ -2044,9 +2044,8 @@ wheels = [
 
 [[package]]
 name = "unsat-catalog"
-version = "0.2.7"
+version = "0.3.0"
 source = { editable = "." }
-default-groups = ["a11y", "dev", "docs"]
 
 [package.dev-dependencies]
 a11y = [
@@ -2081,7 +2080,7 @@ a11y = [
 dev = [
     { name = "hypothesis", specifier = ">=6.100,<7" },
     { name = "multihypergraph", specifier = ">=0.2.4,<0.3" },
-    { name = "normal-form", extras = ["isomorphism", "plot"], specifier = ">=0.7.12,<1" },
+    { name = "normal-form", extras = ["isomorphism", "plot"], specifier = ">=0.7.18,<1" },
     { name = "numpy", specifier = ">=2" },
     { name = "pytest", specifier = ">=8,<10" },
     { name = "pytest-cov" },

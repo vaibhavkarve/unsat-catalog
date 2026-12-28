@@ -12,20 +12,6 @@ import pytest
 ROOT: Path = Path(__file__).resolve().parents[1]
 
 
-def every_irredundant(n: int) -> int:
-    """Count the CNFs on ``n`` variables in which every clause is needed, one by one."""
-    masks: list[int] = [c.false_under for c in estimate.candidates(n)]
-
-    def count(start: int, own: list[int], covered: int) -> int:
-        return sum(
-            1 + count(i + 1, [o & ~mask for o in own] + [mask & ~covered], covered | mask)
-            for i, mask in enumerate(masks[start:], start)
-            if mask & ~covered and all(o & ~mask for o in own)
-        )
-
-    return count(0, [], 0)
-
-
 def test_a_large_sample_counts_exactly() -> None:
     found: estimate.Unsat = estimate.minimal_unsat(3, 10**6, 0)
     assert found.count == 839  # The labeled minimally unsatisfiable CNFs on 3 variables.
@@ -34,9 +20,18 @@ def test_a_large_sample_counts_exactly() -> None:
 def test_a_small_sample_is_close() -> None:
     counts: list[float] = [estimate.minimal_unsat(3, 100, s).count for s in range(20)]
     assert sum(counts) / len(counts) == pytest.approx(839, rel=0.15)
-    irredundant: estimate.Irredundant = estimate.irredundant(3, 2000, 0)
-    total: float = sum(count for count, _ in irredundant.levels)
-    assert total == pytest.approx(every_irredundant(3), rel=0.1)
+
+
+def test_a_large_sample_of_the_search_is_the_whole_search() -> None:
+    found: benchmark.Search = benchmark.sample_search(3, 10**6, 0)
+    assert found.entries == 39
+    assert found.nodes >= found.entries
+    assert all(len(example) >= 4 for example in found.examples)
+
+
+def test_a_small_sample_of_the_search_is_close() -> None:
+    counts: list[float] = [benchmark.sample_search(3, 10, s).entries for s in range(40)]
+    assert sum(counts) / len(counts) == pytest.approx(39, rel=0.2)
 
 
 @pytest.mark.parametrize(

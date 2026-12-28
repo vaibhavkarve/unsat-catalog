@@ -42,19 +42,6 @@ class Unsat(NamedTuple):
     characters: float
 
 
-class Irredundant(NamedTuple):
-    """An estimate of the CNFs in which every clause has an assignment of its own.
-
-    These are what the search for minimally unsatisfiable CNFs grows.
-
-    Attributes:
-        levels: for each number of clauses, the number of labeled CNFs with it, and a
-            few of them.
-    """
-
-    levels: list[tuple[float, list[tuple[tuple[int, ...], ...]]]]
-
-
 def candidates(n: int) -> list[Candidate]:
     """List every clause on the variables 1 to ``n`` that isn't a tautology."""
     found: list[Candidate] = []
@@ -136,63 +123,3 @@ def minimal_unsat(n: int, size: int, seed: int) -> Unsat:
             children = rng.sample(children, size)
         level = children
     return Unsat(count, clauses / count, characters / count)
-
-
-def irredundant(n: int, size: int, seed: int, kept: int = 40) -> Irredundant:
-    """Estimate the CNFs on ``n`` variables in which every clause is needed.
-
-    Removing a clause from such a CNF leaves another one, so every CNF with ``m`` clauses
-    can be built in ``m!`` orders. ``size`` random CNFs are grown together. At each number
-    of clauses, a CNF is picked in proportion to the number of clauses that it can take,
-    and gets one of them (a *particle filter*). The estimate is unbiased, and its spread is
-    much smaller than with the tree of `minimal_unsat`, which is very uneven here.
-
-    Args:
-        n: the number of variables.
-        size: the number of CNFs grown together.
-        seed: for the random numbers.
-        kept: how many CNFs of each number of clauses to return.
-    """
-    rng: random.Random = random.Random(seed)
-    every: list[Candidate] = candidates(n)
-    # Covered assignments, each clause's own ones, the clauses.
-    level: list[tuple[int, tuple[int, ...], tuple[int, ...]]] = [(0, (), ())] * size
-    count: float = 1.0
-    levels: list[tuple[float, list[tuple[tuple[int, ...], ...]]]] = []
-    clauses: int = 0
-    while True:
-        clauses += 1
-        allowed: list[list[int]] = [
-            [
-                index
-                for index, clause in enumerate(every)
-                if clause.false_under & ~covered
-                and all(mine & ~clause.false_under for mine in own)
-            ]
-            for covered, own, _ in level
-        ]
-        total: int = sum(map(len, allowed))
-        if not total:
-            return Irredundant(levels)
-        count *= total / size / clauses
-        grown: list[tuple[int, tuple[int, ...], tuple[int, ...]]] = []
-        for parent in rng.choices(range(size), weights=list(map(len, allowed)), k=size):
-            covered: int
-            own: tuple[int, ...]
-            chosen: tuple[int, ...]
-            covered, own, chosen = level[parent]
-            index: int = rng.choice(allowed[parent])
-            mask: int = every[index].false_under
-            grown.append(
-                (
-                    covered | mask,
-                    (*(mine & ~mask for mine in own), mask & ~covered),
-                    (*chosen, index),
-                )
-            )
-        level = grown
-        examples: list[tuple[tuple[int, ...], ...]] = [
-            tuple(every[i].literals for i in item[2])
-            for item in rng.sample(level, min(kept, size))
-        ]
-        levels.append((count, examples))

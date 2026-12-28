@@ -51,5 +51,59 @@
       "rewrite_seconds": 62103015166.80961,
       "memory_bytes": 1.7517513332220208e+17
     }
+  },
+  {
+    "date": "2026-12-27",
+    "versions": {
+      "normal-form": "0.7.18",
+      "canonaut": "1.4.0"
+    },
+    "python": "3.14.6",
+    "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "files": [
+      {
+        "n": 1,
+        "entries": 1,
+        "seconds": 0.002515859000027376,
+        "bytes": 69,
+        "gzip_bytes": 87
+      },
+      {
+        "n": 2,
+        "entries": 3,
+        "seconds": 0.0006569770000055541,
+        "bytes": 242,
+        "gzip_bytes": 120
+      },
+      {
+        "n": 3,
+        "entries": 39,
+        "seconds": 0.002424146999999266,
+        "bytes": 3954,
+        "gzip_bytes": 439
+      },
+      {
+        "n": 4,
+        "entries": 42220,
+        "seconds": 2.533121893999976,
+        "bytes": 6673182,
+        "gzip_bytes": 254207
+      }
+    ],
+    "estimate": {
+      "n": 5,
+      "entries": 10482856691540.0,
+      "entries_low": 8735546214847.176,
+      "entries_high": 14680390277294.562,
+      "clauses": 18.88058967637289,
+      "bytes": 3131279040484923.0,
+      "gzip_bytes": 119282382983792.56,
+      "database_bytes": 5606674768746619.0,
+      "grown": 10649136532573.445,
+      "search_seconds": 1548105036.4805875,
+      "rewrite_seconds": 550225459.6180612,
+      "memory_bytes": 8297480,
+      "disk_bytes": 395845031658373.2
+    }
   }
 ]

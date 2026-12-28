@@ -1,6 +1,6 @@
 [project]
 name = "unsat-catalog"
-version = "0.2.7"
+version = "0.3.0"
 description = "A catalog of small minimally unsatisfiable CNFs, one per isomorphism class"
 authors = [{ name = "Vaibhav Karve", email = "vkarve@protonmail.com" }]
 readme = "README.md"
@@ -16,7 +16,7 @@ Repository = "https://github.com/vaibhavkarve/unsat-catalog"
 # docs need multihypergraph.
 dev = [
   "multihypergraph>=0.2.4,<0.3",
-  "normal-form[isomorphism,plot]>=0.7.12,<1",
+  "normal-form[isomorphism,plot]>=0.7.18,<1",
   # normal-form depends on PySAT too. The tests use its MiniSat solver directly.
   "python-sat>=1.8.dev0,<2",
   "hypothesis>=6.100,<7",

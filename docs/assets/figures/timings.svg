@@ -1,18 +1,18 @@
-<svg viewBox="0 0 400 164" role="img" aria-label="Bar chart, on a log scale, of the time to generate each file: n = 1: 0.006 s, n = 2: 0.001 s, n = 3: 0.014 s, n = 4: 27 s, n = 5: about 3,900 years." xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 400 164" role="img" aria-label="Bar chart, on a log scale, of the time to generate each file: n = 1: 0.003 s, n = 2: 0.001 s, n = 3: 0.002 s, n = 4: 3 s, n = 5: about 66 years." xmlns="http://www.w3.org/2000/svg">
 <text x="1" y="17" text-anchor="start" class="small muted">Time to generate, on a log scale (last is an estimate)</text>
 <text x="78" y="44" text-anchor="end" class="small">n = 1</text>
-<rect x="86" y="30" width="12.1423" height="18" rx="2" class="blue"/>
-<text x="104.142" y="44" text-anchor="start" class="small">0.006 s</text>
+<rect x="86" y="30" width="12.4149" height="18" rx="2" class="blue"/>
+<text x="104.415" y="44" text-anchor="start" class="small">0.003 s</text>
 <text x="78" y="70" text-anchor="end" class="small">n = 2</text>
-<rect x="86" y="56" width="3.77503" height="18" rx="2" class="blue"/>
-<text x="95.775" y="70" text-anchor="start" class="small">0.001 s</text>
+<rect x="86" y="56" width="4.21733" height="18" rx="2" class="blue"/>
+<text x="96.2173" y="70" text-anchor="start" class="small">0.001 s</text>
 <text x="78" y="96" text-anchor="end" class="small">n = 3</text>
-<rect x="86" y="82" width="17.012" height="18" rx="2" class="blue"/>
-<text x="109.012" y="96" text-anchor="start" class="small">0.014 s</text>
+<rect x="86" y="82" width="12.1882" height="18" rx="2" class="blue"/>
+<text x="104.188" y="96" text-anchor="start" class="small">0.002 s</text>
 <text x="78" y="122" text-anchor="end" class="small">n = 4</text>
-<rect x="86" y="108" width="58.5305" height="18" rx="2" class="blue"/>
-<text x="150.53" y="122" text-anchor="start" class="small">27 s</text>
+<rect x="86" y="108" width="54.6299" height="18" rx="2" class="blue"/>
+<text x="146.63" y="122" text-anchor="start" class="small">3 s</text>
 <text x="78" y="148" text-anchor="end" class="small">n = 5</text>
 <rect x="86" y="134" width="180" height="18" rx="2" class="blue"/>
-<text x="272" y="148" text-anchor="start" class="small">about 3,900 years</text>
+<text x="272" y="148" text-anchor="start" class="small">about 66 years</text>
 </svg>

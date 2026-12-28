@@ -8,7 +8,7 @@
 <!-- --8<-- [start:docs] -->
 <p>
   <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/data-0.0.2-e8702a" alt="Data version 0.0.2"></a>
-  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/code-0.2.7-2a9d8f" alt="Code version 0.2.7"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/code-0.3.0-2a9d8f" alt="Code version 0.3.0"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3a7bd5" alt="Python 3.11 and newer">
   <a href="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml"><img src="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
   <a href="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/coverage-100%25-2a9d8f" alt="Test coverage: 100%"></a>
@@ -41,11 +41,9 @@ Brought to you by [Vaibhav Karve](https://vaibhavkarve.github.io) and
 [Anil N. Hirani](https://faculty.math.illinois.edu/~hirani/), Department of Mathematics,
 University of Illinois at Urbana-Champaign.
 
-The CNFs are computed using [normal-form](https://vaibhavkarve.github.io/normal-form/) and
-[canonaut](https://github.com/um-univie/canonaut). canonaut, by Manuel Uhlir and Christoph
-Flamm, is a Rust implementation of the [nauty](https://pallini.di.uniroma1.it/) algorithm.
-Every entry is checked with
-[MiniSat](http://minisat.se/) through [PySAT](https://pysathq.github.io/). The code and the
+The CNFs are computed using [normal-form](https://vaibhavkarve.github.io/normal-form/). Every
+entry is checked with [MiniSat](http://minisat.se/) through
+[PySAT](https://pysathq.github.io/). The code and the
 documentation were written with AI, under the authors' direction.
 
 Each CNF has an id, such as `mu-2-3-1`: it has 2 variables and 3 clauses, and is number 1

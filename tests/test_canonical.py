@@ -4,13 +4,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from unsat_catalog.canonical import (
-    Canonical,
-    Clauses,
-    canonical_form,
-    canonicalize,
-    renumber,
-)
+from unsat_catalog.canonical import Clauses, canonical_form, renumber
 
 literals: st.SearchStrategy[int] = st.integers(1, 4).flatmap(
     lambda var: st.sampled_from([var, -var])
@@ -40,9 +34,7 @@ def images(clauses: Clauses) -> list[Clauses]:
 def test_the_canonical_form_is_the_first_of_the_class(cnf: list[list[int]]) -> None:
     numbered: Clauses = renumber(cnf)
     every: list[Clauses] = images(numbered)
-    result: Canonical = canonicalize(cnf)
-    assert result.clauses == min(every)
-    assert result.automorphisms == every.count(numbered)
+    assert canonical_form(cnf) == min(every)
 
 
 @given(cnfs, st.permutations([3, 5, 8, 13]), st.tuples(*[st.sampled_from([1, -1])] * 4))
@@ -62,9 +54,9 @@ def test_repeats_are_dropped() -> None:
 @pytest.mark.parametrize("cnf", [[[0]], [[]], [[1, -1]]])
 def test_bad_clauses_are_refused(cnf: list[list[int]]) -> None:
     with pytest.raises(ValueError, match="nonempty"):
-        canonicalize(cnf)
+        canonical_form(cnf)
 
 
 def test_too_many_variables_are_refused() -> None:
     with pytest.raises(ValueError, match="At most 5"):
-        canonicalize([[1, 2, 3, 4, 5, 6]])
+        canonical_form([[1, 2, 3, 4, 5, 6]])

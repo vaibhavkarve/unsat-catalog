@@ -21,7 +21,7 @@ apart the entries of that size.
 | `automorphisms` | integer | How many ways of renaming and flipping variables give back the same CNF. Changing nothing counts as one |
 
 The clauses are written in a fixed order. See
-[how the first CNF of a class is picked](computation.md#2-pick-the-first-of-each-class).
+[how the first CNF of a class is picked](computation.md#1-pick-one-cnf-from-each-class).
 Entries with the same `n` and `m` are sorted in the same way, and numbered 1, 2, 3 and so on.
 That number is the last part of the `id`.
 

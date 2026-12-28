@@ -9,22 +9,22 @@ import gzip
 import json
 import math
 import platform
+import random
 import tempfile
 import time
 import tracemalloc
-from collections.abc import Callable, Iterator, Mapping, Sequence
+from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 import estimate
 from generate import lines
-from normal_form import isomorphism
-from normal_form.cnf import Clause, Cnf, cnf
+from normal_form import _orderly, isomorphism
+from normal_form.cnf import Clause, Cnf, int_repr, sorted_values
 
 from unsat_catalog import bundle
-from unsat_catalog.canonical import canonicalize
 
 ROOT: Path = Path(__file__).resolve().parents[1]
 RESULTS: Path = ROOT / "benchmarks" / "results.json"
@@ -83,42 +83,121 @@ def _timed(function: Callable[[], object]) -> float:
     return time.perf_counter() - start
 
 
-def search_cost(n: int, found: estimate.Irredundant) -> float:
-    """The mean time that the search spends on one CNF that it grows.
+class Search(NamedTuple):
+    """An estimate of normal-form's search for minimally unsatisfiable CNFs.
 
-    normal-form's search adds clauses to a CNF, and puts each result in canonical form.
-    This times both, on CNFs sampled from each number of clauses.
+    Attributes:
+        nodes: how many CNFs the search extends.
+        seconds: how long extending them takes, on one core.
+        entries: how many minimally unsatisfiable CNFs it finds.
+        examples: a few of the CNFs found, each as likely as its share of them.
     """
-    falsified: dict[Any, int] = {
-        next(iter(cnf([list(c.literals)]))): c.false_under for c in estimate.candidates(n)
-    }
-    every: int = (1 << (1 << n)) - 1
-    total: float = 0.0
-    for count, examples in found.levels:
-        seconds: float = 0.0
-        for clauses in examples:
+
+    nodes: float
+    seconds: float
+    entries: float
+    examples: list[Cnf]
+
+
+def sample_search(n: int, size: int, seed: int, kept: int = 40) -> Search:
+    """Estimate the search for ``n`` variables by running part of it.
+
+    The search is a tree. It starts with no clauses, and each step extends a CNF by one
+    clause. At each level of the tree, only a random sample of the CNFs is kept, and each
+    kept CNF stands for the ones that were dropped (Rubinstein's *stochastic
+    enumeration*). The steps are normal-form's own. With a sample at least as large as
+    every level, the counts are exact.
+
+    Args:
+        n: the number of variables.
+        size: the most CNFs to keep at each level.
+        seed: for the random numbers.
+        kept: how many of the CNFs found to return.
+    """
+    rng: random.Random = random.Random(seed)
+    # These private functions are the very steps of the search.
+    clauses: list[Clause]
+    tables: _orderly.Tables
+    clauses, tables = search_tables(n)
+    level: list[_orderly.Node] = [_orderly.root(tables)]
+    weight: float = 1.0
+    nodes: float = 0.0
+    seconds: float = 0.0
+    entries: float = 0.0
+    examples: list[tuple[int, ...]] = []
+    while level:
+        nodes += weight * len(level)
+        grown: list[_orderly.Node] = []
+        listed: list[tuple[int, ...]] = []
+        children: int = 0
+        for parent in level:
             start: float = time.perf_counter()
-            # The private function is the very step of the search.
-            grown: list[Cnf] = list(
-                isomorphism._unsat_extensions(
-                    cnf([list(c) for c in clauses]), falsified=falsified, full=every
-                )
-            )
-            for child in grown:
-                isomorphism.canonical_form(child)
-            seconds += time.perf_counter() - start
-        total += count * seconds / len(examples)
-    return total / sum(count for count, _ in found.levels)
+            extended: list[_orderly.Child] = list(_orderly._unsat_children(tables, parent))
+            seconds += weight * (time.perf_counter() - start)
+            chosen: tuple[int, ...]
+            is_found: bool
+            child: _orderly.Node | None
+            for chosen, is_found, child in extended:
+                if is_found:
+                    listed.append(chosen)
+                if child is not None:
+                    # A child is large, so sample them as they come (reservoir sampling).
+                    children += 1
+                    if len(grown) < size:
+                        grown.append(child)
+                    elif (place := rng.randrange(children)) < size:
+                        grown[place] = child
+        if listed:
+            entries += weight * len(listed)
+            # Each example is replaced as often as this level's share of the entries.
+            share: float = weight * len(listed) / entries
+            examples = [
+                rng.choice(listed) if not examples or rng.random() < share else examples[i]
+                for i in range(kept)
+            ]
+        weight *= max(children / size, 1.0)
+        level = grown
+    return Search(
+        nodes, seconds, entries, [Cnf(map(clauses.__getitem__, c)) for c in examples]
+    )
 
 
-def bytes_in_memory(found: estimate.Irredundant) -> float:
-    """The memory that one CNF of the largest level takes in the search."""
-    examples: list[tuple[tuple[int, ...], ...]] = max(found.levels, key=lambda lv: lv[0])[1]
+def search_tables(n: int) -> tuple[list[Clause], _orderly.Tables]:
+    """The clauses and tables of the search on ``n`` variables, as the generator uses them.
+
+    The clauses are numbered in sorted order, so that the search keeps the first CNF of
+    each class.
+    """
+    every: list[Any] = sorted(
+        isomorphism._candidates(n, None, None), key=lambda item: sorted_values(item.clause)
+    )
+    clauses: list[Clause] = [item.clause for item in every]
+    tables: _orderly.Tables = _orderly.build_tables(
+        n, clauses, [item.falsified for item in every], None, minimally_unsat=True
+    )
+    return clauses, tables
+
+
+def table_bytes(n: int) -> int:
+    """The memory that the search's tables take on ``n`` variables."""
     tracemalloc.start()
-    kept: list[Cnf] = [cnf([list(c) for c in clauses]) for clauses in examples]
+    kept: tuple[list[Clause], _orderly.Tables] = search_tables(n)
     size: int = tracemalloc.get_traced_memory()[0]
     tracemalloc.stop()
-    return size / len(kept)
+    del kept
+    return size
+
+
+def write_entries(examples: list[Cnf], n: int) -> None:
+    """Do what the generator does with each CNF that the search finds."""
+    clauses: list[Clause]
+    tables: _orderly.Tables
+    clauses, tables = search_tables(n)
+    number: dict[Clause, int] = {clause: i for i, clause in enumerate(clauses)}
+    for example in examples:
+        chosen: list[int] = sorted(map(number.__getitem__, example))
+        first: Cnf = Cnf(map(clauses.__getitem__, chosen))
+        json.dumps({"clauses": int_repr(first), "n": _orderly.symmetry_count(tables, chosen)})
 
 
 def entry_bytes(n: int, found: estimate.Unsat, count: float) -> float:
@@ -131,36 +210,16 @@ def entry_bytes(n: int, found: estimate.Unsat, count: float) -> float:
     return len(around) + found.characters
 
 
-def parents(n: int) -> int:
-    """How many CNFs normal-form's search grows on ``n`` variables."""
-    grown: list[int] = [0]
-    step: Callable[..., Any] = isomorphism._unsat_extensions
-
-    def counting(
-        cnf_instance: Cnf, falsified: Mapping[Clause, int], full: int
-    ) -> Iterator[Cnf]:
-        grown[0] += 1
-        return step(cnf_instance, falsified, full)
-
-    isomorphism._unsat_extensions = counting  # ty: ignore[invalid-assignment]
-    try:
-        list(isomorphism.enumerate_cnfs(n, minimally_unsat=True, progress=False))
-    finally:
-        isomorphism._unsat_extensions = step
-    return grown[0]
-
-
 def project(
     base: int, target: int, files: list[dict[str, Any]], samples: int, seeds: int
 ) -> dict[str, Any]:
     """Estimate the size and time of the file for ``target`` variables.
 
-    The time of the search for ``base`` variables is measured. It is scaled by how many
-    more CNFs the search would grow for ``target`` variables, and by how much longer each
-    one takes.
+    The sizes assume the ratios that `time_files` measured for ``base`` variables. The
+    search and the rewriting of its CNFs are timed on random samples of the search.
 
     Args:
-        base: the number of variables to calibrate on.
+        base: the number of variables to take the ratios from.
         target: the number of variables to estimate.
         files: the measurements of `time_files`, with ``base`` variables among them.
         samples: the size of each random sample of minimally unsatisfiable CNFs.
@@ -179,20 +238,18 @@ def project(
         sum(f.characters for f in found) / seeds,
     )
     line: float = entry_bytes(target, mean, count)
-    size: int = max(samples // 25, 10)
-    low: estimate.Irredundant = estimate.irredundant(base, size, 0)
-    high: estimate.Irredundant = estimate.irredundant(target, size, 0)
-    totals: list[float] = [
-        sum(c for c, _ in found_.levels) / (2**n * math.factorial(n))
-        for n, found_ in ((base, low), (target, high))
+    searches: list[Search] = [
+        sample_search(target, max(samples // 25, 10), seed) for seed in range(seeds)
     ]
-    grown: float = parents(base) * totals[1] / totals[0]
-    cost: float = search_cost(target, high) / search_cost(base, low)
-    one: float = _timed(
-        lambda: [canonicalize(clauses) for _, ex in high.levels[-5:] for clauses in ex]
-    ) / sum(len(ex) for _, ex in high.levels[-5:])
-    search_seconds: float = measured["seconds"] * totals[1] / totals[0] * cost
-    largest: float = max(c for c, _ in high.levels) / sum(c for c, _ in high.levels)
+    examples: list[Cnf] = [example for search in searches for example in search.examples]
+    # Time to write the entries, without the time to build the tables.
+    setup: float = _timed(lambda: write_entries([], target))
+    one: float = max(_timed(lambda: write_entries(examples, target)) - setup, 0.0) / len(
+        examples
+    )
+    # Samples of the search are uneven, so take what it costs for each entry that it
+    # finds, and multiply by the better estimate of the number of entries.
+    per_entry: float = count / sum(search.entries for search in searches)
     return {
         "n": target,
         "entries": count,
@@ -202,10 +259,12 @@ def project(
         "bytes": count * line,
         "gzip_bytes": count * line * measured["gzip_bytes"] / measured["bytes"],
         "database_bytes": count * line * database_ratio(base),
-        "grown": grown,
-        "search_seconds": search_seconds,
+        "grown": per_entry * sum(search.nodes for search in searches),
+        "search_seconds": per_entry * sum(search.seconds for search in searches),
         "rewrite_seconds": count * one,
-        "memory_bytes": grown * largest * bytes_in_memory(high),
+        "memory_bytes": table_bytes(target),
+        # The search writes each CNF to disk, with 2 bytes for each clause.
+        "disk_bytes": count * 2 * mean.clauses,
     }
 
 
@@ -267,11 +326,11 @@ def tables(runs: list[dict[str, Any]]) -> str:
         f"| Size | {amount(target['bytes'])} |",
         f"| Compressed | {amount(target['gzip_bytes'])} |",
         f"| SQLite database | {amount(target['database_bytes'])} |",
-        f"| CNFs that the search grows | {scientific(target['grown'])} |",
+        f"| CNFs that the search extends | {scientific(target['grown'])} |",
         f"| Time to search, on one core | {duration(target['search_seconds'])} |",
-        f"| Time to rewrite the entries, on one core | "
-        f"{duration(target['rewrite_seconds'])} |",
+        f"| Time to write the entries, on one core | {duration(target['rewrite_seconds'])} |",
         f"| Memory for the search | {amount(target['memory_bytes'])} |",
+        f"| Temporary disk space for the search | {amount(target['disk_bytes'])} |",
         "",
         "## All runs",
         "",

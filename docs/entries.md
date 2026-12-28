@@ -3,7 +3,7 @@
 These are all 43 entries with at most 3 variables. A number such as 2 stands for a variable,
 $\neg 2$ for its negation, $\vee$ for "or" and $\wedge$ for "and". Each CNF is
 unsatisfiable, and every one of its clauses is needed. The last column counts the
-[automorphisms](computation.md#2-pick-the-first-of-each-class) of the entry.
+[automorphisms](computation.md#1-pick-one-cnf-from-each-class) of the entry.
 
 --8<-- "docs/assets/entries.md"
 
