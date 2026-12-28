@@ -29,9 +29,11 @@ jobs:
           tag="data-v$(cat data/VERSION)"
           if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
           uv run --locked python -m unsat_catalog.bundle data dist
-          gh release create "$tag" dist/unsat-catalog.db.gz --target "$GITHUB_SHA" \
-            --title "Data $(cat data/VERSION)" \
-            --notes "The catalog as a gzipped SQLite database."
+          # Takes about 6 minutes, and fails if the checksum in data/ differs.
+          uv run --locked python scripts/generate.py --listed dist
+          gh release create "$tag" dist/unsat-catalog.db.gz dist/n5-max3lit.jsonl.gz \
+            --target "$GITHUB_SHA" --title "Data $(cat data/VERSION)" \
+            --notes "unsat-catalog.db.gz: every entry with up to 4 variables, as a SQLite database. n5-max3lit.jsonl.gz: the entries with 5 variables and clauses of at most 3 literals."
       - name: Release the code
         env:
           GH_TOKEN: ${{ github.token }}

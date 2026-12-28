@@ -73,7 +73,8 @@ variables 1 and 2.
 
 ## What it does not cover
 
-The catalog stops at 4 variables. It also leaves out unsatisfiable CNFs that are not
+The catalog has every entry up to 4 variables. With 5 variables, it lists only the entries
+[with at most 3 literals in each clause](data.md#five-variables). It also leaves out unsatisfiable CNFs that are not
 minimal, which means that some clause can be removed and the rest is still unsatisfiable.
 Such a CNF contains a minimally unsatisfiable one. If that one has at most 4 variables, you
 can find it in the catalog.

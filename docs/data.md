@@ -39,12 +39,43 @@ the original copy of the data. The database is built from it.
 Each file has every entry with its number of variables.
 [Every entry up to 3 variables](entries.md) lists the smaller files.
 
-Data 0.0.2 was generated on 2026-12-26 with normal-form 0.7.13 and canonaut
+Data 0.0.3 was generated on 2026-12-28 with normal-form 0.7.18 and canonaut
 1.4.0. `versions.json` records all three.
 
 ```json
 {"id":"mu-2-3-1","n":2,"m":3,"clauses":[[-2],[-1],[1,2]],"automorphisms":2}
 ```
+
+## Five variables
+
+A full list for 5 variables would have about 10 trillion entries and take about 3 PB. So for
+5 variables, the catalog lists only the CNFs in which every clause has at most 3 literals.
+This is the case known as 3-SAT. It is the smallest clause size for which SAT is NP-complete.
+There are 5,669,260 such CNFs.
+
+A minimally unsatisfiable CNF with a longer clause, such as $(a \lor b \lor c \lor d)$, is
+not in this list.
+
+The file is `n5-max3lit.jsonl.gz`, about 36 MB, or 1 GB when unpacked. It is too large to
+keep in the repository, so it is attached to each
+[data release](https://github.com/vaibhavkarve/unsat-catalog/releases) from 0.0.3 on. The
+SQLite database and the Python package don't include these entries.
+
+```shell
+curl -LO https://github.com/vaibhavkarve/unsat-catalog/releases/download/data-v0.0.3/n5-max3lit.jsonl.gz
+gunzip -c n5-max3lit.jsonl.gz | head -n 3
+```
+
+The file [`data/n5-max3lit.sha256`](https://github.com/vaibhavkarve/unsat-catalog/blob/main/data/n5-max3lit.sha256)
+has the checksum of the unpacked file. To check your download:
+
+```shell
+gunzip -k n5-max3lit.jsonl.gz
+sha256sum -c n5-max3lit.sha256
+```
+
+The entries have the same fields as the others. Each `id` ends in `max3lit`, as in
+`mu-5-6-1-max3lit`. The number before it counts only the listed CNFs of that size.
 
 ## SQLite database
 

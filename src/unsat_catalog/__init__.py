@@ -27,7 +27,7 @@ from unsat_catalog.canonical import Clauses, canonical_form, renumber
 
 __all__: list[str] = ["DATA_VERSION", "Catalog", "Entry", "canonical_form"]
 
-DATA_VERSION: str = "0.0.2"
+DATA_VERSION: str = "0.0.3"
 """The version of the data that `Catalog.download` fetches unless told otherwise."""
 RELEASES: str = "https://github.com/vaibhavkarve/unsat-catalog/releases/download"
 _COLUMNS: str = "id, n, m, clauses, automorphisms"

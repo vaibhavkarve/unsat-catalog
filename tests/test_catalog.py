@@ -62,7 +62,7 @@ def test_find_nothing(catalog: Catalog, cnf: list[list[int]]) -> None:
 def test_versions(catalog: Catalog) -> None:
     built: dict[str, str] = json.loads((DATA / "versions.json").read_text())
     del built["generated"]
-    assert catalog.versions == {**built, "data": DATA_VERSION, "code": "0.3.0"}
+    assert catalog.versions == {**built, "data": DATA_VERSION, "code": "0.3.1"}
 
 
 def test_a_download_is_kept(
