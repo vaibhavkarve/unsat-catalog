@@ -624,15 +624,26 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-enumerate-the-classes" class="md-nav__link">
+  <a href="#1-pick-one-cnf-from-each-class" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Enumerate the classes
+        1. Pick one CNF from each class
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1. Enumerate the classes">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-list-the-first-cnf-of-each-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. List the first CNF of each class
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. List the first CNF of each class">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -647,21 +658,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#rule-2-every-new-clause-must-make-progress" class="md-nav__link">
+  <a href="#rule-2-every-assignment-must-be-falsified-in-the-end" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Rule 2: every new clause must make progress
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#telling-classes-apart" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Telling classes apart
+        Rule 2: every assignment must be falsified in the end
       
     </span>
   </a>
@@ -670,17 +670,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-pick-the-first-of-each-class" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Pick the first of each class
-      
-    </span>
-  </a>
   
 </li>
       
@@ -900,15 +889,26 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-enumerate-the-classes" class="md-nav__link">
+  <a href="#1-pick-one-cnf-from-each-class" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Enumerate the classes
+        1. Pick one CNF from each class
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1. Enumerate the classes">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-list-the-first-cnf-of-each-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. List the first CNF of each class
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. List the first CNF of each class">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -923,21 +923,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#rule-2-every-new-clause-must-make-progress" class="md-nav__link">
+  <a href="#rule-2-every-assignment-must-be-falsified-in-the-end" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Rule 2: every new clause must make progress
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#telling-classes-apart" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Telling classes apart
+        Rule 2: every assignment must be falsified in the end
       
     </span>
   </a>
@@ -946,17 +935,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-pick-the-first-of-each-class" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Pick the first of each class
-      
-    </span>
-  </a>
   
 </li>
       
@@ -1015,97 +993,24 @@
 
 <h1 id="how-the-data-is-computed">How the data is computed</h1>
 <figure class="fig">
-<svg viewBox="0 0 400 462" role="img" aria-label="normal-form lists one CNF from each class. Each is rewritten as the first of its class and saved as JSON Lines. Tests check every entry. A release packs the files into a SQLite database, which the Python package reads." xmlns="http://www.w3.org/2000/svg">
-<rect x="50" y="1" width="300" height="54" rx="6" class="node"/><text x="200" y="23" text-anchor="middle" class="bold ">Enumerate the classes</text><text x="200" y="44" text-anchor="middle" class="small muted">normal-form and canonaut (nauty)</text>
+<svg viewBox="0 0 400 381" role="img" aria-label="normal-form lists the first CNF of each class, which is saved as JSON Lines. Tests check every entry. A release packs the files into a SQLite database, which the Python package reads." xmlns="http://www.w3.org/2000/svg">
+<rect x="50" y="1" width="300" height="54" rx="6" class="node"/><text x="200" y="23" text-anchor="middle" class="bold ">List the first CNF of each class</text><text x="200" y="44" text-anchor="middle" class="small muted">normal-form</text>
 <path d="M200 55 L200 73" class="edge"/><path d="M200 80 L203.7 71.8 L196.3 71.8 Z" class="head"/>
-<rect x="50" y="82" width="300" height="54" rx="6" class="node"/><text x="200" y="104" text-anchor="middle" class="bold ">Pick the first of each class</text><text x="200" y="125" text-anchor="middle" class="small muted">Python's standard library</text>
+<rect x="50" y="82" width="300" height="54" rx="6" class="blue"/><text x="200" y="104" text-anchor="middle" class="bold on">data/n1.jsonl … n4.jsonl</text><text x="200" y="125" text-anchor="middle" class="small on">one entry per line, kept in git</text>
 <path d="M200 136 L200 154" class="edge"/><path d="M200 161 L203.7 152.8 L196.3 152.8 Z" class="head"/>
-<rect x="50" y="163" width="300" height="54" rx="6" class="blue"/><text x="200" y="185" text-anchor="middle" class="bold on">data/n1.jsonl … n4.jsonl</text><text x="200" y="206" text-anchor="middle" class="small on">one entry per line, kept in git</text>
+<rect x="50" y="163" width="300" height="54" rx="6" class="node"/><text x="200" y="185" text-anchor="middle" class="bold ">Check every entry</text><text x="200" y="206" text-anchor="middle" class="small muted">PySAT's MiniSat, and published counts</text>
 <path d="M200 217 L200 235" class="edge"/><path d="M200 242 L203.7 233.8 L196.3 233.8 Z" class="head"/>
-<rect x="50" y="244" width="300" height="54" rx="6" class="node"/><text x="200" y="266" text-anchor="middle" class="bold ">Check every entry</text><text x="200" y="287" text-anchor="middle" class="small muted">PySAT's MiniSat, and published counts</text>
+<rect x="50" y="244" width="300" height="54" rx="6" class="node"/><text x="200" y="266" text-anchor="middle" class="bold ">Release the data</text><text x="200" y="287" text-anchor="middle" class="small muted">unsat-catalog.db.gz (SQLite)</text>
 <path d="M200 298 L200 316" class="edge"/><path d="M200 323 L203.7 314.8 L196.3 314.8 Z" class="head"/>
-<rect x="50" y="325" width="300" height="54" rx="6" class="node"/><text x="200" y="347" text-anchor="middle" class="bold ">Release the data</text><text x="200" y="368" text-anchor="middle" class="small muted">unsat-catalog.db.gz (SQLite)</text>
-<path d="M200 379 L200 397" class="edge"/><path d="M200 404 L203.7 395.8 L196.3 395.8 Z" class="head"/>
-<rect x="50" y="406" width="300" height="54" rx="6" class="node"/><text x="200" y="428" text-anchor="middle" class="bold ">Query it</text><text x="200" y="449" text-anchor="middle" class="small muted">Python package, sqlite3, any language</text>
+<rect x="50" y="325" width="300" height="54" rx="6" class="node"/><text x="200" y="347" text-anchor="middle" class="bold ">Query it</text><text x="200" y="368" text-anchor="middle" class="small muted">Python package, sqlite3, any language</text>
 </svg>
 
 <figcaption><strong>Figure 1. From enumeration to a query.</strong></figcaption>
 </figure>
 
-<h2 id="1-enumerate-the-classes">1. Enumerate the classes</h2>
-<p><a href="https://vaibhavkarve.github.io/normal-form/">normal-form</a> lists one CNF from each class with
-<code>enumerate_cnfs(n, minimally_unsat=True)</code>. It starts with no clauses and adds one clause at a
-time. At every step it keeps only one CNF from each class.</p>
-<p>Trying every clause at every step would take too long, so two rules skip most of them.</p>
-<h3 id="rule-1-every-clause-must-stay-needed">Rule 1: every clause must stay needed</h3>
-<p>In a minimally unsatisfiable CNF, every clause is needed. This means that for each clause,
-some assignment makes that clause false and all the other clauses true. We call such an
-assignment the clause's <em>own assignment</em>.</p>
-<p>For example, take the CNF with the single clause <span class="arithmatex">\((1 \vee 2)\)</span>. The assignment with 1 false
-and 2 false is the clause's own assignment. Now add the clause <span class="arithmatex">\((1)\)</span>. The same assignment
-makes <span class="arithmatex">\((1)\)</span> false too, so the assignment no longer belongs to <span class="arithmatex">\((1 \vee 2)\)</span> alone. Every
-other assignment makes <span class="arithmatex">\((1 \vee 2)\)</span> true. So <span class="arithmatex">\((1 \vee 2)\)</span> has no own assignment left.</p>
-<p>Adding further clauses can't help: the two clauses <span class="arithmatex">\((1)\)</span> and <span class="arithmatex">\((1 \vee 2)\)</span> will still be false
-together. So whenever a clause has no own assignment, the search throws the CNF away.</p>
-<h3 id="rule-2-every-new-clause-must-make-progress">Rule 2: every new clause must make progress</h3>
-<p>The goal is a CNF that no assignment satisfies. If some assignment still satisfies the CNF,
-then a later clause must make that assignment false. So the search picks one satisfying
-assignment, and adds only clauses that are false under that assignment.</p>
-<p>For example, take <span class="arithmatex">\((\neg 1) \wedge (\neg 2)\)</span>. The only satisfying assignment has 1 false
-and 2 false. Three clauses are false under this assignment: <span class="arithmatex">\((1)\)</span>, <span class="arithmatex">\((2)\)</span> and <span class="arithmatex">\((1 \vee 2)\)</span>.
-The search tries only these three.</p>
-<ul>
-<li>If the search adds <span class="arithmatex">\((1)\)</span>, then <span class="arithmatex">\((\neg 2)\)</span> is left with no own assignment. Rule 1 throws
-  this CNF away.</li>
-<li>If the search adds <span class="arithmatex">\((2)\)</span>, then <span class="arithmatex">\((\neg 1)\)</span> is left with no own assignment. Rule 1 throws
-  this CNF away too.</li>
-<li>If the search adds <span class="arithmatex">\((1 \vee 2)\)</span>, then no assignment satisfies the CNF, and every clause
-  still has its own assignment.</li>
-</ul>
-<p>The last CNF is therefore minimally unsatisfiable. It is the entry <code>mu-2-3-1</code>:</p>
-<table>
-<thead>
-<tr>
-<th>Value of 1</th>
-<th>Value of 2</th>
-<th>False clauses in <span class="arithmatex">\((\neg 1) \wedge (\neg 2) \wedge (1 \vee 2)\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>false</td>
-<td>false</td>
-<td><span class="arithmatex">\((1 \vee 2)\)</span> only</td>
-</tr>
-<tr>
-<td>true</td>
-<td>false</td>
-<td><span class="arithmatex">\((\neg 1)\)</span> only</td>
-</tr>
-<tr>
-<td>false</td>
-<td>true</td>
-<td><span class="arithmatex">\((\neg 2)\)</span> only</td>
-</tr>
-<tr>
-<td>true</td>
-<td>true</td>
-<td><span class="arithmatex">\((\neg 1)\)</span> and <span class="arithmatex">\((\neg 2)\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>Each of the first three rows is the own assignment of one clause.</p>
-<h3 id="telling-classes-apart">Telling classes apart</h3>
+<h2 id="1-pick-one-cnf-from-each-class">1. Pick one CNF from each class</h2>
 <p>Two CNFs are in the same class if renaming and flipping variables turns one into the other.
-To find this out, each CNF is drawn as a graph with colored vertices.
-<a href="https://github.com/um-univie/canonaut">canonaut</a> then redraws the graph in a standard way,
-so that CNFs of the same class give the same graph. canonaut, by Manuel Uhlir and Christoph
-Flamm, is a Rust implementation of the <a href="https://pallini.di.uniroma1.it/">nauty</a> algorithm. See normal-form's page on
-<a href="https://vaibhavkarve.github.io/normal-form/isomorphism/">isomorphism</a>.</p>
-<p>Enumeration needs no SAT solver.</p>
-<h2 id="2-pick-the-first-of-each-class">2. Pick the first of each class</h2>
-<p>Which CNF of a class nauty picks depends on the version of nauty. That choice is also hard
-to work out by hand. So the catalog stores a CNF that anyone can find, using these steps:</p>
+The catalog stores one CNF of each class: a CNF that anyone can find, using these steps.</p>
 <ol>
 <li>Sort the integers of each clause, so that <code>[2, -1]</code> becomes <code>[-1, 2]</code>.</li>
 <li>Sort the clauses as lists. So <code>[-2]</code> comes before <code>[-2, 1]</code>, which comes before <code>[-1]</code>.</li>
@@ -1138,6 +1043,34 @@ to work out by hand. So the catalog stores a CNF that anyone can find, using the
 </code></pre></div>
 <p>An <em>automorphism</em> is a renaming and flipping that leaves a CNF unchanged. To count them,
 count how many of the renamings and flippings above give the first CNF.</p>
+<h2 id="2-list-the-first-cnf-of-each-class">2. List the first CNF of each class</h2>
+<p><a href="https://vaibhavkarve.github.io/normal-form/">normal-form</a> lists these CNFs with
+<code>enumerate_first_forms(n, minimally_unsat=True)</code>, together with their numbers of
+automorphisms. It starts with no clauses and adds one clause at a time, each later in sorted
+order than the one before. It keeps a CNF only if no renaming and flipping gives a CNF that
+comes earlier. So every CNF that it keeps is the first of its class, and each class is found
+once.</p>
+<p>Trying every set of clauses would take too long, so two rules skip most of them.</p>
+<h3 id="rule-1-every-clause-must-stay-needed">Rule 1: every clause must stay needed</h3>
+<p>In a minimally unsatisfiable CNF, every clause is needed. This means that for each clause,
+some assignment makes that clause false and all the other clauses true. We call such an
+assignment the clause's <em>own assignment</em>.</p>
+<p>For example, take the CNF with the single clause <span class="arithmatex">\((1 \vee 2)\)</span>. The assignment with 1 false
+and 2 false is the clause's own assignment. Now add the clause <span class="arithmatex">\((1)\)</span>. The same assignment
+makes <span class="arithmatex">\((1)\)</span> false too, so the assignment no longer belongs to <span class="arithmatex">\((1 \vee 2)\)</span> alone. Every
+other assignment makes <span class="arithmatex">\((1 \vee 2)\)</span> true. So <span class="arithmatex">\((1 \vee 2)\)</span> has no own assignment left.</p>
+<p>Adding further clauses can't help: the two clauses <span class="arithmatex">\((1)\)</span> and <span class="arithmatex">\((1 \vee 2)\)</span> will still be false
+together. So whenever a clause has no own assignment, the search throws the CNF away.</p>
+<h3 id="rule-2-every-assignment-must-be-falsified-in-the-end">Rule 2: every assignment must be falsified in the end</h3>
+<p>The goal is a CNF that no assignment satisfies. If some assignment still satisfies the CNF,
+then a later clause must make that assignment false. So the search throws a CNF away when no
+later clause can do that.</p>
+<p>For example, take the CNF with the single clause <span class="arithmatex">\((1)\)</span>. The assignment with 1 true and 2
+true satisfies it. The clauses that come after <span class="arithmatex">\((1)\)</span> are <span class="arithmatex">\((1 \vee 2)\)</span> and <span class="arithmatex">\((2)\)</span>, and neither
+is false under that assignment. So the search throws <span class="arithmatex">\((1)\)</span> away.</p>
+<p>Enumeration needs no SAT solver.</p>
+<p>The <code>find</code> method of this package does the steps of section 1 for a single CNF, with
+Python's standard library alone.</p>
 <h2 id="3-check-the-result">3. Check the result</h2>
 <p>The tests check the data in several ways. They run on every change.</p>
 <table>
@@ -1204,7 +1137,7 @@ with published counts.</p>
 </tr>
 <tr>
 <td><a href="https://github.com/um-univie/canonaut">canonaut</a></td>
-<td>Telling classes apart</td>
+<td>Needed by normal-form's isomorphism module</td>
 <td>Uhlir and Flamm, <a href="https://doi.org/10.5281/zenodo.21904399"><em>canonaut</em></a>, Zenodo</td>
 </tr>
 <tr>
@@ -1254,7 +1187,7 @@ with published counts.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 27, 2026 02:29:53 UTC">December 27, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 00:35:03 UTC">December 28, 2026</span>
   </span>
 
     

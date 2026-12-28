@@ -939,30 +939,30 @@
 <p>How long the data takes to generate, and what one more variable would need. Run
 <code>just benchmark</code> to measure again.</p>
 <figure class="fig">
-<svg viewBox="0 0 400 164" role="img" aria-label="Bar chart, on a log scale, of the time to generate each file: n = 1: 0.006 s, n = 2: 0.001 s, n = 3: 0.014 s, n = 4: 27 s, n = 5: about 3,900 years." xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 400 164" role="img" aria-label="Bar chart, on a log scale, of the time to generate each file: n = 1: 0.003 s, n = 2: 0.001 s, n = 3: 0.002 s, n = 4: 3 s, n = 5: about 66 years." xmlns="http://www.w3.org/2000/svg">
 <text x="1" y="17" text-anchor="start" class="small muted">Time to generate, on a log scale (last is an estimate)</text>
 <text x="78" y="44" text-anchor="end" class="small">n = 1</text>
-<rect x="86" y="30" width="12.1423" height="18" rx="2" class="blue"/>
-<text x="104.142" y="44" text-anchor="start" class="small">0.006 s</text>
+<rect x="86" y="30" width="12.4149" height="18" rx="2" class="blue"/>
+<text x="104.415" y="44" text-anchor="start" class="small">0.003 s</text>
 <text x="78" y="70" text-anchor="end" class="small">n = 2</text>
-<rect x="86" y="56" width="3.77503" height="18" rx="2" class="blue"/>
-<text x="95.775" y="70" text-anchor="start" class="small">0.001 s</text>
+<rect x="86" y="56" width="4.21733" height="18" rx="2" class="blue"/>
+<text x="96.2173" y="70" text-anchor="start" class="small">0.001 s</text>
 <text x="78" y="96" text-anchor="end" class="small">n = 3</text>
-<rect x="86" y="82" width="17.012" height="18" rx="2" class="blue"/>
-<text x="109.012" y="96" text-anchor="start" class="small">0.014 s</text>
+<rect x="86" y="82" width="12.1882" height="18" rx="2" class="blue"/>
+<text x="104.188" y="96" text-anchor="start" class="small">0.002 s</text>
 <text x="78" y="122" text-anchor="end" class="small">n = 4</text>
-<rect x="86" y="108" width="58.5305" height="18" rx="2" class="blue"/>
-<text x="150.53" y="122" text-anchor="start" class="small">27 s</text>
+<rect x="86" y="108" width="54.6299" height="18" rx="2" class="blue"/>
+<text x="146.63" y="122" text-anchor="start" class="small">3 s</text>
 <text x="78" y="148" text-anchor="end" class="small">n = 5</text>
 <rect x="86" y="134" width="180" height="18" rx="2" class="blue"/>
-<text x="272" y="148" text-anchor="start" class="small">about 3,900 years</text>
+<text x="272" y="148" text-anchor="start" class="small">about 66 years</text>
 </svg>
 
 <figcaption><strong>Figure 1. Each variable costs far more than the one before.</strong></figcaption>
 </figure>
 
 <h2 id="each-file">Each file</h2>
-<p>Measured on 2026-12-27 (UTC) with normal-form 0.7.13, canonaut 1.4.0 and Python 3.14.6, on one core of an Intel(R) Xeon(R) Processor @ 2.30GHz.</p>
+<p>Measured on 2026-12-27 (UTC) with normal-form 0.7.18, canonaut 1.4.0 and Python 3.14.6, on one core of an Intel(R) Xeon(R) Processor @ 2.10GHz.</p>
 <table>
 <thead>
 <tr>
@@ -977,7 +977,7 @@
 <tr>
 <td><code>n1.jsonl</code></td>
 <td>1</td>
-<td>0.006 s</td>
+<td>0.003 s</td>
 <td>69 bytes</td>
 <td>87 bytes</td>
 </tr>
@@ -991,14 +991,14 @@
 <tr>
 <td><code>n3.jsonl</code></td>
 <td>39</td>
-<td>0.014 s</td>
+<td>0.002 s</td>
 <td>4 kB</td>
 <td>439 bytes</td>
 </tr>
 <tr>
 <td><code>n4.jsonl</code></td>
 <td>42,220</td>
-<td>27.2 s</td>
+<td>2.5 s</td>
 <td>6.7 MB</td>
 <td>254 kB</td>
 </tr>
@@ -1034,20 +1034,24 @@
 <td>5.6 PB</td>
 </tr>
 <tr>
-<td>CNFs that the search grows</td>
-<td>1.2 × 10<sup>14</sup></td>
+<td>CNFs that the search extends</td>
+<td>1.1 × 10<sup>13</sup></td>
 </tr>
 <tr>
 <td>Time to search, on one core</td>
-<td>1,900 years</td>
+<td>49 years</td>
 </tr>
 <tr>
-<td>Time to rewrite the entries, on one core</td>
-<td>2,000 years</td>
+<td>Time to write the entries, on one core</td>
+<td>17 years</td>
 </tr>
 <tr>
 <td>Memory for the search</td>
-<td>175 PB</td>
+<td>8.3 MB</td>
+</tr>
+<tr>
+<td>Temporary disk space for the search</td>
+<td>396 TB</td>
 </tr>
 </tbody>
 </table>
@@ -1065,6 +1069,15 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>2026-12-27</td>
+<td>0.7.18</td>
+<td>1.4.0</td>
+<td>0.003 s</td>
+<td>0.001 s</td>
+<td>0.002 s</td>
+<td>2.5 s</td>
+</tr>
 <tr>
 <td>2026-12-27</td>
 <td>0.7.13</td>
@@ -1194,14 +1207,18 @@ random samples.</p>
   variables, this method gives the known count to within a few percent.</li>
 <li><strong>Size.</strong> The number of entries times the mean length of an entry in the samples. The
   compressed size and the database size assume the same ratios as for 4 variables.</li>
-<li><strong>Time.</strong> The measured time for 4 variables, multiplied by how many more CNFs the search
-  would grow, and by how much longer each CNF takes. A second kind of sample estimates the
-  number of CNFs.</li>
-<li><strong>Memory.</strong> The search keeps all CNFs with the same number of clauses in memory. The
-  estimate is the size of the largest such level.</li>
+<li><strong>Search.</strong> normal-form's search is a tree, and each step extends a CNF by one clause. The
+  benchmark runs those steps on 5 variables, but keeps only a random sample of CNFs at each
+  level of the tree. This gives the work and the time for each entry that the sample finds.
+  Both are then multiplied by the number of entries.</li>
+<li><strong>Writing.</strong> The time to write a few of the sampled entries, multiplied by the number of
+  entries.</li>
+<li><strong>Memory and disk.</strong> The search holds fixed tables of all renamings in memory, and writes
+  the CNFs that it finds to temporary files. The generator then reads the files back in
+  order.</li>
 </ul>
-<p>The number of entries is known to within a factor of 2 or so. The times and the memory are
-rougher, and could be off by a factor of 10. The conclusion does not change: the current
+<p>The number of entries is known to within a factor of 2 or so, and the times are about as
+rough. The conclusion does not change: the current
 method can't generate the file for 5 variables.</p>
 
 
@@ -1223,7 +1240,7 @@ method can't generate the file for 5 variables.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 27, 2026 11:16:04 UTC">December 27, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 00:35:03 UTC">December 28, 2026</span>
   </span>
 
     

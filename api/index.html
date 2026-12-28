@@ -944,32 +944,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#unsat_catalog.canonical.Canonical" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Canonical
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#unsat_catalog.canonical.canonical_form" class="md-nav__link">
     <span class="md-ellipsis">
       
         canonical_form
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#unsat_catalog.canonical.canonicalize" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        canonicalize
       
     </span>
   </a>
@@ -1256,32 +1234,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#unsat_catalog.canonical.Canonical" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Canonical
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#unsat_catalog.canonical.canonical_form" class="md-nav__link">
     <span class="md-ellipsis">
       
         canonical_form
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#unsat_catalog.canonical.canonicalize" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        canonicalize
       
     </span>
   </a>
@@ -2322,16 +2278,64 @@ the same CNF.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Find the canonical form of a CNF. See <code>canonicalize</code> for the errors.</p>
+        <p>Find the canonical form of a CNF.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>if <code>renumber</code> rejects the clauses, or if they have more than
+<code>MAX_VARIABLES</code> variables.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/unsat_catalog/canonical.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-112">112</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-113">113</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-114">114</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="unsat_catalog.canonical_form--source--__codelineno-0-112" name="unsat_catalog.canonical_form--source--__codelineno-0-112"></a><span class="k">def</span><span class="w"> </span><span class="nf">canonical_form</span><span class="p">(</span><span class="n">clauses</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Clauses</span><span class="p">:</span>
-<a id="unsat_catalog.canonical_form--source--__codelineno-0-113" name="unsat_catalog.canonical_form--source--__codelineno-0-113"></a><span class="w">    </span><span class="sd">"""Find the canonical form of a CNF. See `canonicalize` for the errors."""</span>
-<a id="unsat_catalog.canonical_form--source--__codelineno-0-114" name="unsat_catalog.canonical_form--source--__codelineno-0-114"></a>    <span class="k">return</span> <span class="n">canonicalize</span><span class="p">(</span><span class="n">clauses</span><span class="p">)</span><span class="o">.</span><span class="n">clauses</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-80">80</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-81">81</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-82">82</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-83">83</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-84">84</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-85">85</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-86">86</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-87">87</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-88">88</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-89">89</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-90">90</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-91">91</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-92">92</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-93">93</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical_form--source--__codelineno-0-94">94</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="unsat_catalog.canonical_form--source--__codelineno-0-80" name="unsat_catalog.canonical_form--source--__codelineno-0-80"></a><span class="k">def</span><span class="w"> </span><span class="nf">canonical_form</span><span class="p">(</span><span class="n">clauses</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Clauses</span><span class="p">:</span>
+<a id="unsat_catalog.canonical_form--source--__codelineno-0-81" name="unsat_catalog.canonical_form--source--__codelineno-0-81"></a><span class="w">    </span><span class="sd">"""Find the canonical form of a CNF.</span>
+<a id="unsat_catalog.canonical_form--source--__codelineno-0-82" name="unsat_catalog.canonical_form--source--__codelineno-0-82"></a>
+<a id="unsat_catalog.canonical_form--source--__codelineno-0-83" name="unsat_catalog.canonical_form--source--__codelineno-0-83"></a><span class="sd">    Raises:</span>
+<a id="unsat_catalog.canonical_form--source--__codelineno-0-84" name="unsat_catalog.canonical_form--source--__codelineno-0-84"></a><span class="sd">        ValueError: if `renumber` rejects the clauses, or if they have more than</span>
+<a id="unsat_catalog.canonical_form--source--__codelineno-0-85" name="unsat_catalog.canonical_form--source--__codelineno-0-85"></a><span class="sd">            `MAX_VARIABLES` variables.</span>
+<a id="unsat_catalog.canonical_form--source--__codelineno-0-86" name="unsat_catalog.canonical_form--source--__codelineno-0-86"></a><span class="sd">    """</span>
+<a id="unsat_catalog.canonical_form--source--__codelineno-0-87" name="unsat_catalog.canonical_form--source--__codelineno-0-87"></a>    <span class="n">numbered</span><span class="p">:</span> <span class="n">Clauses</span> <span class="o">=</span> <span class="n">renumber</span><span class="p">(</span><span class="n">clauses</span><span class="p">)</span>
+<a id="unsat_catalog.canonical_form--source--__codelineno-0-88" name="unsat_catalog.canonical_form--source--__codelineno-0-88"></a>    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">({</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">numbered</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">c</span><span class="p">})</span>
+<a id="unsat_catalog.canonical_form--source--__codelineno-0-89" name="unsat_catalog.canonical_form--source--__codelineno-0-89"></a>    <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="n">MAX_VARIABLES</span><span class="p">:</span>
+<a id="unsat_catalog.canonical_form--source--__codelineno-0-90" name="unsat_catalog.canonical_form--source--__codelineno-0-90"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"At most </span><span class="si">{</span><span class="n">MAX_VARIABLES</span><span class="si">}</span><span class="s2"> variables are supported, not </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+<a id="unsat_catalog.canonical_form--source--__codelineno-0-91" name="unsat_catalog.canonical_form--source--__codelineno-0-91"></a>    <span class="n">table</span><span class="p">:</span> <span class="n">_Table</span> <span class="o">=</span> <span class="n">_table</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<a id="unsat_catalog.canonical_form--source--__codelineno-0-92" name="unsat_catalog.canonical_form--source--__codelineno-0-92"></a>    <span class="n">ranks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">table</span><span class="o">.</span><span class="n">rank</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">numbered</span><span class="p">]</span>
+<a id="unsat_catalog.canonical_form--source--__codelineno-0-93" name="unsat_catalog.canonical_form--source--__codelineno-0-93"></a>    <span class="n">first</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">move</span><span class="o">.</span><span class="fm">__getitem__</span><span class="p">,</span> <span class="n">ranks</span><span class="p">))</span> <span class="k">for</span> <span class="n">move</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">moves</span><span class="p">)</span>
+<a id="unsat_catalog.canonical_form--source--__codelineno-0-94" name="unsat_catalog.canonical_form--source--__codelineno-0-94"></a>    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">clauses</span><span class="o">.</span><span class="fm">__getitem__</span><span class="p">,</span> <span class="n">first</span><span class="p">))</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2407,116 +2411,6 @@ This is simple enough to write in any language.</p>
 
 
 
-<div class="doc doc-object doc-class">
-
-
-
-<h2 id="unsat_catalog.canonical.Canonical" class="doc doc-heading">
-            <span class="doc doc-object-name doc-class-name">Canonical</span>
-
-
-</h2>
-
-
-    <div class="doc doc-contents ">
-            <p class="doc doc-class-bases">
-              Bases: <code><span title="typing.NamedTuple">NamedTuple</span></code></p>
-
-
-
-        <p>The canonical form of a CNF, and its number of automorphisms.</p>
-
-
-<p><span class="doc-section-title">Attributes:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td><code><span title="unsat_catalog.canonical.Canonical.clauses">clauses</span></code></td>
-            <td>
-                  <code><span title="unsat_catalog.canonical.Clauses">Clauses</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>the canonical form.</p>
-              </div>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td><code><span title="unsat_catalog.canonical.Canonical.automorphisms">automorphisms</span></code></td>
-            <td>
-                  <code><span title="int">int</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>how many ways of renaming and flipping variables give back
-the same CNF.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-
-
-
-
-
-
-              <details class="mkdocstrings-source">
-                <summary>Source code in <code>src/unsat_catalog/canonical.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#unsat_catalog.canonical.Canonical--source--__codelineno-0-27">27</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.Canonical--source--__codelineno-0-28">28</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.Canonical--source--__codelineno-0-29">29</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.Canonical--source--__codelineno-0-30">30</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.Canonical--source--__codelineno-0-31">31</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.Canonical--source--__codelineno-0-32">32</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.Canonical--source--__codelineno-0-33">33</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.Canonical--source--__codelineno-0-34">34</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.Canonical--source--__codelineno-0-35">35</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.Canonical--source--__codelineno-0-36">36</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.Canonical--source--__codelineno-0-37">37</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="unsat_catalog.canonical.Canonical--source--__codelineno-0-27" name="unsat_catalog.canonical.Canonical--source--__codelineno-0-27"></a><span class="k">class</span><span class="w"> </span><span class="nc">Canonical</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
-<a id="unsat_catalog.canonical.Canonical--source--__codelineno-0-28" name="unsat_catalog.canonical.Canonical--source--__codelineno-0-28"></a><span class="w">    </span><span class="sd">"""The canonical form of a CNF, and its number of automorphisms.</span>
-<a id="unsat_catalog.canonical.Canonical--source--__codelineno-0-29" name="unsat_catalog.canonical.Canonical--source--__codelineno-0-29"></a>
-<a id="unsat_catalog.canonical.Canonical--source--__codelineno-0-30" name="unsat_catalog.canonical.Canonical--source--__codelineno-0-30"></a><span class="sd">    Attributes:</span>
-<a id="unsat_catalog.canonical.Canonical--source--__codelineno-0-31" name="unsat_catalog.canonical.Canonical--source--__codelineno-0-31"></a><span class="sd">        clauses: the canonical form.</span>
-<a id="unsat_catalog.canonical.Canonical--source--__codelineno-0-32" name="unsat_catalog.canonical.Canonical--source--__codelineno-0-32"></a><span class="sd">        automorphisms: how many ways of renaming and flipping variables give back</span>
-<a id="unsat_catalog.canonical.Canonical--source--__codelineno-0-33" name="unsat_catalog.canonical.Canonical--source--__codelineno-0-33"></a><span class="sd">            the same CNF.</span>
-<a id="unsat_catalog.canonical.Canonical--source--__codelineno-0-34" name="unsat_catalog.canonical.Canonical--source--__codelineno-0-34"></a><span class="sd">    """</span>
-<a id="unsat_catalog.canonical.Canonical--source--__codelineno-0-35" name="unsat_catalog.canonical.Canonical--source--__codelineno-0-35"></a>
-<a id="unsat_catalog.canonical.Canonical--source--__codelineno-0-36" name="unsat_catalog.canonical.Canonical--source--__codelineno-0-36"></a>    <span class="n">clauses</span><span class="p">:</span> <span class="n">Clauses</span>
-<a id="unsat_catalog.canonical.Canonical--source--__codelineno-0-37" name="unsat_catalog.canonical.Canonical--source--__codelineno-0-37"></a>    <span class="n">automorphisms</span><span class="p">:</span> <span class="nb">int</span>
-</code></pre></div></td></tr></table></div>
-              </details>
-
-
-
-<div class="doc doc-children">
-
-
-
-
-
-
-
-
-
-
-
-
-  </div>
-
-    </div>
-
-</div>
-
 
 <div class="doc doc-object doc-function">
 
@@ -2531,36 +2425,7 @@ the same CNF.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Find the canonical form of a CNF. See <code>canonicalize</code> for the errors.</p>
-
-
-            <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/unsat_catalog/canonical.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-112">112</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-113">113</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-114">114</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-112" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-112"></a><span class="k">def</span><span class="w"> </span><span class="nf">canonical_form</span><span class="p">(</span><span class="n">clauses</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Clauses</span><span class="p">:</span>
-<a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-113" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-113"></a><span class="w">    </span><span class="sd">"""Find the canonical form of a CNF. See `canonicalize` for the errors."""</span>
-<a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-114" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-114"></a>    <span class="k">return</span> <span class="n">canonicalize</span><span class="p">(</span><span class="n">clauses</span><span class="p">)</span><span class="o">.</span><span class="n">clauses</span>
-</code></pre></div></td></tr></table></div>
-            </details>
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-function">
-
-
-<h2 id="unsat_catalog.canonical.canonicalize" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">canonicalize</span>
-
-
-</h2>
-<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">canonicalize</span><span class="p">(</span><span class="n">clauses</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Canonical</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>Find the canonical form of a CNF, and count its symmetries.</p>
+        <p>Find the canonical form of a CNF.</p>
 
 
 <p><span class="doc-section-title">Raises:</span></p>
@@ -2589,39 +2454,35 @@ the same CNF.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/unsat_catalog/canonical.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#unsat_catalog.canonical.canonicalize--source--__codelineno-0-93"> 93</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonicalize--source--__codelineno-0-94"> 94</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonicalize--source--__codelineno-0-95"> 95</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonicalize--source--__codelineno-0-96"> 96</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonicalize--source--__codelineno-0-97"> 97</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonicalize--source--__codelineno-0-98"> 98</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonicalize--source--__codelineno-0-99"> 99</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonicalize--source--__codelineno-0-100">100</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonicalize--source--__codelineno-0-101">101</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonicalize--source--__codelineno-0-102">102</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonicalize--source--__codelineno-0-103">103</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonicalize--source--__codelineno-0-104">104</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonicalize--source--__codelineno-0-105">105</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonicalize--source--__codelineno-0-106">106</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonicalize--source--__codelineno-0-107">107</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonicalize--source--__codelineno-0-108">108</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.canonicalize--source--__codelineno-0-109">109</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="unsat_catalog.canonical.canonicalize--source--__codelineno-0-93" name="unsat_catalog.canonical.canonicalize--source--__codelineno-0-93"></a><span class="k">def</span><span class="w"> </span><span class="nf">canonicalize</span><span class="p">(</span><span class="n">clauses</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Canonical</span><span class="p">:</span>
-<a id="unsat_catalog.canonical.canonicalize--source--__codelineno-0-94" name="unsat_catalog.canonical.canonicalize--source--__codelineno-0-94"></a><span class="w">    </span><span class="sd">"""Find the canonical form of a CNF, and count its symmetries.</span>
-<a id="unsat_catalog.canonical.canonicalize--source--__codelineno-0-95" name="unsat_catalog.canonical.canonicalize--source--__codelineno-0-95"></a>
-<a id="unsat_catalog.canonical.canonicalize--source--__codelineno-0-96" name="unsat_catalog.canonical.canonicalize--source--__codelineno-0-96"></a><span class="sd">    Raises:</span>
-<a id="unsat_catalog.canonical.canonicalize--source--__codelineno-0-97" name="unsat_catalog.canonical.canonicalize--source--__codelineno-0-97"></a><span class="sd">        ValueError: if `renumber` rejects the clauses, or if they have more than</span>
-<a id="unsat_catalog.canonical.canonicalize--source--__codelineno-0-98" name="unsat_catalog.canonical.canonicalize--source--__codelineno-0-98"></a><span class="sd">            `MAX_VARIABLES` variables.</span>
-<a id="unsat_catalog.canonical.canonicalize--source--__codelineno-0-99" name="unsat_catalog.canonical.canonicalize--source--__codelineno-0-99"></a><span class="sd">    """</span>
-<a id="unsat_catalog.canonical.canonicalize--source--__codelineno-0-100" name="unsat_catalog.canonical.canonicalize--source--__codelineno-0-100"></a>    <span class="n">numbered</span><span class="p">:</span> <span class="n">Clauses</span> <span class="o">=</span> <span class="n">renumber</span><span class="p">(</span><span class="n">clauses</span><span class="p">)</span>
-<a id="unsat_catalog.canonical.canonicalize--source--__codelineno-0-101" name="unsat_catalog.canonical.canonicalize--source--__codelineno-0-101"></a>    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">({</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">numbered</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">c</span><span class="p">})</span>
-<a id="unsat_catalog.canonical.canonicalize--source--__codelineno-0-102" name="unsat_catalog.canonical.canonicalize--source--__codelineno-0-102"></a>    <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="n">MAX_VARIABLES</span><span class="p">:</span>
-<a id="unsat_catalog.canonical.canonicalize--source--__codelineno-0-103" name="unsat_catalog.canonical.canonicalize--source--__codelineno-0-103"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"At most </span><span class="si">{</span><span class="n">MAX_VARIABLES</span><span class="si">}</span><span class="s2"> variables are supported, not </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
-<a id="unsat_catalog.canonical.canonicalize--source--__codelineno-0-104" name="unsat_catalog.canonical.canonicalize--source--__codelineno-0-104"></a>    <span class="n">table</span><span class="p">:</span> <span class="n">_Table</span> <span class="o">=</span> <span class="n">_table</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-<a id="unsat_catalog.canonical.canonicalize--source--__codelineno-0-105" name="unsat_catalog.canonical.canonicalize--source--__codelineno-0-105"></a>    <span class="n">ranks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">table</span><span class="o">.</span><span class="n">rank</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">numbered</span><span class="p">]</span>
-<a id="unsat_catalog.canonical.canonicalize--source--__codelineno-0-106" name="unsat_catalog.canonical.canonicalize--source--__codelineno-0-106"></a>    <span class="n">images</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">move</span><span class="o">.</span><span class="fm">__getitem__</span><span class="p">,</span> <span class="n">ranks</span><span class="p">))</span> <span class="k">for</span> <span class="n">move</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">moves</span><span class="p">]</span>
-<a id="unsat_catalog.canonical.canonicalize--source--__codelineno-0-107" name="unsat_catalog.canonical.canonicalize--source--__codelineno-0-107"></a>    <span class="n">first</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">images</span><span class="p">)</span>
-<a id="unsat_catalog.canonical.canonicalize--source--__codelineno-0-108" name="unsat_catalog.canonical.canonicalize--source--__codelineno-0-108"></a>    <span class="c1"># Each CNF of the class appears as often as the CNF has symmetries.</span>
-<a id="unsat_catalog.canonical.canonicalize--source--__codelineno-0-109" name="unsat_catalog.canonical.canonicalize--source--__codelineno-0-109"></a>    <span class="k">return</span> <span class="n">Canonical</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">clauses</span><span class="o">.</span><span class="fm">__getitem__</span><span class="p">,</span> <span class="n">first</span><span class="p">)),</span> <span class="n">images</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">first</span><span class="p">))</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-80">80</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-81">81</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-82">82</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-83">83</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-84">84</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-85">85</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-86">86</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-87">87</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-88">88</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-89">89</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-90">90</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-91">91</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-92">92</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-93">93</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.canonical_form--source--__codelineno-0-94">94</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-80" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-80"></a><span class="k">def</span><span class="w"> </span><span class="nf">canonical_form</span><span class="p">(</span><span class="n">clauses</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Clauses</span><span class="p">:</span>
+<a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-81" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-81"></a><span class="w">    </span><span class="sd">"""Find the canonical form of a CNF.</span>
+<a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-82" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-82"></a>
+<a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-83" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-83"></a><span class="sd">    Raises:</span>
+<a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-84" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-84"></a><span class="sd">        ValueError: if `renumber` rejects the clauses, or if they have more than</span>
+<a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-85" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-85"></a><span class="sd">            `MAX_VARIABLES` variables.</span>
+<a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-86" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-86"></a><span class="sd">    """</span>
+<a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-87" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-87"></a>    <span class="n">numbered</span><span class="p">:</span> <span class="n">Clauses</span> <span class="o">=</span> <span class="n">renumber</span><span class="p">(</span><span class="n">clauses</span><span class="p">)</span>
+<a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-88" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-88"></a>    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">({</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">numbered</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">c</span><span class="p">})</span>
+<a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-89" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-89"></a>    <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="n">MAX_VARIABLES</span><span class="p">:</span>
+<a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-90" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-90"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"At most </span><span class="si">{</span><span class="n">MAX_VARIABLES</span><span class="si">}</span><span class="s2"> variables are supported, not </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+<a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-91" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-91"></a>    <span class="n">table</span><span class="p">:</span> <span class="n">_Table</span> <span class="o">=</span> <span class="n">_table</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-92" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-92"></a>    <span class="n">ranks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">table</span><span class="o">.</span><span class="n">rank</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">numbered</span><span class="p">]</span>
+<a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-93" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-93"></a>    <span class="n">first</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">move</span><span class="o">.</span><span class="fm">__getitem__</span><span class="p">,</span> <span class="n">ranks</span><span class="p">))</span> <span class="k">for</span> <span class="n">move</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">moves</span><span class="p">)</span>
+<a id="unsat_catalog.canonical.canonical_form--source--__codelineno-0-94" name="unsat_catalog.canonical.canonical_form--source--__codelineno-0-94"></a>    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">clauses</span><span class="o">.</span><span class="fm">__getitem__</span><span class="p">,</span> <span class="n">first</span><span class="p">))</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2671,41 +2532,41 @@ negation.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/unsat_catalog/canonical.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-73">73</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-60">60</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-61">61</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-63">63</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-64">64</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-65">65</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-66">66</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-67">67</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-68">68</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-69">69</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-70">70</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-71">71</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-72">72</a></span>
+<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-73">73</a></span>
 <span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-74">74</a></span>
 <span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-75">75</a></span>
 <span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-76">76</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-77">77</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-78">78</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-79">79</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-80">80</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-81">81</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-82">82</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-83">83</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-84">84</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-85">85</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-86">86</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-87">87</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-88">88</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-89">89</a></span>
-<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-90">90</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="unsat_catalog.canonical.renumber--source--__codelineno-0-73" name="unsat_catalog.canonical.renumber--source--__codelineno-0-73"></a><span class="k">def</span><span class="w"> </span><span class="nf">renumber</span><span class="p">(</span><span class="n">clauses</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Clauses</span><span class="p">:</span>
-<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-74" name="unsat_catalog.canonical.renumber--source--__codelineno-0-74"></a><span class="w">    </span><span class="sd">"""Rename the variables of a CNF to 1, 2, ..., and put it in order.</span>
-<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-75" name="unsat_catalog.canonical.renumber--source--__codelineno-0-75"></a>
-<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-76" name="unsat_catalog.canonical.renumber--source--__codelineno-0-76"></a><span class="sd">    Repeated literals and repeated clauses are dropped.</span>
-<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-77" name="unsat_catalog.canonical.renumber--source--__codelineno-0-77"></a>
-<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-78" name="unsat_catalog.canonical.renumber--source--__codelineno-0-78"></a><span class="sd">    Raises:</span>
-<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-79" name="unsat_catalog.canonical.renumber--source--__codelineno-0-79"></a><span class="sd">        ValueError: if there is a 0, an empty clause, or a clause with a variable and its</span>
-<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-80" name="unsat_catalog.canonical.renumber--source--__codelineno-0-80"></a><span class="sd">            negation.</span>
-<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-81" name="unsat_catalog.canonical.renumber--source--__codelineno-0-81"></a><span class="sd">    """</span>
-<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-82" name="unsat_catalog.canonical.renumber--source--__codelineno-0-82"></a>    <span class="n">given</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">frozenset</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">frozenset</span><span class="p">,</span> <span class="n">clauses</span><span class="p">))</span>
-<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-83" name="unsat_catalog.canonical.renumber--source--__codelineno-0-83"></a>    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="n">c</span> <span class="ow">or</span> <span class="mi">0</span> <span class="ow">in</span> <span class="n">c</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="o">-</span><span class="n">literal</span> <span class="ow">in</span> <span class="n">c</span> <span class="k">for</span> <span class="n">literal</span> <span class="ow">in</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">given</span><span class="p">):</span>
-<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-84" name="unsat_catalog.canonical.renumber--source--__codelineno-0-84"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Clauses must be nonempty, without 0 or a literal and its negation."</span><span class="p">)</span>
-<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-85" name="unsat_catalog.canonical.renumber--source--__codelineno-0-85"></a>    <span class="n">names</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-86" name="unsat_catalog.canonical.renumber--source--__codelineno-0-86"></a>        <span class="n">old</span><span class="p">:</span> <span class="n">new</span> <span class="k">for</span> <span class="n">new</span><span class="p">,</span> <span class="n">old</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">sorted</span><span class="p">({</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">given</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">c</span><span class="p">}),</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-87" name="unsat_catalog.canonical.renumber--source--__codelineno-0-87"></a>    <span class="p">}</span>
-<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-88" name="unsat_catalog.canonical.renumber--source--__codelineno-0-88"></a>    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span>
-<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-89" name="unsat_catalog.canonical.renumber--source--__codelineno-0-89"></a>        <span class="nb">sorted</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)]</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">c</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">given</span><span class="p">)</span>
-<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-90" name="unsat_catalog.canonical.renumber--source--__codelineno-0-90"></a>    <span class="p">)</span>
+<span class="normal"><a href="#unsat_catalog.canonical.renumber--source--__codelineno-0-77">77</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="unsat_catalog.canonical.renumber--source--__codelineno-0-60" name="unsat_catalog.canonical.renumber--source--__codelineno-0-60"></a><span class="k">def</span><span class="w"> </span><span class="nf">renumber</span><span class="p">(</span><span class="n">clauses</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Clauses</span><span class="p">:</span>
+<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-61" name="unsat_catalog.canonical.renumber--source--__codelineno-0-61"></a><span class="w">    </span><span class="sd">"""Rename the variables of a CNF to 1, 2, ..., and put it in order.</span>
+<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-62" name="unsat_catalog.canonical.renumber--source--__codelineno-0-62"></a>
+<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-63" name="unsat_catalog.canonical.renumber--source--__codelineno-0-63"></a><span class="sd">    Repeated literals and repeated clauses are dropped.</span>
+<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-64" name="unsat_catalog.canonical.renumber--source--__codelineno-0-64"></a>
+<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-65" name="unsat_catalog.canonical.renumber--source--__codelineno-0-65"></a><span class="sd">    Raises:</span>
+<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-66" name="unsat_catalog.canonical.renumber--source--__codelineno-0-66"></a><span class="sd">        ValueError: if there is a 0, an empty clause, or a clause with a variable and its</span>
+<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-67" name="unsat_catalog.canonical.renumber--source--__codelineno-0-67"></a><span class="sd">            negation.</span>
+<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-68" name="unsat_catalog.canonical.renumber--source--__codelineno-0-68"></a><span class="sd">    """</span>
+<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-69" name="unsat_catalog.canonical.renumber--source--__codelineno-0-69"></a>    <span class="n">given</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">frozenset</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">frozenset</span><span class="p">,</span> <span class="n">clauses</span><span class="p">))</span>
+<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-70" name="unsat_catalog.canonical.renumber--source--__codelineno-0-70"></a>    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="n">c</span> <span class="ow">or</span> <span class="mi">0</span> <span class="ow">in</span> <span class="n">c</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="o">-</span><span class="n">literal</span> <span class="ow">in</span> <span class="n">c</span> <span class="k">for</span> <span class="n">literal</span> <span class="ow">in</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">given</span><span class="p">):</span>
+<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-71" name="unsat_catalog.canonical.renumber--source--__codelineno-0-71"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Clauses must be nonempty, without 0 or a literal and its negation."</span><span class="p">)</span>
+<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-72" name="unsat_catalog.canonical.renumber--source--__codelineno-0-72"></a>    <span class="n">names</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-73" name="unsat_catalog.canonical.renumber--source--__codelineno-0-73"></a>        <span class="n">old</span><span class="p">:</span> <span class="n">new</span> <span class="k">for</span> <span class="n">new</span><span class="p">,</span> <span class="n">old</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">sorted</span><span class="p">({</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">given</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">c</span><span class="p">}),</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-74" name="unsat_catalog.canonical.renumber--source--__codelineno-0-74"></a>    <span class="p">}</span>
+<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-75" name="unsat_catalog.canonical.renumber--source--__codelineno-0-75"></a>    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span>
+<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-76" name="unsat_catalog.canonical.renumber--source--__codelineno-0-76"></a>        <span class="nb">sorted</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)]</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">c</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">given</span><span class="p">)</span>
+<a id="unsat_catalog.canonical.renumber--source--__codelineno-0-77" name="unsat_catalog.canonical.renumber--source--__codelineno-0-77"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
