@@ -13,8 +13,9 @@ includes the clauses of 1 and 2 literals too.
   [benchmarks page](benchmarks.md#how-the-estimate-is-made) explains how it is made.
 - "Not known" means that we have neither a count nor an estimate.
 
-The catalog's data has the entries of any length up to 4 variables, and the entries of at
-most 3 literals for [5 variables](data.md#five-variables).
+The catalog's data has the entries of any length up to 4 variables, the entries of at most
+3 literals for [5 variables](data.md#five-variables), and the entries of at most 2 literals
+for [up to 8 variables](data.md#at-most-2-literals).
 
 The numbers of clauses of all the entries up to 4 variables are:
 
