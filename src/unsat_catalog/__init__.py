@@ -1,12 +1,17 @@
 """Read the catalog of small minimally unsatisfiable CNFs.
 
-```python
-from unsat_catalog import Catalog
+```pycon
+>>> from unsat_catalog import Catalog, Entry
+>>> catalog: Catalog = Catalog.download()
+>>> catalog.get("mu-2-3-1")
+Entry(id='mu-2-3-1', n=2, m=3, clauses=((-2,), (-1,), (1, 2)), automorphisms=2)
+>>> list(catalog.select(n=3, m=4))  # 10 entries, shortened here
+[Entry(id='mu-3-4-1', n=3, m=4, clauses=((-3,), (-2,), (-1,), (1, 2, 3)), automorphisms=6),
+ Entry(id='mu-3-4-2', n=3, m=4, clauses=((-3,), (-2,), (-1, 2), (1, 2, 3)), automorphisms=1),
+ ...]
+>>> catalog.find([[7], [-7, 9], [-9]])
+Entry(id='mu-2-3-1', n=2, m=3, clauses=((-2,), (-1,), (1, 2)), automorphisms=2)
 
-with Catalog.download() as catalog:
-    catalog.get("mu-2-3-1")
-    list(catalog.select(n=3, m=4))
-    catalog.find([[7], [-7, 9], [-9]])
 ```
 
 Only the standard library is needed.

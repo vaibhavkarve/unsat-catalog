@@ -20,6 +20,7 @@ PAGES: list[str] = [
     "docs/data.md",
     "docs/examples.md",
     "docs/sdk.md",
+    "src/unsat_catalog/__init__.py",
 ]
 CODE_BLOCK: re.Pattern[str] = re.compile(
     r"^```(python|pycon)\n(.*?)^```$", re.DOTALL | re.MULTILINE
@@ -36,9 +37,9 @@ def run_doctest(source: str, namespace: dict[str, object], name: str) -> None:
         source, namespace, name, None, None
     )
     report: list[str] = []
-    result: doctest.TestResults = doctest.DocTestRunner(verbose=False).run(
-        test, out=report.append, clear_globs=False
-    )
+    result: doctest.TestResults = doctest.DocTestRunner(
+        verbose=False, optionflags=doctest.ELLIPSIS | doctest.NORMALIZE_WHITESPACE
+    ).run(test, out=report.append, clear_globs=False)
     assert result.attempted, f"{name} has no >>> lines"
     assert not result.failed, "".join(report)
     namespace.update(test.globs)  # `get_doctest` runs in a copy of the namespace.
