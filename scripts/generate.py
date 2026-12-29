@@ -1,7 +1,9 @@
 """Write ``data/n<number>.jsonl``: the minimally unsatisfiable CNFs, one per class.
 
 normal-form lists the first CNF of each class in sorted order, with its number of
-automorphisms.
+automorphisms. To each, this script adds whether the CNF is `saturated`.
+
+``data/graphs-n<number>.jsonl`` has the graphs of those entries (see `graphs`).
 
 ``data/`` also has ``n<number>-max2lit.jsonl`` for 5 to 8 variables: the entries whose
 clauses have at most 2 literals. `two_literals` lists these, much faster.
@@ -21,9 +23,12 @@ from collections.abc import Iterator, Sequence
 from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
+from typing import cast
 
+from graphs import Counted, Edges, count_entries, graph_lines, minimal_graphs
 from normal_form.cnf import Cnf, int_repr
 from normal_form.isomorphism import enumerate_first_forms
+from saturated import is_saturated
 from two_literals import classes
 
 DATA: Path = Path(__file__).resolve().parents[1] / "data"
@@ -60,7 +65,10 @@ def lines(n: int, *, max_clause_size: int | None = None, processes: int = 1) -> 
         progress=False,
         processes=processes,
     ):
-        clauses: tuple[tuple[object, ...], ...] = int_repr(first)
+        # A minimally unsatisfiable CNF has no constants, so every literal is a number.
+        clauses: tuple[tuple[int, ...], ...] = cast(
+            tuple[tuple[int, ...], ...], int_repr(first)
+        )
         m: int = len(clauses)
         numbers[m] += 1
         entry: dict[str, object] = {
@@ -69,6 +77,7 @@ def lines(n: int, *, max_clause_size: int | None = None, processes: int = 1) -> 
             "m": m,
             "clauses": clauses,
             "automorphisms": automorphisms,
+            "saturated": is_saturated(clauses, n),
         }
         yield json.dumps(entry, separators=(",", ":")) + "\n"
 
@@ -93,8 +102,44 @@ def two_literal_lines(n: int) -> Iterator[str]:
             "m": m,
             "clauses": clauses,
             "automorphisms": automorphisms,
+            "saturated": is_saturated(clauses, n),
         }
         yield json.dumps(entry, separators=(",", ":")) + "\n"
+
+
+def graph_files(
+    files: dict[str, list[str]], *, max_n: int, missing: list[str]
+) -> dict[str, list[str]]:
+    """The files of the graphs of the entries.
+
+    Args:
+        files: the lines of each file of entries.
+        max_n: the most variables of the files that have every entry.
+        missing: lines of entries of 2 literals that no file has.
+
+    Returns:
+        The lines of each file of graphs.
+    """
+    counted: dict[str, dict[Edges, Counted]] = {
+        name: count_entries(lines) for name, lines in files.items()
+    }
+    every: set[Edges] = set()
+    short: set[Edges] = set(count_entries(missing))
+    for name, graphs in counted.items():
+        if name.endswith("-max2lit.jsonl"):
+            short.update(graphs)
+        else:
+            every.update(graphs)
+            short.update(g for g in graphs if max(map(len, g)) <= 2)
+    # A subgraph has no more vertices, and no longer edges. So each family holds every
+    # entry that a graph of it can contain.
+    minimal: set[Edges] = minimal_graphs(every) | minimal_graphs(short)
+    result: dict[str, list[str]] = {}
+    for name, graphs in counted.items():
+        n: int = int(name.removeprefix("n").split(".")[0].split("-")[0])
+        suffix: str = "-max2lit" if n > max_n else ""
+        result[f"graphs-{name}"] = list(graph_lines(n, graphs, minimal, suffix))
+    return result
 
 
 def write_listed(
@@ -160,14 +205,21 @@ def main(arguments: Sequence[str] | None = None) -> None:
         return
     options.out.mkdir(parents=True, exist_ok=True)
     changed: bool = False
-    files: dict[str, Iterator[str]] = {
-        f"n{n}.jsonl": lines(n) for n in range(1, options.max_n + 1)
+    files: dict[str, list[str]] = {
+        f"n{n}.jsonl": list(lines(n)) for n in range(1, options.max_n + 1)
     }
     # The smaller files have the entries of 2 literals already.
     for n in range(MAX_N + 1, options.max_two_n + 1):
-        files[f"n{n}-max2lit.jsonl"] = two_literal_lines(n)
+        files[f"n{n}-max2lit.jsonl"] = list(two_literal_lines(n))
+    # The graphs of 2 literals need the entries of 2 literals of every smaller size.
+    missing: list[str] = [
+        line
+        for n in range(options.max_n + 1, min(MAX_N, options.max_two_n) + 1)
+        for line in two_literal_lines(n)
+    ]
+    files.update(graph_files(files, max_n=options.max_n, missing=missing))
     name: str
-    content: Iterator[str]
+    content: list[str]
     for name, content in files.items():
         path: Path = options.out / name
         text: str = "".join(content)
@@ -175,7 +227,9 @@ def main(arguments: Sequence[str] | None = None) -> None:
         path.write_text(text)
     record: Path = options.out / "versions.json"
     before: dict[str, str] = json.loads(record.read_text()) if record.exists() else {}
-    versions: dict[str, str] = {name: version(name) for name in ("normal-form", "canonaut")}
+    versions: dict[str, str] = {
+        name: version(name) for name in ("normal-form", "canonaut", "multihypergraph")
+    }
     # The date stays while the same versions write the same files.
     same: bool = not changed and versions.items() <= before.items()
     today: str = datetime.now(UTC).date().isoformat()

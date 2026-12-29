@@ -1346,11 +1346,11 @@ wheels = [
 
 [[package]]
 name = "multihypergraph"
-version = "0.2.4"
+version = "0.2.5"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/78/9b/868c4202ce03a881022f7b4176c78576ac6983c0142f9d0a5e501fe7fc8f/multihypergraph-0.2.4.tar.gz", hash = "sha256:88b054b0bfb1a56c6887221fbf63b10c5b78acf6b62ff812e77b146eaca5d2bd", size = 51335, upload-time = "2026-12-27T15:30:54.581Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3b/fb/66e98f8f53266037344eba710e99d273c9212ffa826ab5b35da00f4a2aab/multihypergraph-0.2.5.tar.gz", hash = "sha256:0fcf5a4d969c38c9496787b5d77d066c0cff0052355b20607c22d6fcc2785a19", size = 55125, upload-time = "2026-12-28T15:10:14.321Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ba/9f/0512fcf254a2ca2e90849182a7da77c9fb607de599afe2ec7b1c6927af88/multihypergraph-0.2.4-py3-none-any.whl", hash = "sha256:b31aa9a812e9fd8b9dda47b737f28d67f594df2f0b3766045c7f3cb435f0c0b8", size = 49961, upload-time = "2026-12-27T15:30:53.364Z" },
+    { url = "https://files.pythonhosted.org/packages/66/38/d34c7ebe15c9987e5a266bba5de37c0882437dec8da58dc0076994cb2290/multihypergraph-0.2.5-py3-none-any.whl", hash = "sha256:02bdca55a0684b5d63e1eb25be6a008e481dcbe3f2e2a879cf0ad2f7d56a8387", size = 54100, upload-time = "2026-12-28T15:10:13.1Z" },
 ]
 
 [[package]]
@@ -2044,7 +2044,7 @@ wheels = [
 
 [[package]]
 name = "unsat-catalog"
-version = "0.3.4"
+version = "0.4.0"
 source = { editable = "." }
 
 [package.dev-dependencies]
@@ -2079,7 +2079,7 @@ a11y = [
 ]
 dev = [
     { name = "hypothesis", specifier = ">=6.100,<7" },
-    { name = "multihypergraph", specifier = ">=0.2.4,<0.3" },
+    { name = "multihypergraph", specifier = ">=0.2.5,<0.3" },
     { name = "normal-form", extras = ["isomorphism", "plot"], specifier = ">=0.7.18,<1" },
     { name = "numpy", specifier = ">=2" },
     { name = "pytest", specifier = ">=8,<10" },

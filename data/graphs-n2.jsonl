@@ -1,0 +1,3 @@
+{"id":"g-2-3-1","n":2,"m":3,"edges":[[1],[2],[1,2]],"cnfs":1,"saturated_cnfs":0,"minimal":true,"saturated":false}
+{"id":"g-2-3-2","n":2,"m":3,"edges":[[1],[1,2],[1,2]],"cnfs":1,"saturated_cnfs":1,"minimal":true,"saturated":true}
+{"id":"g-2-4-1","n":2,"m":4,"edges":[[1,2],[1,2],[1,2],[1,2]],"cnfs":1,"saturated_cnfs":1,"minimal":true,"saturated":true}

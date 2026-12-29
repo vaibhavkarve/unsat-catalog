@@ -27,6 +27,7 @@ class Row(NamedTuple):
     m: int
     clauses: Clauses
     automorphisms: int
+    saturated: bool
 
 
 def read(n: int) -> list[Row]:
@@ -44,6 +45,21 @@ def false_under(clause: tuple[int, ...], n: int) -> int:
     return sum(
         1 << x for x in range(2**n) if all((x >> (abs(v) - 1) & 1) == (v < 0) for v in clause)
     )
+
+
+def saturated_by_trial(clauses: Clauses, n: int) -> bool:
+    """Add every literal that can be added to every clause, and look for an assignment."""
+    masks: list[int] = [false_under(c, n) for c in clauses]
+    full: int = 2 ** (2**n) - 1
+    for i, clause in enumerate(clauses):
+        others: int = 0
+        for mask in masks[:i] + masks[i + 1 :]:
+            others |= mask
+        for variable in set(range(1, n + 1)) - set(map(abs, clause)):
+            for literal in (variable, -variable):
+                if others | false_under((*clause, literal), n) == full:
+                    return False
+    return True
 
 
 def every_minimally_unsat(n: int) -> Iterator[Clauses]:
@@ -105,6 +121,7 @@ def test_entries(n: int) -> None:
         # Unsatisfiable, and removing any clause leaves an assignment that works.
         assert seen == full
         assert all(masks[c] & ~twice for c in row.clauses)
+        assert row.saturated == saturated_by_trial(row.clauses, n)
         assert canonical_form(row.clauses) == row.clauses
     # normal-form, which wrote the files, agrees on the forms and the counts.
     found: list[tuple[object, int]] = [

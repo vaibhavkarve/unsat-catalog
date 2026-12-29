@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from unsat_catalog import DATA_VERSION, Catalog, Entry, bundle
+from unsat_catalog import DATA_VERSION, Catalog, Entry, Graph, bundle
 
 ROOT: Path = Path(__file__).resolve().parents[1]
 DATA: Path = ROOT / "data"
@@ -28,7 +28,7 @@ def catalog(releases: Path, tmp_path: Path) -> Iterator[Catalog]:
 
 
 def test_get(catalog: Catalog) -> None:
-    assert catalog.get("mu-1-2-1") == Entry("mu-1-2-1", 1, 2, ((-1,), (1,)), 2)
+    assert catalog.get("mu-1-2-1") == Entry("mu-1-2-1", 1, 2, ((-1,), (1,)), 2, True)
     assert catalog.get("mu-9-9-9") is None
 
 
@@ -62,7 +62,7 @@ def test_find_nothing(catalog: Catalog, cnf: list[list[int]]) -> None:
 def test_versions(catalog: Catalog) -> None:
     built: dict[str, str] = json.loads((DATA / "versions.json").read_text())
     del built["generated"]
-    assert catalog.versions == {**built, "data": DATA_VERSION, "code": "0.3.4"}
+    assert catalog.versions == {**built, "data": DATA_VERSION, "code": "0.4.0"}
 
 
 def test_a_download_is_kept(
@@ -90,8 +90,28 @@ def test_generate_gives_the_files_in_the_repository(tmp_path: Path) -> None:
         assert (tmp_path / name).read_text() == (DATA / name).read_text()
     for n in (1, 2, 3):
         assert (tmp_path / f"n{n}.jsonl").read_text() == (DATA / f"n{n}.jsonl").read_text()
+    for name in ("n1", "n2", "n3", "n5-max2lit", "n6-max2lit"):
+        path: str = f"graphs-{name}.jsonl"
+        assert (tmp_path / path).read_text() == (DATA / path).read_text()
     assert set(json.loads((tmp_path / "versions.json").read_text())) == {
         "normal-form",
         "canonaut",
+        "multihypergraph",
         "generated",
     }
+
+
+def test_saturated_entries_and_graphs(tmp_path: Path) -> None:
+    with Catalog(bundle.bundle(DATA, tmp_path)) as catalog:
+        saturated: list[Entry] = list(catalog.select(n=3, saturated=True))
+        assert len(saturated) == 11
+        assert all(entry.saturated for entry in saturated)
+        assert len(list(catalog.select(n=3, saturated=False))) == 28
+        graphs: list[Graph] = list(catalog.graphs(n=4))
+        assert len(graphs) == 3614
+        assert sum(graph.minimal for graph in graphs) == 771
+        assert sum(graph.saturated for graph in graphs) == 167
+        assert list(catalog.graphs(n=4, saturated=True)) == [g for g in graphs if g.saturated]
+        assert list(catalog.graphs(m=2, minimal=True)) == [
+            Graph("g-1-2-1", 1, 2, ((1,), (1,)), 1, 1, True, True)
+        ]
