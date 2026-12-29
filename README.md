@@ -8,7 +8,7 @@
 <!-- --8<-- [start:docs] -->
 <p>
   <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/data-0.0.4-e8702a" alt="Data version 0.0.4"></a>
-  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/code-0.3.3-2a9d8f" alt="Code version 0.3.3"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/code-0.3.4-2a9d8f" alt="Code version 0.3.4"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3a7bd5" alt="Python 3.11 and newer">
   <a href="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml"><img src="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
   <a href="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/coverage-100%25-2a9d8f" alt="Test coverage: 100%"></a>
@@ -69,13 +69,18 @@ The package needs only Python's standard library.
 pip install git+https://github.com/vaibhavkarve/unsat-catalog
 ```
 
-```python
-from unsat_catalog import Catalog
+```pycon
+>>> from unsat_catalog import Catalog, Entry
+>>> catalog: Catalog = Catalog.download()
+>>> catalog.get("mu-2-3-1")
+Entry(id='mu-2-3-1', n=2, m=3, clauses=((-2,), (-1,), (1, 2)), automorphisms=2)
+>>> list(catalog.select(n=3, m=4))  # 10 entries, shortened here
+[Entry(id='mu-3-4-1', n=3, m=4, clauses=((-3,), (-2,), (-1,), (1, 2, 3)), automorphisms=6),
+ Entry(id='mu-3-4-2', n=3, m=4, clauses=((-3,), (-2,), (-1, 2), (1, 2, 3)), automorphisms=1),
+ ...]
+>>> catalog.find([[7], [-7, 9], [-9]])
+Entry(id='mu-2-3-1', n=2, m=3, clauses=((-2,), (-1,), (1, 2)), automorphisms=2)
 
-with Catalog.download() as catalog:
-    print(catalog.get("mu-2-3-1"))
-    print(len(list(catalog.select(n=3, m=4))))
-    print(catalog.find([[7], [-7, 9], [-9]]))
 ```
 
 You don't need Python to use the data: [`data/`](https://github.com/vaibhavkarve/unsat-catalog/tree/main/data)
