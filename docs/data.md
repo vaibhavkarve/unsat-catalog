@@ -29,8 +29,8 @@ That number is the last part of the `id`.
 ## Saturated CNFs
 
 Every entry is *minimally unsatisfiable*: it is unsatisfiable, and deleting any one clause
-makes it satisfiable. An entry is also *saturated* if adding any literal to any one clause
-makes it satisfiable. The literal is of a variable that the clause doesn't have yet.
+makes it satisfiable. An entry is also *saturated* if adding a literal to any one clause
+makes it satisfiable. The literal is of a variable that the CNF has and the clause doesn't.
 
 For example, take $(a) \land (\lnot a \lor b) \land (\lnot b)$. Adding $\lnot a$ to the last
 clause leaves the CNF unsatisfiable, so this CNF is not saturated. The CNF
@@ -44,9 +44,8 @@ and the edge $ab$ twice. A graph is *unsatisfiable* if some CNF with that graph 
 unsatisfiable. An unsatisfiable graph is
 
 - *minimal* if deleting any one edge leaves a graph on which every CNF is satisfiable, and
-- *saturated* if adding a vertex to any one edge gives a graph on which every CNF is
-  satisfiable. The vertex is one that the edge doesn't have yet. A saturated graph is
-  always minimal.
+- *saturated* if it is minimal, and adding a vertex to any one edge gives a graph on which
+  every CNF is satisfiable. The vertex is one that the graph has and the edge doesn't.
 
 An unsatisfiable graph is also *witness-saturated* if at least one CNF on it is saturated.
 That CNF is the witness. A saturated graph is always witness-saturated, because every

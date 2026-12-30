@@ -2,10 +2,10 @@
 
 The graph of a CNF has one edge for each clause: the set of its variables. A graph is
 unsatisfiable if some CNF on it is. It is *minimal* if, besides, deleting any one edge
-leaves a graph on which every CNF is satisfiable. It is *saturated* if, besides, adding a
-vertex to any one edge gives such a graph. A saturated graph is always minimal. It is
-*witness-saturated* if some CNF on it is saturated. A saturated graph is
-always witness-saturated.
+leaves a graph on which every CNF is satisfiable. It is *saturated* if it is minimal, and
+adding one of its vertices to any edge that lacks it gives such a graph. It is
+*witness-saturated* if some CNF on it is saturated. A saturated graph is always
+witness-saturated.
 
 All three are read off the entries. Every unsatisfiable graph contains the graph of an
 entry. An unsatisfiable CNF on a minimal graph is minimally unsatisfiable, so it is in the
