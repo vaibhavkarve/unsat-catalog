@@ -63,7 +63,7 @@ Each CNF has an id, such as `mu-2-3-1`: it has 2 variables and 3 clauses, and is
 of that size. **MU** is short for *minimally unsatisfiable*, a standard abbreviation in
 research on SAT. The form of the id is this catalog's own.
 
-Data 0.0.5 was generated on 2026-12-29 with normal-form 0.7.18 and canonaut
+Data 0.0.5 was generated on 2026-12-30 with normal-form 0.7.18 and canonaut
 1.4.0. The graphs use multihypergraph 0.2.5.
 
 ## Quick start

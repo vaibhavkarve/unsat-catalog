@@ -48,9 +48,15 @@ unsatisfiable. An unsatisfiable graph is
   satisfiable. The vertex is one that the edge doesn't have yet. A saturated graph is
   always minimal.
 
+An unsatisfiable graph is also *witness-saturated* if at least one CNF on it is saturated.
+That CNF is the witness. A saturated graph is always witness-saturated, because every
+unsatisfiable CNF on it is saturated. The other direction fails: a graph can have one
+saturated CNF and another unsatisfiable CNF that is not saturated.
+
 The graph files list the graph of every entry, one for each class of isomorphic graphs.
 Every minimal graph is the graph of some entry, so the files have every minimal and every
-saturated graph of their size.
+saturated graph of their size. They have every witness-saturated graph too, since a saturated
+CNF is an entry.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -62,21 +68,22 @@ saturated graph of their size.
 | `saturated_cnfs` | integer | How many of those entries are saturated |
 | `minimal` | true or false | Whether the graph is minimal |
 | `saturated` | true or false | Whether the graph is saturated |
+| `witness_saturated` | true or false | Whether the graph is witness-saturated |
 
 ```json
-{"id":"g-2-3-1","n":2,"m":3,"edges":[[1],[2],[1,2]],"cnfs":1,"saturated_cnfs":0,"minimal":true,"saturated":false}
+{"id":"g-2-3-1","n":2,"m":3,"edges":[[1],[2],[1,2]],"cnfs":1,"saturated_cnfs":0,"minimal":true,"saturated":false,"witness_saturated":false}
 ```
 
-| Vertices | Graphs | Minimal | Saturated | Minimal, with a saturated entry |
+| Vertices | Graphs | Minimal | Saturated | Witness-saturated |
 | --- | --- | --- | --- | --- |
 | 1 | 1 | 1 | 1 | 1 |
 | 2 | 3 | 3 | 2 | 2 |
 | 3 | 33 | 24 | 10 | 10 |
 | 4 | 3,614 | 771 | 167 | 172 |
 
-A graph can have both saturated and other entries. So a minimal graph with a saturated
-entry need not be saturated. To find the graphs that are both, filter on `minimal` and on
-`saturated_cnfs`.
+With up to 4 vertices, every witness-saturated graph is also minimal. So on these graphs,
+being witness-saturated and not saturated means that the graph is minimal and has both kinds
+of entry. There are 5 such graphs, all with 4 vertices.
 
 ## JSON Lines files
 
@@ -95,7 +102,7 @@ the original copy of the data. The database is built from it.
 Each of `n1.jsonl` to `n4.jsonl` has every entry with its number of variables.
 [Every entry up to 3 variables](entries.md) lists the smaller files.
 
-Data 0.0.5 was generated on 2026-12-29 with normal-form 0.7.18 and canonaut
+Data 0.0.5 was generated on 2026-12-30 with normal-form 0.7.18 and canonaut
 1.4.0. The graphs use multihypergraph 0.2.5. `versions.json` records them.
 
 ```json

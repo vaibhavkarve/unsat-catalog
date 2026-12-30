@@ -112,6 +112,10 @@ def test_saturated_entries_and_graphs(tmp_path: Path) -> None:
         assert sum(graph.minimal for graph in graphs) == 771
         assert sum(graph.saturated for graph in graphs) == 167
         assert list(catalog.graphs(n=4, saturated=True)) == [g for g in graphs if g.saturated]
+        witnessed: list[Graph] = list(catalog.graphs(n=4, witness_saturated=True))
+        assert witnessed == [g for g in graphs if g.witness_saturated]
+        assert len(witnessed) == 172
+        assert all(g.witness_saturated and g.minimal for g in graphs if g.saturated)
         assert list(catalog.graphs(m=2, minimal=True)) == [
-            Graph("g-1-2-1", 1, 2, ((1,), (1,)), 1, 1, True, True)
+            Graph("g-1-2-1", 1, 2, ((1,), (1,)), 1, 1, True, True, True)
         ]

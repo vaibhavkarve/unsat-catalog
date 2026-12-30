@@ -71,3 +71,4 @@ def test_graphs_count_the_entries(name: str) -> None:
         assert (row["cnfs"], row["saturated_cnfs"]) == (len(saturated), sum(saturated))
         assert row["m"] == len(row["edges"])
         assert row["saturated"] == (row["minimal"] and all(saturated))
+        assert row["witness_saturated"] == any(saturated)

@@ -31,7 +31,8 @@ CREATE TABLE graphs (
     cnfs INTEGER NOT NULL,
     saturated_cnfs INTEGER NOT NULL,
     minimal INTEGER NOT NULL,
-    saturated INTEGER NOT NULL
+    saturated INTEGER NOT NULL,
+    witness_saturated INTEGER NOT NULL
 );
 CREATE INDEX graphs_by_size ON graphs (n, m);
 CREATE UNIQUE INDEX entries_by_clauses ON entries (clauses);
@@ -68,7 +69,9 @@ def _rows(data: Path) -> Iterator[tuple[str, int, int, str, int, bool]]:
         )
 
 
-def _graph_rows(data: Path) -> Iterator[tuple[str, int, int, str, int, int, bool, bool]]:
+def _graph_rows(
+    data: Path,
+) -> Iterator[tuple[str, int, int, str, int, int, bool, bool, bool]]:
     """Read every graph, as a row of the table ``graphs``."""
     for entry in _lines(data, "graphs-"):
         yield (
@@ -80,6 +83,7 @@ def _graph_rows(data: Path) -> Iterator[tuple[str, int, int, str, int, int, bool
             entry["saturated_cnfs"],
             entry["minimal"],
             entry["saturated"],
+            entry["witness_saturated"],
         )
 
 
@@ -106,7 +110,7 @@ def bundle(data: Path, out: Path) -> Path:
         connection.executescript(SCHEMA)
         connection.executemany("INSERT INTO entries VALUES (?, ?, ?, ?, ?, ?)", _rows(data))
         connection.executemany(
-            "INSERT INTO graphs VALUES (?, ?, ?, ?, ?, ?, ?, ?)", _graph_rows(data)
+            "INSERT INTO graphs VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", _graph_rows(data)
         )
         connection.executemany("INSERT INTO meta VALUES (?, ?)", meta.items())
     (out / f"{DATABASE_NAME}.gz").write_bytes(gzip.compress(database.read_bytes(), mtime=0))

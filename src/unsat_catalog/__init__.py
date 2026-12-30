@@ -40,7 +40,9 @@ DATA_VERSION: str = "0.0.5"
 """The version of the data that `Catalog.download` fetches unless told otherwise."""
 RELEASES: str = "https://github.com/vaibhavkarve/unsat-catalog/releases/download"
 _COLUMNS: str = "id, n, m, clauses, automorphisms, saturated"
-_GRAPH_COLUMNS: str = "id, n, m, edges, cnfs, saturated_cnfs, minimal, saturated"
+_GRAPH_COLUMNS: str = (
+    "id, n, m, edges, cnfs, saturated_cnfs, minimal, saturated, witness_saturated"
+)
 
 
 class Entry(NamedTuple):
@@ -81,6 +83,8 @@ class Graph(NamedTuple):
             satisfiable.
         saturated: whether adding a vertex to any one edge gives a graph on which every
             CNF is satisfiable. A saturated graph is minimal.
+        witness_saturated: whether some CNF on the graph is saturated. A saturated graph
+            is witness-saturated.
     """
 
     id: str
@@ -91,9 +95,10 @@ class Graph(NamedTuple):
     saturated_cnfs: int
     minimal: bool
     saturated: bool
+    witness_saturated: bool
 
 
-def _graph(row: tuple[str, int, int, str, int, int, int, int]) -> Graph:
+def _graph(row: tuple[str, int, int, str, int, int, int, int, int]) -> Graph:
     """Turn a row of the database into a `Graph`."""
     name: str
     n: int
@@ -103,7 +108,8 @@ def _graph(row: tuple[str, int, int, str, int, int, int, int]) -> Graph:
     saturated_cnfs: int
     minimal: int
     saturated: int
-    name, n, m, edges, cnfs, saturated_cnfs, minimal, saturated = row
+    witness_saturated: int
+    name, n, m, edges, cnfs, saturated_cnfs, minimal, saturated, witness_saturated = row
     return Graph(
         name,
         n,
@@ -113,6 +119,7 @@ def _graph(row: tuple[str, int, int, str, int, int, int, int]) -> Graph:
         saturated_cnfs,
         bool(minimal),
         bool(saturated),
+        bool(witness_saturated),
     )
 
 
@@ -240,6 +247,7 @@ class Catalog:
         m: int | None = None,
         minimal: bool | None = None,
         saturated: bool | None = None,
+        witness_saturated: bool | None = None,
     ) -> Iterator[Graph]:
         """List the graphs of the entries, optionally only some of them.
 
@@ -248,13 +256,22 @@ class Catalog:
             m: only graphs with this many edges.
             minimal: only graphs that are minimal, or only ones that aren't.
             saturated: only graphs that are saturated, or only ones that aren't.
+            witness_saturated: only graphs that are witness-saturated, or only ones that
+                aren't.
         """
         rows: sqlite3.Cursor = self._connection.execute(
             f"SELECT {_GRAPH_COLUMNS} FROM graphs "
             "WHERE (:n IS NULL OR n = :n) AND (:m IS NULL OR m = :m) "
             "AND (:minimal IS NULL OR minimal = :minimal) "
-            "AND (:saturated IS NULL OR saturated = :saturated) ORDER BY rowid",
-            {"n": n, "m": m, "minimal": minimal, "saturated": saturated},
+            "AND (:saturated IS NULL OR saturated = :saturated) "
+            "AND (:witness IS NULL OR witness_saturated = :witness) ORDER BY rowid",
+            {
+                "n": n,
+                "m": m,
+                "minimal": minimal,
+                "saturated": saturated,
+                "witness": witness_saturated,
+            },
         )
         return map(_graph, rows)
 

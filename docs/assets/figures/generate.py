@@ -271,10 +271,10 @@ def schema() -> str:
         return "".join(parts)
 
     return svg(
-        612,
+        640,
         "The database has a table entries, with id, n, m, clauses, automorphisms and "
-        "saturated, a table graphs, with id, n, m, edges, cnfs, saturated_cnfs, minimal and "
-        "saturated, and a table meta with name and value.",
+        "saturated, a table graphs, with id, n, m, edges, cnfs, saturated_cnfs, minimal, "
+        "saturated and witness_saturated, and a table meta with name and value.",
         table(
             2,
             "entries",
@@ -299,9 +299,10 @@ def schema() -> str:
                 ("saturated_cnfs", "integer"),
                 ("minimal", "0 or 1"),
                 ("saturated", "0 or 1"),
+                ("witness_saturated", "0 or 1"),
             ],
         ),
-        table(518, "meta", [("name", "data, code, …"), ("value", "a version")]),
+        table(546, "meta", [("name", "data, code, …"), ("value", "a version")]),
     )
 
 

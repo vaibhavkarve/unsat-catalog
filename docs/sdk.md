@@ -58,14 +58,16 @@ an iterator, so the entries are not all loaded at once.
 
 ## List graphs
 
-`graphs` lists the [graphs](data.md#graphs) of the entries. It takes `n`, `m`, `minimal` and
-`saturated`, or none of them.
+`graphs` lists the [graphs](data.md#graphs) of the entries. It takes `n`, `m`, `minimal`,
+`saturated` and `witness_saturated`, or none of them.
 
 ```pycon
 >>> [g.edges for g in catalog.graphs(n=2, saturated=True)]
 [((1,), (1, 2), (1, 2)), ((1, 2), (1, 2), (1, 2), (1, 2))]
 >>> sum(1 for g in catalog.graphs(n=3, minimal=True))
 24
+>>> sum(1 for g in catalog.graphs(n=4, witness_saturated=True, saturated=False))
+5
 
 ```
 

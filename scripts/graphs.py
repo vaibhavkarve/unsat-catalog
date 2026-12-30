@@ -3,11 +3,14 @@
 The graph of a CNF has one edge for each clause: the set of its variables. A graph is
 unsatisfiable if some CNF on it is. It is *minimal* if, besides, deleting any one edge
 leaves a graph on which every CNF is satisfiable. It is *saturated* if, besides, adding a
-vertex to any one edge gives such a graph. A saturated graph is always minimal.
+vertex to any one edge gives such a graph. A saturated graph is always minimal. It is
+*witness-saturated* if some CNF on it is saturated. A saturated graph is
+always witness-saturated.
 
-Both are read off the entries. Every unsatisfiable graph contains the graph of an entry. An
-unsatisfiable CNF on a minimal graph is minimally unsatisfiable, so it is in the class of
-an entry. The graph is saturated exactly if it is minimal and each of those entries is.
+All three are read off the entries. Every unsatisfiable graph contains the graph of an
+entry. An unsatisfiable CNF on a minimal graph is minimally unsatisfiable, so it is in the
+class of an entry. The graph is saturated exactly if it is minimal and each of those entries
+is. It is witness-saturated exactly if at least one of its entries is saturated.
 """
 
 import json
@@ -106,6 +109,7 @@ def graph_lines(
             "saturated_cnfs": count.saturated_cnfs,
             "minimal": edges in minimal,
             "saturated": edges in minimal and count.saturated_cnfs == count.cnfs,
+            "witness_saturated": count.saturated_cnfs > 0,
         }
         yield json.dumps(entry, separators=(",", ":")) + "\n"
 
