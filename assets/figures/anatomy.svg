@@ -1,4 +1,4 @@
-<svg viewBox="0 0 400 286" role="img" aria-label="The fields of an entry: id, the number of variables n, the number of clauses m, the clauses, and the number of automorphisms." xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 400 344" role="img" aria-label="The fields of an entry: id, the number of variables n, the number of clauses m, the clauses, the number of automorphisms, and whether it is saturated." xmlns="http://www.w3.org/2000/svg">
 <rect x="1" y="2" width="180" height="48" rx="6" class="node"/>
 <text x="12" y="22" text-anchor="start" class="code muted">id</text>
 <text x="12" y="42" text-anchor="start" class="code bold">"mu-2-3-1"</text>
@@ -25,4 +25,9 @@
 <text x="12" y="274" text-anchor="start" class="code bold">2</text>
 <path d="M186 258 L207 258" class="edge"/><path d="M214 258 L205.8 254.3 L205.8 261.7 Z" class="head"/>
 <text x="224" y="263" text-anchor="start" class="">renamings that keep it</text>
+<rect x="1" y="292" width="180" height="48" rx="6" class="node"/>
+<text x="12" y="312" text-anchor="start" class="code muted">saturated</text>
+<text x="12" y="332" text-anchor="start" class="code bold">true</text>
+<path d="M186 316 L207 316" class="edge"/><path d="M214 316 L205.8 312.3 L205.8 319.7 Z" class="head"/>
+<text x="224" y="321" text-anchor="start" class="">no clause can grow</text>
 </svg>

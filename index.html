@@ -913,8 +913,8 @@ README.md can't do. So this page replaces that part of README.md. -->
 </h1>
 
 <p>
-  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/data-0.0.4-e8702a" alt="Data version 0.0.4"></a>
-  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/code-0.3.4-2a9d8f" alt="Code version 0.3.4"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/data-0.0.5-e8702a" alt="Data version 0.0.5"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/code-0.4.0-2a9d8f" alt="Code version 0.4.0"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3a7bd5" alt="Python 3.11 and newer">
   <a href="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml"><img src="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
   <a href="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/coverage-100%25-2a9d8f" alt="Test coverage: 100%"></a>
@@ -977,10 +977,14 @@ University of Illinois at Urbana-Champaign.</p>
 entry is checked with <a href="http://minisat.se/">MiniSat</a> through
 <a href="https://pysathq.github.io/">PySAT</a>. The code and the
 documentation were written with AI, under the authors' direction.</p>
+<p>The catalog also says which CNFs are
+<a href="https://vaibhavkarve.github.io/unsat-catalog/data/#saturated-cnfs">saturated</a>, and it lists their
+<a href="https://vaibhavkarve.github.io/unsat-catalog/data/#graphs">graphs</a>.</p>
 <p>Each CNF has an id, such as <code>mu-2-3-1</code>: it has 2 variables and 3 clauses, and is number 1
 of that size. <strong>MU</strong> is short for <em>minimally unsatisfiable</em>, a standard abbreviation in
 research on SAT. The form of the id is this catalog's own.</p>
-<p>Data 0.0.4 was generated on 2026-12-28 with normal-form 0.7.18 and canonaut 1.4.0.</p>
+<p>Data 0.0.5 was generated on 2026-12-30 with normal-form 0.7.18 and canonaut
+1.4.0. The graphs use multihypergraph 0.2.5.</p>
 <h2 id="quick-start">Quick start</h2>
 <p>The package needs only Python's standard library.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/vaibhavkarve/unsat-catalog
@@ -988,13 +992,13 @@ research on SAT. The form of the id is this catalog's own.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">unsat_catalog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalog</span><span class="p">,</span> <span class="n">Entry</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">catalog</span><span class="p">:</span> <span class="n">Catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="o">.</span><span class="n">download</span><span class="p">()</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">catalog</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"mu-2-3-1"</span><span class="p">)</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="go">Entry(id='mu-2-3-1', n=2, m=3, clauses=((-2,), (-1,), (1, 2)), automorphisms=2)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="go">Entry(id='mu-2-3-1', n=2, m=3, clauses=((-2,), (-1,), (1, 2)), automorphisms=2, saturated=False)</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>  <span class="c1"># 10 entries, shortened here</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="go">[Entry(id='mu-3-4-1', n=3, m=4, clauses=((-3,), (-2,), (-1,), (1, 2, 3)), automorphisms=6),</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="go"> Entry(id='mu-3-4-2', n=3, m=4, clauses=((-3,), (-2,), (-1, 2), (1, 2, 3)), automorphisms=1),</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="go">[Entry(id='mu-3-4-1', n=3, m=4, clauses=((-3,), (-2,), (-1,), (1, 2, 3)), automorphisms=6, saturated=False),</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="go"> Entry(id='mu-3-4-2', n=3, m=4, clauses=((-3,), (-2,), (-1, 2), (1, 2, 3)), automorphisms=1, saturated=False),</span>
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="go"> ...]</span>
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">catalog</span><span class="o">.</span><span class="n">find</span><span class="p">([[</span><span class="mi">7</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">9</span><span class="p">]])</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="go">Entry(id='mu-2-3-1', n=2, m=3, clauses=((-2,), (-1,), (1, 2)), automorphisms=2)</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="go">Entry(id='mu-2-3-1', n=2, m=3, clauses=((-2,), (-1,), (1, 2)), automorphisms=2, saturated=False)</span>
 </code></pre></div>
 <p>You don't need Python to use the data: <a href="https://github.com/vaibhavkarve/unsat-catalog/tree/main/data"><code>data/</code></a>
 has <a href="https://jsonlines.org/">JSON Lines</a> files, and each
@@ -1012,7 +1016,7 @@ has <a href="https://jsonlines.org/">JSON Lines</a> files, and each
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Karve, Vaibhav and Hirani, Anil N.}</span><span class="p">,</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="na">title</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{unsat-catalog: a catalog of small minimally unsatisfiable {CNFs}}</span><span class="p">,</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="na">year</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="na">note</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{Data version 0.0.4}</span><span class="p">,</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="na">note</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{Data version 0.0.5}</span><span class="p">,</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="na">url</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{https://github.com/vaibhavkarve/unsat-catalog}</span>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">}</span>
 </code></pre></div>
