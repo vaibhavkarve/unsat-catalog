@@ -43,6 +43,7 @@ class Row(NamedTuple):
 
     clauses: Clauses
     automorphisms: int
+    saturated: bool
 
 
 @cache
@@ -50,7 +51,7 @@ def rows(n: int) -> list[Row]:
     """The entries with ``n`` variables."""
     lines: list[str] = (DATA / f"n{n}.jsonl").read_text().splitlines()
     return [
-        Row(tuple(map(tuple, entry["clauses"])), entry["automorphisms"])
+        Row(tuple(map(tuple, entry["clauses"])), entry["automorphisms"], entry["saturated"])
         for entry in map(json.loads, lines)
     ]
 
@@ -66,21 +67,6 @@ def is_disjoint(clauses: Clauses, n: int) -> bool:
     """Whether no assignment makes two clauses false (a *hitting* CNF)."""
     total: int = sum(assignments_against(clause, n).bit_count() for clause in clauses)
     return total == 2**n
-
-
-def is_saturated(clauses: Clauses, n: int) -> bool:
-    """Whether adding any literal of a missing variable to any clause makes it satisfiable."""
-    masks: list[int] = [assignments_against(clause, n) for clause in clauses]
-    full: int = (1 << 2**n) - 1
-    for i, clause in enumerate(clauses):
-        rest: int = 0
-        for mask in masks[:i] + masks[i + 1 :]:
-            rest |= mask
-        missing: set[int] = set(range(1, n + 1)) - set(map(abs, clause))
-        longer: list[tuple[int, ...]] = [(*clause, s * v) for v in missing for s in (1, -1)]
-        if any(rest | assignments_against(c, n) == full for c in longer):
-            return False
-    return True
 
 
 def is_regular(clauses: Clauses, n: int) -> bool:
@@ -193,6 +179,7 @@ def anatomy() -> str:
         ("m", "3", "clauses"),
         ("clauses", "[[-2],[-1],[1,2]]", "the CNF"),
         ("automorphisms", "2", "renamings that keep it"),
+        ("saturated", "true", "no clause can grow"),
     ]
     parts: list[str] = []
     for i, (name, value, meaning) in enumerate(fields):
@@ -211,9 +198,9 @@ def anatomy() -> str:
         else:
             parts.append(text(224, y, meaning, "", "start"))
     return svg(
-        286,
+        344,
         "The fields of an entry: id, the number of variables n, the number of clauses m, "
-        "the clauses, and the number of automorphisms.",
+        "the clauses, the number of automorphisms, and whether it is saturated.",
         *parts,
     )
 
@@ -284,9 +271,10 @@ def schema() -> str:
         return "".join(parts)
 
     return svg(
-        300,
-        "The database has a table entries, with id, n, m, clauses and automorphisms, and a "
-        "table meta with name and value.",
+        640,
+        "The database has a table entries, with id, n, m, clauses, automorphisms and "
+        "saturated, a table graphs, with id, n, m, edges, cnfs, saturated_cnfs, minimal, "
+        "saturated and witness_saturated, and a table meta with name and value.",
         table(
             2,
             "entries",
@@ -296,9 +284,25 @@ def schema() -> str:
                 ("m", "integer"),
                 ("clauses", "JSON text, unique"),
                 ("automorphisms", "integer"),
+                ("saturated", "0 or 1"),
             ],
         ),
-        table(204, "meta", [("name", "data, code, …"), ("value", "a version")]),
+        table(
+            232,
+            "graphs",
+            [
+                ("id", "text, primary key"),
+                ("n", "integer, indexed with m"),
+                ("m", "integer"),
+                ("edges", "JSON text"),
+                ("cnfs", "integer"),
+                ("saturated_cnfs", "integer"),
+                ("minimal", "0 or 1"),
+                ("saturated", "0 or 1"),
+                ("witness_saturated", "0 or 1"),
+            ],
+        ),
+        table(546, "meta", [("name", "data, code, …"), ("value", "a version")]),
     )
 
 
@@ -390,10 +394,10 @@ def symmetries() -> str:
 
 def families() -> str:
     """Compare the number of saturated and of disjoint entries with all entries."""
-    kinds: list[tuple[str, str, Callable[[Clauses, int], bool] | None]] = [
-        ("all", "blue", None),
-        ("saturated", "orange", is_saturated),
-        ("disjoint", "teal", is_disjoint),
+    kinds: list[tuple[str, str, Callable[[Row, int], bool]]] = [
+        ("all", "blue", lambda row, n: True),
+        ("saturated", "orange", lambda row, n: row.saturated),
+        ("disjoint", "teal", lambda row, n: is_disjoint(row.clauses, n)),
     ]
     top: float = math.log10(len(rows(4)))
     parts: list[str] = [
@@ -404,7 +408,7 @@ def families() -> str:
         parts.append(text(1, y + 9, f"n = {n}", "small bold", "start"))
         y += 24
         for name, fill, test in kinds:
-            count: int = sum(test is None or test(row.clauses, n) for row in rows(n))
+            count: int = sum(test(row, n) for row in rows(n))
             size: float = max(250 * math.log10(count) / top, 3)
             parts += [
                 text(78, y + 9, name, "small", "end"),

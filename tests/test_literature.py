@@ -47,7 +47,7 @@ def test_saturated_counts_agree_with_peitl_and_szeider() -> None:
         (e["n"], e["m"])
         for n in SIZES
         for e in entries(n)
-        if holds("is_regular", e) and holds("is_saturated", e)
+        if holds("is_regular", e) and e["saturated"]
     )
     assert {size: count for size, count in found.items() if size[1] <= 10} == PEITL_SZEIDER
     assert [found[4, m] for m in range(11, 17)] == [71, 45, 14, 5, 1, 1]

@@ -29,7 +29,7 @@ unsatisfiable (MU).
 ```pycon
 >>> entry: Entry | None = catalog.get("mu-2-3-1")
 >>> entry
-Entry(id='mu-2-3-1', n=2, m=3, clauses=((-2,), (-1,), (1, 2)), automorphisms=2)
+Entry(id='mu-2-3-1', n=2, m=3, clauses=((-2,), (-1,), (1, 2)), automorphisms=2, saturated=False)
 >>> catalog.get("mu-9-9-9") is None
 True
 
@@ -45,6 +45,29 @@ an iterator, so the entries are not all loaded at once.
 ['mu-2-3-1', 'mu-2-3-2', 'mu-2-4-1']
 >>> sum(1 for e in catalog.select(m=4))
 11
+
+```
+
+`select` can also keep only the [saturated](data.md#saturated-cnfs) entries:
+
+```pycon
+>>> [e.id for e in catalog.select(n=2, saturated=True)]
+['mu-2-3-2', 'mu-2-4-1']
+
+```
+
+## List graphs
+
+`graphs` lists the [graphs](data.md#graphs) of the entries. It takes `n`, `m`, `minimal`,
+`saturated` and `witness_saturated`, or none of them.
+
+```pycon
+>>> [g.edges for g in catalog.graphs(n=2, saturated=True)]
+[((1,), (1, 2), (1, 2)), ((1, 2), (1, 2), (1, 2), (1, 2))]
+>>> sum(1 for g in catalog.graphs(n=3, minimal=True))
+24
+>>> sum(1 for g in catalog.graphs(n=4, witness_saturated=True, saturated=False))
+5
 
 ```
 
@@ -68,7 +91,7 @@ True
 
 ```pycon
 >>> sorted(catalog.versions)
-['canonaut', 'code', 'data', 'normal-form']
+['canonaut', 'code', 'data', 'multihypergraph', 'normal-form']
 >>> catalog.close()
 
 ```

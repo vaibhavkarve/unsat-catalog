@@ -19,11 +19,70 @@ apart the entries of that size.
 | `m` | integer | The number of clauses |
 | `clauses` | list of lists | The CNF. `3` is variable 3 and `-3` is its negation |
 | `automorphisms` | integer | How many ways of renaming and flipping variables give back the same CNF. Changing nothing counts as one |
+| `saturated` | true or false | Whether the CNF is [saturated](#saturated-cnfs) |
 
 The clauses are written in a fixed order. See
 [how the first CNF of a class is picked](computation.md#1-pick-one-cnf-from-each-class).
 Entries with the same `n` and `m` are sorted in the same way, and numbered 1, 2, 3 and so on.
 That number is the last part of the `id`.
+
+## Saturated CNFs
+
+Every entry is *minimally unsatisfiable*: it is unsatisfiable, and deleting any one clause
+makes it satisfiable. An entry is also *saturated* if adding a literal to any one clause
+makes it satisfiable. The literal is of a variable that the CNF has and the clause doesn't.
+
+For example, take $(a) \land (\lnot a \lor b) \land (\lnot b)$. Adding $\lnot a$ to the last
+clause leaves the CNF unsatisfiable, so this CNF is not saturated. The CNF
+$(a) \land (\lnot a \lor b) \land (\lnot a \lor \lnot b)$ is saturated.
+
+## Graphs
+
+The *graph* of a CNF has one edge for each clause: the set of variables of the clause. The
+graph of $(a) \land (\lnot a \lor b) \land (\lnot a \lor \lnot b)$ has the edge $a$ once
+and the edge $ab$ twice. A graph is *unsatisfiable* if some CNF with that graph is
+unsatisfiable. An unsatisfiable graph is
+
+- *minimal* if deleting any one edge leaves a graph on which every CNF is satisfiable, and
+- *saturated* if it is minimal, and adding a vertex to any one edge gives a graph on which
+  every CNF is satisfiable. The vertex is one that the graph has and the edge doesn't.
+
+An unsatisfiable graph is also *witness-saturated* if at least one CNF on it is saturated.
+That CNF is the witness. A saturated graph is always witness-saturated, because every
+unsatisfiable CNF on it is saturated. The other direction fails: a graph can have one
+saturated CNF and another unsatisfiable CNF that is not saturated.
+
+The graph files list the graph of every entry, one for each class of isomorphic graphs.
+Every minimal graph is the graph of some entry, so the files have every minimal and every
+saturated graph of their size. They have every witness-saturated graph too, since a saturated
+CNF is an entry.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | text | `g-<vertices>-<edges>-<number>` |
+| `n` | integer | The number of vertices. They are `1` to `n` |
+| `m` | integer | The number of edges. An edge that occurs twice counts twice |
+| `edges` | list of lists | The edges, each as often as it occurs |
+| `cnfs` | integer | How many entries have this graph |
+| `saturated_cnfs` | integer | How many of those entries are saturated |
+| `minimal` | true or false | Whether the graph is minimal |
+| `saturated` | true or false | Whether the graph is saturated |
+| `witness_saturated` | true or false | Whether the graph is witness-saturated |
+
+```json
+{"id":"g-2-3-1","n":2,"m":3,"edges":[[1],[2],[1,2]],"cnfs":1,"saturated_cnfs":0,"minimal":true,"saturated":false,"witness_saturated":false}
+```
+
+| Vertices | Graphs | Minimal | Saturated | Witness-saturated |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | 1 | 1 | 1 |
+| 2 | 3 | 3 | 2 | 2 |
+| 3 | 33 | 24 | 10 | 10 |
+| 4 | 3,614 | 771 | 167 | 172 |
+
+With up to 4 vertices, every witness-saturated graph is also minimal. So on these graphs,
+being witness-saturated and not saturated means that the graph is minimal and has both kinds
+of entry. There are 5 such graphs, all with 4 vertices.
 
 ## JSON Lines files
 
@@ -34,17 +93,19 @@ the original copy of the data. The database is built from it.
 | --- | --- |
 | `n1.jsonl` to `n4.jsonl` | The entries with that many variables, one [JSON](https://jsonlines.org/) object per line |
 | `n5-max2lit.jsonl` to `n8-max2lit.jsonl` | The entries with 5 to 8 variables whose clauses have [at most 2 literals](#at-most-2-literals) |
+| `graphs-n1.jsonl` to `graphs-n4.jsonl` | The [graphs](#graphs) of the entries with that many variables |
+| `graphs-n5-max2lit.jsonl` to `graphs-n8-max2lit.jsonl` | The graphs of the entries of at most 2 literals |
 | `VERSION` | The version of the data |
 | `versions.json` | The date the data was generated, and the versions of normal-form and canonaut |
 
 Each of `n1.jsonl` to `n4.jsonl` has every entry with its number of variables.
 [Every entry up to 3 variables](entries.md) lists the smaller files.
 
-Data 0.0.4 was generated on 2026-12-28 with normal-form 0.7.18 and canonaut
-1.4.0. `versions.json` records all three.
+Data 0.0.5 was generated on 2026-12-30 with normal-form 0.7.18 and canonaut
+1.4.0. The graphs use multihypergraph 0.2.5. `versions.json` records them.
 
 ```json
-{"id":"mu-2-3-1","n":2,"m":3,"clauses":[[-2],[-1],[1,2]],"automorphisms":2}
+{"id":"mu-2-3-1","n":2,"m":3,"clauses":[[-2],[-1],[1,2]],"automorphisms":2,"saturated":true}
 ```
 
 ## At most 2 literals
@@ -87,7 +148,7 @@ keep in the repository, so it is attached to each
 SQLite database and the Python package don't include these entries.
 
 ```shell
-curl -LO https://github.com/vaibhavkarve/unsat-catalog/releases/download/data-v0.0.4/n5-max3lit.jsonl.gz
+curl -LO https://github.com/vaibhavkarve/unsat-catalog/releases/download/data-v0.0.5/n5-max3lit.jsonl.gz
 gunzip -c n5-max3lit.jsonl.gz | head -n 3
 ```
 

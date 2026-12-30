@@ -82,7 +82,8 @@ $n + 1 \le m \le 2^n$.
 ## Families
 
 - An entry is **saturated** if you can't lengthen any clause. Adding a variable to a clause,
-  one that the clause doesn't have yet, always makes the CNF satisfiable.
+  one that the clause doesn't have yet, always makes the CNF satisfiable. Each entry records
+  this as [`saturated`](data.md#saturated-cnfs).
 - An entry is **disjoint**, or *hitting*, if no assignment makes two clauses false.
 
 <figure class="fig">

@@ -7,8 +7,8 @@
 
 <!-- --8<-- [start:docs] -->
 <p>
-  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/data-0.0.4-e8702a" alt="Data version 0.0.4"></a>
-  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/code-0.3.4-2a9d8f" alt="Code version 0.3.4"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/data-0.0.5-e8702a" alt="Data version 0.0.5"></a>
+  <a href="https://github.com/vaibhavkarve/unsat-catalog/releases"><img src="https://img.shields.io/badge/code-0.4.0-2a9d8f" alt="Code version 0.4.0"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3a7bd5" alt="Python 3.11 and newer">
   <a href="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml"><img src="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
   <a href="https://github.com/vaibhavkarve/unsat-catalog/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/coverage-100%25-2a9d8f" alt="Test coverage: 100%"></a>
@@ -55,11 +55,16 @@ entry is checked with [MiniSat](http://minisat.se/) through
 [PySAT](https://pysathq.github.io/). The code and the
 documentation were written with AI, under the authors' direction.
 
+The catalog also says which CNFs are
+[saturated](https://vaibhavkarve.github.io/unsat-catalog/data/#saturated-cnfs), and it lists their
+[graphs](https://vaibhavkarve.github.io/unsat-catalog/data/#graphs).
+
 Each CNF has an id, such as `mu-2-3-1`: it has 2 variables and 3 clauses, and is number 1
 of that size. **MU** is short for *minimally unsatisfiable*, a standard abbreviation in
 research on SAT. The form of the id is this catalog's own.
 
-Data 0.0.4 was generated on 2026-12-28 with normal-form 0.7.18 and canonaut 1.4.0.
+Data 0.0.5 was generated on 2026-12-30 with normal-form 0.7.18 and canonaut
+1.4.0. The graphs use multihypergraph 0.2.5.
 
 ## Quick start
 
@@ -73,13 +78,13 @@ pip install git+https://github.com/vaibhavkarve/unsat-catalog
 >>> from unsat_catalog import Catalog, Entry
 >>> catalog: Catalog = Catalog.download()
 >>> catalog.get("mu-2-3-1")
-Entry(id='mu-2-3-1', n=2, m=3, clauses=((-2,), (-1,), (1, 2)), automorphisms=2)
+Entry(id='mu-2-3-1', n=2, m=3, clauses=((-2,), (-1,), (1, 2)), automorphisms=2, saturated=False)
 >>> list(catalog.select(n=3, m=4))  # 10 entries, shortened here
-[Entry(id='mu-3-4-1', n=3, m=4, clauses=((-3,), (-2,), (-1,), (1, 2, 3)), automorphisms=6),
- Entry(id='mu-3-4-2', n=3, m=4, clauses=((-3,), (-2,), (-1, 2), (1, 2, 3)), automorphisms=1),
+[Entry(id='mu-3-4-1', n=3, m=4, clauses=((-3,), (-2,), (-1,), (1, 2, 3)), automorphisms=6, saturated=False),
+ Entry(id='mu-3-4-2', n=3, m=4, clauses=((-3,), (-2,), (-1, 2), (1, 2, 3)), automorphisms=1, saturated=False),
  ...]
 >>> catalog.find([[7], [-7, 9], [-9]])
-Entry(id='mu-2-3-1', n=2, m=3, clauses=((-2,), (-1,), (1, 2)), automorphisms=2)
+Entry(id='mu-2-3-1', n=2, m=3, clauses=((-2,), (-1,), (1, 2)), automorphisms=2, saturated=False)
 
 ```
 
@@ -104,7 +109,7 @@ The [documentation site](https://vaibhavkarve.github.io/unsat-catalog/) explains
   author = {Karve, Vaibhav and Hirani, Anil N.},
   title  = {unsat-catalog: a catalog of small minimally unsatisfiable {CNFs}},
   year   = {2026},
-  note   = {Data version 0.0.4},
+  note   = {Data version 0.0.5},
   url    = {https://github.com/vaibhavkarve/unsat-catalog}
 }
 ```
